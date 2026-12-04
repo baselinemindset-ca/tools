@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royals HPP · Wednesday Attendance</title>
+<style>
+:root{--n:#0A1F3D;--g:#C9A84C;--c:#F5F2EE;--b:#e4dfd5;--m:#5b6779}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e5dd;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--n)}
+#app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--c);padding-bottom:30px}
+button{font-family:inherit;cursor:pointer;border:0}
+.top{background:var(--n);color:#fff;text-align:center;padding:20px 12px 16px}
+.top b{display:block;letter-spacing:.28em;font-size:18px;padding-left:.28em}
+.top i{display:block;width:150px;height:3px;background:var(--g);margin:8px auto}
+.top small{color:var(--g);font-weight:800;letter-spacing:.18em;font-size:12px}
+.bar{background:var(--n);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.bar .bk{background:none;color:var(--g);font-size:30px;font-weight:700;line-height:1;padding:0 6px}
+.bar .t{flex:1}.bar .t b{font-size:17px}.bar .t div{font-size:12px;color:#c9d1dc}
+.tick{background:var(--g);color:var(--n);border-radius:10px;padding:6px 10px;font-weight:800;text-align:center;font-size:13px;line-height:1.1}
+.tick b{display:block;font-size:20px}
+.pad{padding:16px}
+h2{margin:0 0 4px;font-size:24px}h3{margin:18px 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid var(--g);padding-bottom:4px;display:flex;justify-content:space-between}
+.mut{color:var(--m);font-size:14px;margin:4px 0 10px;line-height:1.4}
+.card{background:#fff;border:1.5px solid var(--b);border-radius:14px;padding:14px;margin:10px 0}
+.team{display:flex;align-items:center;gap:12px;width:100%;background:var(--n);color:#fff;border-radius:14px;padding:16px;margin:10px 0;text-align:left;min-height:70px}
+.team span{flex:1}.team b{display:block;font-size:20px}.team small{font-size:13px;opacity:.85}
+.pill{border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px}
+.pill.ok{background:#e6f1ea;color:#1b6b4a}.pill.go{background:var(--g);color:var(--n)}.pill.wait{background:#ece7dd;color:var(--n)}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tab{flex:1;padding:12px 4px;border-radius:10px;background:#fff;border:1.5px solid var(--b);color:var(--n);font-weight:800;font-size:14px}
+.tab.on{background:var(--n);color:#fff;border-color:var(--n)}
+.p{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;border-radius:14px;padding:10px 14px;margin:8px 0;text-align:left;background:#fff;border:1.5px solid var(--b);color:var(--n)}
+.p span{flex:1}.p b{display:block;font-size:17px}.p small{font-size:12px;font-weight:700;color:#8a6d1f}
+.p em{font-style:normal;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.p.in em{background:#e6f1ea;color:#1b6b4a}.p.out{background:#f6f1f1}.p.out b{color:var(--m);text-decoration:line-through}.p.out em{background:#f1e3e3;color:#7a1f1f}
+.blk{background:#fff;border:1.5px solid var(--b);border-radius:14px;padding:6px 12px;margin:10px 0}
+.blk .h{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:2px solid var(--g)}
+.blk .h b{font-size:16px}.blk .h span{font-weight:800}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee;font-size:15px}
+.row:last-child{border-bottom:0}.row span{flex:1}.row.off span{color:var(--m);text-decoration:line-through}
+.sm{background:#ece7dd;color:var(--n);border-radius:8px;padding:8px 10px;font-weight:800;font-size:13px;min-width:44px;min-height:40px}
+.sm.on{background:var(--n);color:var(--g)}
+.big{display:block;width:100%;padding:18px;border-radius:14px;font-size:18px;font-weight:800;margin:14px 0 0;text-align:center}
+.navy{background:var(--n);color:#fff}.gold{background:var(--g);color:var(--n)}.line{background:#fff;color:var(--n);border:2px solid var(--n)}
+.note{background:#fbf3dc;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;margin:10px 0}
+.hrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.hrs div{background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:8px;text-align:center;font-size:12px}
+.hrs b{display:block;font-size:22px}
+.warn{color:#7a1f1f;font-weight:700}
+pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.45;background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:12px;margin:10px 0}
+.c7{background:#F6E7B8;color:#5e4a10}.c8{background:#D3E6F5;color:#163f63}.c9{background:#E6DCF3;color:#45266e}
+.hrs div.c7{background:#F6E7B8}.hrs div.c8{background:#D3E6F5}.hrs div.c9{background:#E6DCF3}
+.fgr{border-radius:10px;padding:8px 10px;margin:6px 0;border-bottom:0}
+.fgr.off{background:#f1efeb;color:var(--m)}
+.chip{display:inline-block;border-radius:8px;padding:5px 9px;font-weight:800;font-size:13px;margin-right:4px}
+.leg{display:flex;gap:6px;margin:10px 0 4px}.leg span{flex:1;text-align:center;border-radius:8px;padding:6px 2px;font-weight:800;font-size:13px}
+.sm.c7.on{background:#C9A84C;color:#0A1F3D}.sm.c8.on{background:#1d5a8c;color:#fff}.sm.c9.on{background:#5b3590;color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--n);color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:30;max-width:92vw}
+.toast button{background:var(--g);color:var(--n);border-radius:8px;padding:8px 12px;font-weight:800}
+.ov{position:fixed;inset:0;background:rgba(10,31,61,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--c);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 16px 24px}
+.pick{display:block;width:100%;text-align:left;border-radius:14px;padding:16px;margin:8px 0;font-size:19px;font-weight:800;border:2px solid transparent}
+.pick small{display:block;font-size:13px;font-weight:600;margin-top:3px;opacity:.85}
+.pick.cur{border-color:var(--n)}.pick:disabled:not(.cur){opacity:.4}
+.mv{background:#fff;border:2px solid var(--n);color:var(--n);border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px;min-height:42px}
+.hourhead{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:14px 14px;margin:22px 0 8px;font-size:20px;font-weight:800}
+.mail{background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:14px;margin:10px 0;font-size:15px;line-height:1.45}
+.mail .mh{font-weight:800;letter-spacing:.06em}.mail h4{margin:16px 0 6px;font-size:16px;border-bottom:2px solid var(--g);padding-bottom:4px}.mail p{margin:6px 0}
+.lnk{background:none;color:#8a6d1f;font-weight:800;text-decoration:underline;padding:6px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+var API='',KEY='royals_hpp_live_v1',app=document.getElementById('app');
+var BLOCKS=[{k:'OF',name:'Outfield',time:'6:00–7:00'},{k:'C',name:'Catchers',time:'7:00–8:00'},{k:'IF',name:'Infield',time:'8:00–9:00'}];
+var FG=[{k:'7',time:'7:00–8:00',lab:'7–8'},{k:'8',time:'8:00–9:00',lab:'8–9'},{k:'9',time:'9:00–10:00',lab:'9–10'}];
+function LEG(){return '<div class="leg">'+FG.map(function(f){return '<span class="c'+f.k+'">'+f.lab+' pm</span>';}).join('')+'</div>';}
+function lab(k){for(var i=0;i<FG.length;i++)if(FG[i].k===k)return FG[i].lab;return k;}
+var BUSY={C:'7',IF:'8'};
+function P(n,f,l,pos){return{id:(f+l).replace(/\W/g,'').toLowerCase(),num:n,first:f,last:l,pos:pos};}
+function sample(){return{teams:[
+{id:'15U',name:'15U HPP',coaches:[{name:'[Head coach]',email:'',role:'Head coach'},{name:'[Assistant]',email:'',role:'Assistant coach'}],players:[
+P('2','Joshua','Ipekcioglu',['C','OF']),P('4','Jaden','Osborne',['C','OF']),P('6','Owen','Toon',['C','IF']),P('8','Nathan','Clapham',['C','IF']),P('10','Nate','Dearlove',['OF']),P('11','Dario','Dow',['OF','IF']),P('14','Joseph','Spence',['OF','IF']),P('17','Carson','Huerter',['IF']),P('19','Nathaniel','Austen',['IF']),P('21','Noah','Rowsell',['C','IF']),P('23','Ricky','Klimaszewski',['IF']),P('25','Lucas','Irwin',['IF'])]},
+{id:'16U',name:'16U HPP',coaches:[{name:'[Head coach]',email:'',role:'Head coach'}],players:[
+P('1','Avery','Kerr',['C','OF']),P('3','Josh','LeBreton',['C','IF']),P('5','Aidan','Moniz',['C','IF']),P('7','Cole','Chater',['C','IF']),P('9','JJ','Bahra',['C','OF']),P('12','Sylas','Turner',['OF','IF']),P('13','Declan','Ketch',['OF','IF']),P('15','Luke','Triant',['OF','IF']),P('16','Eric','Gurm',['OF']),P('18','Jordan','Gadishaw',['OF']),P('20','Marco','Passarelli',['IF']),P('22','Nolan','Lankhof',['IF']),P('24','Hayden','Chisholm',['IF'])]},
+{id:'18U',name:'18U HPP',coaches:[{name:'Kris Cropper',email:'coachkrismpm7@gmail.com',role:'Head coach'}],players:[
+P('5','Cole','Houston',['C','OF']),P('12','Quinn','Cropper',['C','OF']),P('9','Cayden','Turner',['C','IF']),P('3','Reno','Cheddi',['OF']),P('7','Tyler','Holmes',['OF']),P('2','Jack','Urion',['IF']),P('6','Rohan','Chauhan',['IF']),P('8','Gianluca','Passarelli',['IF']),P('10','Sahib','Mann',['IF']),P('11','Marco','Ladisa',['IF'])]}],
+week:fresh()};}
+function fresh(){return{absent:{},skip:{},fg:{},here:{},done:{},sent:false};}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.teams)return d;}catch(e){}return API?{teams:[],week:fresh()}:sample();}
+/* ---- server sync (roster Google Sheet) ---- */
+var WEEK=null,SYNC={st:API?'loading':'demo',err:''},TIMERS={};
+function fromServer(x){WEEK=x.week;var wk=fresh();
+x.teams.forEach(function(t){t.players.forEach(function(p){if(x.fg[p.id]){p.fg=x.fg[p.id];p.fgS=1;}});var rec=x.weeks[t.id]||{};
+Object.keys(rec.absent||{}).forEach(function(k){wk.absent[k]=1;});Object.keys(rec.skip||{}).forEach(function(k){wk.skip[k]=rec.skip[k];});
+Object.keys(rec.here||{}).forEach(function(i){wk.here[t.id+i]=rec.here[i];});if(rec.done)wk.done[t.id]=1;});
+D={teams:x.teams,week:wk};save();}
+function pull(){if(!API)return;fetch(API+'?action=load&t='+Date.now()).then(function(r){return r.json();}).then(function(x){if(x.error)throw x.error;fromServer(x);SYNC.st='ok';SYNC.err='';syncMissingFg();render();}).catch(function(e){SYNC.st='err';SYNC.err='Can\'t reach the attendance sheet. Showing the last saved copy.';render();});}
+function post(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();});}
+function teamRec(id){var t=team(id),w=W(),rec={absent:{},skip:{},here:{},done:!!w.done[id]};
+t.players.forEach(function(p){if(w.absent[p.id])rec.absent[p.id]=1;if(w.skip[p.id]&&Object.keys(w.skip[p.id]).length)rec.skip[p.id]=w.skip[p.id];});
+t.coaches.forEach(function(c,i){if(w.here[id+i]===false)rec.here[i]=false;});return rec;}
+function push(id){if(!API||!id)return;clearTimeout(TIMERS[id]);SYNC.saving=true;TIMERS[id]=setTimeout(function(){post({action:'saveTeam',week:WEEK,team:id,rec:teamRec(id)}).then(function(x){SYNC.saving=false;if(x.error){SYNC.err='Not saved: '+x.error;}else SYNC.err='';render();}).catch(function(){SYNC.saving=false;SYNC.err='Not saved yet. Check your connection.';render();});},700);}
+function syncMissingFg(){if(!API||!V.admin)return;var miss=allP().filter(function(o){return !o.p.fgS;});if(!miss.length)return;allP().forEach(function(o){fgOf(o.p);o.p.fgS=1;});pushFg();}
+function pushFg(ids){if(!API)return;var m={};allP().forEach(function(o){if(!ids||ids.indexOf(o.p.id)>=0)m[o.p.id]=o.p.fg;});post({action:'setFg',code:V.code,fg:m}).then(function(x){if(x.error){SYNC.err=x.error;render();}});}
+var D=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var V={v:'home',t:null,tab:'who',code:(function(){try{return localStorage.getItem('rhpp_code')||'';}catch(e){return '';}})()};V.admin=!!V.code;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function team(id){for(var i=0;i<D.teams.length;i++)if(D.teams[i].id===id)return D.teams[i];}
+function nm(p){return p.first+' '+p.last;}
+function nextWed(){if(WEEK){var q=WEEK.split('-');return new Date(+q[0],+q[1]-1,+q[2]);}var d=new Date();d.setHours(0,0,0,0);var s=new Date(2027,0,6);if(d<s)d=s;else{d.setDate(d.getDate()+((3-d.getDay()+7)%7));}return d;}
+function fd(d){return d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});}
+var W=function(){return D.week;};
+function coming(p){return !W().absent[p.id];}
+function inBlock(p,k){return coming(p)&&p.pos.indexOf(k)>=0&&!(W().skip[p.id]||{})[k];}
+function inFG(p){return coming(p)&&!(W().skip[p.id]||{}).FG;}
+function allP(){var a=[];D.teams.forEach(function(t){t.players.forEach(function(p){a.push({p:p,t:t});});});return a;}
+/* Each player keeps ONE flat ground hour all season (stored on the player). Absences never move anyone. */
+function okHours(p){var busy={};p.pos.forEach(function(k){if(BUSY[k])busy[BUSY[k]]=1;});var ok=FG.map(function(h){return h.k;}).filter(function(h){return !busy[h];});return ok.length?ok:['9'];}
+/* suggest: fewest options first, lightest hour, keep teammates together (2-4), no one alone. Used once to set up, or when Kris asks. */
+function suggest(){var load={7:0,8:0,9:0},tc={},A=allP().sort(function(a,b){return okHours(a.p).length-okHours(b.p).length;});
+A.forEach(function(o){var ok=okHours(o.p),best=ok[0],bs=1e9;ok.forEach(function(h){var m=tc[o.t.id+h]||0,s=load[h]*10-(m>=1&&m<4?25:0)+(m>=4?30:0);if(s<bs){bs=s;best=h;}});o.p.fg=best;load[best]++;tc[o.t.id+best]=(tc[o.t.id+best]||0)+1;});
+A.forEach(function(o){var h=o.p.fg;if(tc[o.t.id+h]===1){var ok=okHours(o.p);for(var i=0;i<ok.length;i++){var x=ok[i];if(x!==h&&(tc[o.t.id+x]||0)>=1){o.p.fg=x;tc[o.t.id+h]--;tc[o.t.id+x]++;break;}}}});save();}
+function fgOf(p){if(!p.fg)suggest();return p.fg;}
+/* undo: snapshot before every change */
+var UNDO=[];function snap(msg){UNDO.push({d:JSON.stringify(D),msg:msg});if(UNDO.length>30)UNDO.shift();}
+function undo(){var u=UNDO.pop();if(!u)return;D=JSON.parse(u.d);save();if(API){D.teams.forEach(function(t){push(t.id);});if(V.admin)pushFg();}V.toast='Undone: '+u.msg;render();}
+function toastHtml(){if(!V.toast)return '';var t=V.toast;V.toast='';return '<div class="toast">'+esc(t)+(UNDO.length?'<button data-a="undo">Undo</button>':'')+'</div>';}
+
+function render(){var f={home:vHome,team:vTeam,admin:vAdmin,report:vReport}[V.v]||vHome;app.innerHTML=f()+sheetHtml()+toastHtml();var tt=app.querySelector('.toast');if(tt)setTimeout(function(){if(tt.parentNode)tt.remove();},4000);}
+function go(v,t){V.v=v;if(t!==undefined)V.t=t;window.scrollTo(0,0);render();}
+
+function vHome(){var w=W(),n=D.teams.filter(function(t){return w.done[t.id];}).length;
+var h='<div class="top"><b>BRAMPTON</b><i></i><b>ROYALS</b><small>HPP · WEDNESDAY ATTENDANCE</small></div><div class="pad"><div class="mut" style="margin:0">'+fd(nextWed())+'</div><h2>Practice attendance</h2>';
+h+='<div class="card"><div style="display:flex;justify-content:space-between"><b>Coaches submitted</b><b>'+n+' of '+D.teams.length+'</b></div><div style="height:10px;background:#e6e0d4;border-radius:6px;overflow:hidden;margin-top:8px"><div style="width:'+Math.round(n/D.teams.length*100)+'%;height:100%;background:var(--g)"></div></div><div class="mut" style="margin-bottom:0">Everyone is marked coming. Just tap who\'s absent. The attendance email goes to every coach Tuesday at 6 pm.</div></div>';
+h+='<h3>Pick your team</h3>';
+D.teams.forEach(function(t){var c=t.players.filter(coming).length;h+='<button class="team" data-a="team" data-t="'+t.id+'"><span><b>'+esc(t.name)+'</b><small>'+c+' of '+t.players.length+' coming</small></span><em class="pill '+(w.done[t.id]?'ok':'go')+'" style="font-style:normal">'+(w.done[t.id]?'Submitted':'Start')+'</em></button>';});
+h+='<button class="big line" data-a="admin">Flat ground groups<small style="display:block;font-size:13px;font-weight:500;margin-top:4px">Set each player\'s hour · preview Tuesday\'s email</small></button>';
+h+='<p class="mut" style="text-align:center">'+(SYNC.st==='demo'?'Demo mode: sample rosters.':SYNC.st==='loading'?'Loading rosters…':SYNC.st==='err'?'<span class="warn">'+esc(SYNC.err)+'</span>':'Rosters come from the Royals HPP roster sheet.')+'</p></div>';return h;}
+
+function vTeam(){var t=team(V.t),w=W(),c=t.players.filter(coming).length;if(!t.players.length)return '<div class="bar"><button class="bk" data-a="home" aria-label="Back">‹</button><div class="t"><b>'+esc(t.name)+'</b></div></div><div class="pad"><div class="empty card">No players yet. Add your roster to the '+esc(t.name)+' tab of the roster sheet, then refresh.</div></div>';
+var h='<div class="bar"><button class="bk" data-a="home" aria-label="Back">‹</button><div class="t"><b>'+esc(t.name)+'</b><div>'+fd(nextWed())+'</div></div><div class="tick"><b>'+c+'</b>of '+t.players.length+'</div></div><div class="pad">';
+if(SYNC.err)h+='<div class="note warn">'+esc(SYNC.err)+'</div>';h+='<div class="tabs">'+[['who','1 · Who\'s coming'],['groups','2 · Groups'],['coaches','3 · Coaches']].map(function(x){return '<button class="tab'+(V.tab===x[0]?' on':'')+'" data-a="tab" data-f="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';
+if(V.tab==='who'){h+='<p class="mut">Everyone starts as coming. Tap a player to mark them <b>absent</b>. Tap again to undo.</p>';
+t.players.slice().sort(function(a,b){return a.last<b.last?-1:1;}).forEach(function(p){var ab=!coming(p);h+='<button class="p '+(ab?'out':'in')+'" data-a="abs" data-p="'+p.id+'"><span><b>'+esc(nm(p))+'</b><small>#'+esc(p.num)+' · '+p.pos.join(' · ')+'</small></span><em>'+(ab?'Absent':'Coming')+'</em></button>';});
+h+='<button class="big navy" data-a="tab" data-f="groups">Next: check groups ›</button>';}
+else if(V.tab==='groups'){h+='<p class="mut">Players are placed by their positions. Tap <b>Out</b> if a player is skipping one group tonight (e.g. leaving early).</p>';
+BLOCKS.forEach(function(b){var ps=t.players.filter(function(p){return coming(p)&&p.pos.indexOf(b.k)>=0;});if(!ps.length)return;
+h+='<div class="blk"><div class="h"><b>'+b.name+' · '+b.time+'</b><span>'+ps.filter(function(p){return inBlock(p,b.k);}).length+'</span></div>';
+ps.forEach(function(p){var off=!inBlock(p,b.k);h+='<div class="row'+(off?' off':'')+'"><span>'+esc(nm(p))+'</span><button class="sm'+(off?'':' on')+'" data-a="skip" data-p="'+p.id+'" data-k="'+b.k+'">'+(off?'Out':'In')+'</button></div>';});h+='</div>';});
+var fp=t.players.filter(coming);h+='<div class="blk"><div class="h"><b>Flat ground · 7:00–10:00</b><span>'+fp.filter(inFG).length+'</span></div>'+LEG();
+fp.forEach(function(p){var off=!inFG(p),k=off?'':fgOf(p);h+='<div class="row fgr'+(off?' off':' c'+k)+'">'+(off?'':'<em class="chip c'+k+'" style="font-style:normal;background:rgba(255,255,255,.6)">'+lab(k)+'</em>')+'<span>'+esc(nm(p))+'</span><button class="sm'+(off?'':' on')+'" data-a="skip" data-p="'+p.id+'" data-k="FG">'+(off?'Out':'In')+'</button></div>';});
+h+='</div><p class="mut">Flat ground hours are balanced across all three teams so groups stay even and teammates throw together.</p><button class="big navy" data-a="tab" data-f="coaches">Next: coaches ›</button>';}
+else{h+='<p class="mut">Which of your coaches will be there to help?</p>';
+t.coaches.forEach(function(co,i){var on=w.here[t.id+i]!==false;h+='<button class="p '+(on?'in':'out')+'" data-a="here" data-i="'+i+'"><span><b>'+esc(co.name)+'</b><small>'+esc(co.role)+'</small></span><em>'+(on?'Coming':'Not coming')+'</em></button>';});
+h+='<button class="big gold" data-a="submit">'+(w.done[t.id]?'Update attendance':'Submit attendance')+'</button>';}
+return h+'</div>';}
+
+function undoBar(){return UNDO.length?'<button class="big line" data-a="undo" style="margin:0 0 12px;padding:12px;font-size:16px">↶ Undo last change</button>':'';}
+function vAdmin(){var load={7:[],8:[],9:[]};allP().forEach(function(o){load[fgOf(o.p)].push(o);});
+var h='<div class="bar"><button class="bk" data-a="home" aria-label="Back">‹</button><div class="t"><b>Flat ground groups</b><div>Each player keeps the same hour every week</div></div></div><div class="pad">';
+h+='<div class="hrs">'+FG.map(function(f){var c=load[f.k].filter(function(o){return inFG(o.p);}).length;return '<div class="c'+f.k+'" style="border:0"><b>'+c+'</b>'+f.lab+' pm<br>tonight</div>';}).join('')+'</div>';
+h+=V.admin?'<div class="note">Editing is unlocked. Tap <b>Move</b> to change a player\'s hour. Absent players stay in their hour, so nobody\'s time changes week to week. <button class="lnk" data-a="lock">Lock</button></div>'+undoBar():'<div class="note">View only. Only Coach Kris can change flat ground hours.<br><div style="display:flex;gap:8px;margin-top:8px"><input id="pin" type="password" inputmode="numeric" placeholder="Edit code" aria-label="Edit code" style="flex:1;font-size:16px;padding:10px;border-radius:10px;border:1.5px solid #cfc8ba"><button class="mv" data-a="unlock">Unlock</button></div>'+(V.pinBad?'<div class="warn" style="margin-top:6px">That code didn\'t match.</div>':'')+'</div>';
+FG.forEach(function(f){var g=load[f.k],tn=g.filter(function(o){return inFG(o.p);}).length;
+h+='<div class="hourhead c'+f.k+'"><span>'+f.time+' pm</span><span>'+tn+' tonight</span></div>';
+D.teams.forEach(function(t){var tg=g.filter(function(o){return o.t.id===t.id;});if(!tg.length)return;var here=tg.filter(function(o){return inFG(o.p);}).length;
+h+='<div class="blk"><div class="h"><b>'+esc(t.name)+'</b><span'+(here===1?' class="warn"':'')+'>'+here+' tonight'+(here===1?' · alone':'')+'</span></div>';
+tg.forEach(function(o){var away=!inFG(o.p);h+='<div class="row'+(away?' off':'')+'"><span>'+esc(nm(o.p))+(away?' <small style="color:#7a1f1f;font-weight:700;text-decoration:none;display:inline-block">absent tonight</small>':'')+'</span>'+(V.admin?'<button class="mv" data-a="move" data-p="'+o.p.id+'">Move</button>':'<em class="chip c'+f.k+'" style="font-style:normal">'+f.lab+'</em>')+'</div>';});h+='</div>';});});
+if(V.admin)h+='<details class="card"><summary style="font-weight:800;cursor:pointer">Re-do all groups automatically</summary><p class="mut">Only for the start of the season or a big roster change. It reshuffles every player\'s hour to balance the groups.</p><button class="big line" data-a="suggest">'+(V.arm==='suggest'?'Tap again to reshuffle everyone':'Reshuffle all hours')+'</button></details>';
+h+='<button class="big navy" data-a="report">Preview Tuesday\'s email ›</button></div>';return h;}
+function sheetHtml(){if(!V.sheet)return '';var p=null,t=null;allP().forEach(function(o){if(o.p.id===V.sheet){p=o.p;t=o.t;}});if(!p)return '';var ok=okHours(p);
+var h='<div class="ov" data-a="close"><div class="sheet" data-a="noop"><h2 style="font-size:22px">Move '+esc(nm(p))+'</h2><p class="mut">'+esc(t.name)+' · now in <b>'+lab(p.fg)+' pm</b>. Pick the hour they\'ll throw every week.</p>';
+FG.forEach(function(f){var cur=p.fg===f.k,bad=ok.indexOf(f.k)<0;h+='<button class="pick c'+f.k+(cur?' cur':'')+'" data-a="setfg" data-p="'+p.id+'" data-k="'+f.k+'"'+(bad||cur?' disabled':'')+'>'+f.time+' pm<small>'+(cur?'Current hour':bad?'Clashes with '+(f.k==='7'?'catching':'infield')+' at this time':'Move here')+'</small></button>';});
+return h+'<button class="big line" data-a="close">Cancel</button></div></div>';}
+function groupLines(sel){var out=[];D.teams.forEach(function(t){var ps=t.players.filter(sel).map(nm);if(ps.length)out.push({team:t.id,n:ps.length,names:ps});});return out;}
+function reportData(){var R=[];BLOCKS.forEach(function(b){var g=groupLines(function(p){return inBlock(p,b.k);});R.push({title:b.name+' · '+b.time+' pm',g:g});});
+FG.forEach(function(f){var g=groupLines(function(p){return inFG(p)&&fgOf(p)===f.k;});R.push({title:'Flat ground · '+f.time+' pm',g:g});});return R;}
+function absentList(){var ab=[];D.teams.forEach(function(t){t.players.forEach(function(p){if(!coming(p))ab.push(nm(p)+' ('+t.id+')');});});return ab;}
+function coachesHere(){var w=W();return D.teams.map(function(t){return{team:t.id,names:t.coaches.filter(function(c,i){return w.here[t.id+i]!==false;}).map(function(c){return c.name+(c.role?' ('+c.role+')':'');})};});}
+function sum(g){return g.reduce(function(a,x){return a+x.n;},0);}
+function reportHtml(){var tot=0;D.teams.forEach(function(t){tot+=t.players.filter(coming).length;});var ab=absentList();
+var h='<div class="mail"><div class="mh">BRAMPTON ROYALS HPP · WEDNESDAY ATTENDANCE</div><div class="mut" style="margin:2px 0 8px">'+fd(nextWed())+'</div><p><b>'+tot+' players coming · '+ab.length+' absent</b></p>';
+reportData().forEach(function(r){h+='<h4>'+esc(r.title)+' · '+sum(r.g)+' players attending</h4>';r.g.forEach(function(x){h+='<p><b>'+x.team+' · '+x.n+' player'+(x.n===1?'':'s')+' attending</b><br>'+x.names.map(esc).join('<br>')+'</p>';});if(!r.g.length)h+='<p class="mut">Nobody</p>';});
+if(ab.length)h+='<h4>Absent</h4><p>'+ab.map(esc).join('<br>')+'</p>';
+h+='<h4>Coaches on deck</h4>';coachesHere().forEach(function(c){h+='<p><b>'+c.team+'</b><br>'+(c.names.map(esc).join('<br>')||'None listed')+'</p>';});
+var miss=D.teams.filter(function(t){return !W().done[t.id];}).map(function(t){return t.id;});if(miss.length)h+='<p class="mut">Not submitted yet: '+miss.join(', ')+'. Everyone on those teams is counted as coming.</p>';
+return h+'</div>';}
+function reportText(){var L=['BRAMPTON ROYALS HPP · WEDNESDAY ATTENDANCE',fd(nextWed()),''];
+reportData().forEach(function(r){L.push(r.title.toUpperCase()+' · '+sum(r.g)+' PLAYERS ATTENDING');r.g.forEach(function(x){L.push(x.team+' · '+x.n+' attending');x.names.forEach(function(n){L.push('   '+n);});});L.push('');});
+var ab=absentList();if(ab.length){L.push('ABSENT');ab.forEach(function(n){L.push('   '+n);});L.push('');}
+L.push('COACHES ON DECK');coachesHere().forEach(function(c){L.push(c.team+': '+(c.names.join(', ')||'none listed'));});return L.join('\n');}
+function emails(){var e=[];D.teams.forEach(function(t){t.coaches.forEach(function(c){if(c.email)e.push(c.email);});});return e;}
+function vReport(){var em=emails();
+var h='<div class="bar"><button class="bk" data-a="admin" aria-label="Back">‹</button><div class="t"><b>Tuesday\'s email</b><div>Goes to '+em.length+' coach'+(em.length===1?'':'es')+'</div></div></div><div class="pad">';
+h+='<div class="note"><b>This sends by itself.</b> Every Tuesday at 6 pm it goes to every coach on the roster sheet, plus a Wednesday 2 pm update if anything changed. Nothing to press. </div>'+reportHtml();
+h+='<button class="lnk" data-a="send">Send a copy now from my email</button></div>';return h;}
+app.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a'),d=b.dataset,w=W(),armed=V.arm;V.arm=null;
+function P_(id){var r=null;allP().forEach(function(o){if(o.p.id===id)r=o.p;});return r;}
+if(a==='noop')return;
+if(a==='home')go('home');else if(a==='team'){V.tab='who';go('team',d.t);}else if(a==='tab'){V.tab=d.f;go('team');}
+else if(a==='abs'){var p=P_(d.p);snap(nm(p)+(w.absent[d.p]?' marked coming':' marked absent'));if(w.absent[d.p])delete w.absent[d.p];else w.absent[d.p]=1;save();push(V.t);render();}
+else if(a==='skip'){var p2=P_(d.p),s=w.skip[d.p]=w.skip[d.p]||{};snap(nm(p2)+' group change');if(s[d.k])delete s[d.k];else s[d.k]=1;save();push(V.t);render();}
+else if(a==='here'){var k=V.t+d.i;snap('coach change');w.here[k]=w.here[k]===false?true:false;save();push(V.t);render();}
+else if(a==='submit'){w.done[V.t]=1;save();push(V.t);V.toast='Saved. Thanks, Coach!';go('home');}
+else if(a==='admin')go('admin');
+else if(a==='unlock'){var pe=document.getElementById('pin'),c=(pe?pe.value:'').trim();V.pinBad=false;
+var ok=function(){V.admin=true;V.code=c;try{localStorage.setItem('rhpp_code',c);}catch(x){}syncMissingFg();render();};
+if(!API){if(c==='2027')ok();else{V.pinBad=true;render();}return;}
+post({action:'checkAdmin',code:c}).then(function(x){if(x.ok)ok();else{V.pinBad=true;render();}}).catch(function(){V.pinBad=true;render();});}
+else if(a==='lock'){V.admin=false;V.code='';try{localStorage.removeItem('rhpp_code');}catch(x){}render();}
+else if(a==='move'){if(!V.admin)return;V.sheet=d.p;render();}
+else if(a==='close'){if(e.target!==b&&b.classList.contains('ov'))return;V.sheet=null;render();}
+else if(a==='setfg'){if(!V.admin)return;var p3=P_(d.p);snap(nm(p3)+' moved');p3.fg=d.k;V.sheet=null;save();pushFg([p3.id]);V.toast=nm(p3)+' moved to '+lab(d.k)+' pm';render();}
+else if(a==='undo'){undo();}
+else if(a==='suggest'){if(!V.admin)return;if(armed==='suggest'){snap('reshuffle');suggest();pushFg();V.toast='All hours reshuffled';render();}else{V.arm='suggest';render();var dt=app.querySelector('details');if(dt)dt.open=true;}}
+else if(a==='report')go('report');
+else if(a==='send'){var em=emails();location.href='mailto:?bcc='+encodeURIComponent(em.join(','))+'&subject='+encodeURIComponent('Royals HPP · Wednesday attendance · '+fd(nextWed()))+'&body='+encodeURIComponent(reportText());}
+else if(a==='reset'){if(armed!=='reset'){V.arm='reset';render();return;}snap('new week');D.week=fresh();save();go('home');}
+});
+render();pull();document.addEventListener('visibilitychange',function(){if(!document.hidden)pull();});
+})();
+</script>
+</body>
+</html>
