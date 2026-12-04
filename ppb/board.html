@@ -1,0 +1,1040 @@
+<!-- BASELINE MINDSET · PROCESS POINT BOARD · v3.4 (board + trend reports in one box) -->
+<!-- Paste this whole block into a Systeme.io "Raw HTML" element. -->
+<div id="ppb-app"></div>
+<style>
+#ppb-app{--n:#0A1F3D;--g:#C9A84C;--c:#F5F2EE;--b:#e4dfd5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--n);background:var(--c);max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:40px;-webkit-tap-highlight-color:transparent;box-sizing:border-box;text-align:left;line-height:1.35}
+#ppb-app *{box-sizing:border-box}
+#ppb-app button{font-family:inherit;cursor:pointer;border:0;margin:0}
+#ppb-app .ppb-top{background:var(--n);color:#fff;text-align:center;padding:18px 12px 14px}
+#ppb-app .ppb-mark span{display:block;font-weight:800;letter-spacing:.32em;font-size:15px;padding-left:.32em;color:#fff}
+#ppb-app .ppb-mark i{display:block;width:120px;height:2px;background:var(--g);margin:5px auto}
+#ppb-app .ppb-sub{color:var(--g);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:8px}
+#ppb-app .ppb-pad{padding:16px}
+#ppb-app h2{font-size:24px;margin:2px 0 8px;color:var(--n)}
+#ppb-app .ppb-muted{color:#5b6779;font-size:14px}
+#ppb-app .ppb-big{display:block;width:100%;padding:18px 20px;border-radius:14px;font-size:20px;font-weight:800;margin:10px 0;text-align:left}
+#ppb-app .ppb-big small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:4px}
+#ppb-app .ppb-navy{background:var(--n);color:#fff}
+#ppb-app .ppb-gold{background:var(--g);color:var(--n)}
+#ppb-app .ppb-line{background:#fff;color:var(--n);border:2px solid var(--n)}
+#ppb-app .ppb-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#ppb-app .ppb-btn{padding:14px 10px;border-radius:12px;font-size:15px;font-weight:700;background:#fff;color:var(--n);border:1.5px solid var(--b)}
+#ppb-app .ppb-back{background:none;color:var(--n);font-size:15px;font-weight:700;padding:4px 0 10px}
+#ppb-app .ppb-l{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+#ppb-app .ppb-in{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid #cfc8ba;background:#fff;color:var(--n);font-family:inherit}
+#ppb-app .ppb-quote{text-align:center;font-style:italic;color:var(--n);margin:22px 0 8px;font-size:15px}
+#ppb-app .ppb-fb{display:block;text-align:center;color:#8a6d1f;font-weight:700;font-size:14px;margin-top:8px}
+#ppb-app .ppb-stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+#ppb-app .ppb-stat3 div{background:#fff;border-radius:12px;padding:10px;text-align:center;border:1.5px solid var(--b)}
+#ppb-app .ppb-stat3 b{display:block;font-size:22px}
+#ppb-app .ppb-stat3 small{font-size:12px;color:#5b6779}
+/* scoring */
+#ppb-app .ppb-sticky{position:sticky;top:0;z-index:20;background:var(--n);color:#fff;padding:10px 12px 8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#ppb-app .ppb-sr{display:flex;align-items:center;gap:10px}
+#ppb-app .ppb-back2{background:none;color:var(--g);font-size:28px;font-weight:700;padding:0 6px;line-height:1}
+#ppb-app .ppb-st{flex:1;font-size:15px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#ppb-app .ppb-tt{font-size:30px;font-weight:800;color:var(--g)}
+#ppb-app .ppb-tt small{font-size:12px;margin-left:3px;color:#fff;font-weight:600}
+#ppb-app .ppb-cols{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;-webkit-overflow-scrolling:touch}
+#ppb-app .ppb-chip{flex:0 0 auto;background:#1b3357;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;min-width:58px}
+#ppb-app .ppb-chip em{display:block;font-style:normal;font-size:12px;color:var(--g)}
+#ppb-app .ppb-chip.on{background:var(--g);color:var(--n)}
+#ppb-app .ppb-chip.on em{color:var(--n)}
+#ppb-app .ppb-chip.add{font-size:22px;min-width:46px}
+#ppb-app .ppb-now{font-size:14px;color:#5b6779;margin-bottom:6px}
+#ppb-app .ppb-sec{margin:14px 0}
+#ppb-app .ppb-sec h3{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;color:var(--n);border-bottom:2px solid var(--g);padding-bottom:4px}
+#ppb-app .ppb-sec h3 span{background:var(--n);color:var(--g);border-radius:20px;padding:2px 10px;letter-spacing:0;font-size:13px}
+#ppb-app .ppb-row{display:flex;gap:6px;margin:6px 0}
+#ppb-app .ppb-tap{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:12px;text-align:left;font-size:15px;color:var(--n);min-height:58px;border:1.5px solid var(--b)}
+#ppb-app .ppb-tap:active{background:#fbf3dc}
+#ppb-app .ppb-tap.fl{animation:ppbfl .45s ease-out}
+@keyframes ppbfl{0%{background:var(--g)}100%{background:#fff}}
+#ppb-app .ppb-lbl{flex:1;font-weight:600}
+#ppb-app .ppb-pts{background:var(--n);color:var(--g);font-weight:800;border-radius:8px;padding:6px 8px;font-size:14px}
+#ppb-app .ppb-cnt{min-width:30px;text-align:center;font-weight:800;color:#8a6d1f;font-size:16px}
+#ppb-app .ppb-minus{width:48px;border-radius:12px;background:#ece7dd;color:var(--n);font-size:24px;font-weight:700}
+#ppb-app .ppb-del{display:block;width:100%;background:none;color:#a33;font-weight:700;font-size:14px;padding:12px}
+/* detail */
+#ppb-app .ppb-hero{font-size:56px;font-weight:800;color:var(--n);line-height:1}
+#ppb-app .ppb-hero small{display:block;font-size:13px;color:#8a6d1f;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+#ppb-app .ppb-h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:22px 0 8px;border-bottom:2px solid var(--g);padding-bottom:4px}
+#ppb-app .ppb-bar{margin:8px 0}
+#ppb-app .ppb-bl{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+#ppb-app .ppb-bt{height:10px;background:#e6e0d4;border-radius:6px;overflow:hidden;margin-top:3px}
+#ppb-app .ppb-bt i{display:block;height:100%;background:var(--g)}
+#ppb-app .ppb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:12px;border:1.5px solid var(--b)}
+#ppb-app .ppb-tbl{border-collapse:collapse;font-size:13px;min-width:100%}
+#ppb-app .ppb-tbl th,#ppb-app .ppb-tbl td{padding:7px 6px;text-align:center;border-bottom:1px solid #eee;color:var(--n)}
+#ppb-app .ppb-tbl th{background:var(--n);color:#fff}
+#ppb-app .ppb-tbl .ppb-tl{text-align:left;min-width:170px}
+#ppb-app .ppb-tbl .ppb-tl em{color:#8a6d1f;font-style:normal;font-weight:700}
+#ppb-app .ppb-trs td{text-align:left;background:#f3eee3;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+#ppb-app .ppb-tf td{font-weight:800;background:#fbf3dc}
+/* history */
+#ppb-app .ppb-tabs{display:flex;gap:6px;margin:6px 0 12px}
+#ppb-app .ppb-tab{flex:1;padding:10px;border-radius:10px;background:#fff;color:var(--n);font-weight:700;font-size:14px;border:1.5px solid var(--b)}
+#ppb-app .ppb-tab.on{background:var(--n);color:#fff;border-color:var(--n)}
+#ppb-app .ppb-hrow{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border-radius:12px;padding:12px;margin:6px 0;text-align:left;color:var(--n);border:1.5px solid var(--b)}
+#ppb-app .ppb-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:4px 6px;background:var(--n);color:#fff}
+#ppb-app .ppb-tag.p{background:var(--g);color:var(--n)}
+#ppb-app .ppb-hl{flex:1}
+#ppb-app .ppb-hl b{display:block;font-size:15px}
+#ppb-app .ppb-hl small{color:#5b6779}
+#ppb-app .ppb-hn{font-size:22px;font-weight:800}
+#ppb-app .ppb-empty{background:#fff;border-radius:12px;padding:18px;text-align:center;color:#5b6779;border:1.5px dashed #cfc8ba}
+/* chart */
+#ppb-app .ppb-chart{background:#fff;border-radius:12px;padding:8px;border:1.5px solid var(--b)}
+#ppb-app .ppb-leg{display:flex;gap:14px;font-size:13px;margin:8px 4px 0}
+#ppb-app .ppb-leg i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}
+/* edit */
+#ppb-app .ppb-esec{background:#fff;border-radius:12px;padding:10px;margin:10px 0;border:1.5px solid var(--b)}
+#ppb-app .ppb-erow{display:flex;gap:6px;margin:6px 0;align-items:center}
+#ppb-app .ppb-erow .ppb-in{padding:10px}
+#ppb-app .ppb-sn{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+#ppb-app .ppb-num{width:70px!important;flex:0 0 70px;text-align:center}
+#ppb-app .ppb-x{flex:0 0 40px;height:40px;border-radius:10px;background:#f1e3e3;color:#a33;font-size:20px;font-weight:700}
+#ppb-app .ppb-add{background:none;color:#8a6d1f;font-weight:800;font-size:14px;padding:8px 0}
+#ppb-app .ppb-note{background:#fbf3dc;border-left:4px solid var(--g);padding:10px 12px;border-radius:8px;font-size:14px;margin:8px 0}
+</style>
+<style>
+#ppb-app .ppb-tag.l{background:#1b6b4a;color:#fff}
+#ppb-app .ppb-vs{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 0 2px}
+#ppb-app .ppb-vs div{flex:1;text-align:center;border-radius:10px;padding:6px 4px;background:#1b3357}
+#ppb-app .ppb-vs div.f{outline:2px solid var(--g)}
+#ppb-app .ppb-vs b{display:block;font-size:28px;color:var(--g);line-height:1.1}
+#ppb-app .ppb-vs small{font-size:12px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ppb-app .ppb-vs i{font-style:normal;color:#fff;font-weight:800}
+#ppb-app .ppb-fld{font-size:12px;color:#c9d1dc;text-align:center;margin-top:4px}
+#ppb-app .ppb-mu{background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:10px;margin:8px 0}
+#ppb-app .ppb-mu label{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+#ppb-app .ppb-mu label span{width:66px;flex:0 0 66px}
+#ppb-app .ppb-mu select{flex:1;font-size:16px;padding:10px;border-radius:10px;border:1.5px solid #cfc8ba;background:#fff;color:var(--n);font-family:inherit;text-transform:none;letter-spacing:0;font-weight:600}
+#ppb-app .ppb-abn{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+#ppb-app .ppb-abn b{font-size:15px}
+#ppb-app .ppb-next{background:var(--n);color:#fff;border-radius:10px;padding:12px 16px;font-weight:800;font-size:15px}
+#ppb-app .ppb-who{font-size:12px;color:#8a6d1f;font-weight:700;letter-spacing:0;text-transform:none}
+#ppb-app .ppb-pick{background:#fbf3dc;border-radius:10px;padding:10px;font-size:14px;color:#5b6779}
+#ppb-app .ppb-rrow{display:flex;gap:6px;align-items:center;margin:6px 0}
+#ppb-app .ppb-rrow .ppb-in{padding:10px}
+#ppb-app .ppb-tg{flex:0 0 44px;height:44px;border-radius:10px;background:#ece7dd;color:var(--n);font-weight:800;font-size:14px}
+#ppb-app .ppb-tg.on{background:var(--n);color:var(--g)}
+#ppb-app .ppb-tg.w{flex:0 0 auto;padding:0 10px;font-size:12px}
+#ppb-app .ppb-arow{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:8px 10px;margin:6px 0}
+#ppb-app .ppb-arow b{flex:1;font-size:15px}
+#ppb-app .ppb-arow em{font-style:normal;font-size:11px;color:#8a6d1f;font-weight:800;margin-left:4px}
+#ppb-app .ppb-win{background:var(--n);color:#fff;border-radius:14px;padding:14px;text-align:center;margin:10px 0}
+#ppb-app .ppb-win b{display:block;font-size:22px;color:var(--g)}
+#ppb-app .ppb-top3{display:flex;gap:8px;margin:8px 0}
+#ppb-app .ppb-top3 div{flex:1;background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:10px 6px;text-align:center;min-width:0}
+#ppb-app .ppb-top3 b{display:block;font-size:20px}
+#ppb-app .ppb-top3 small{display:block;font-size:12px;color:#5b6779;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ppb-app .ppb-irow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
+#ppb-app .ppb-irow span:last-child{font-weight:800;white-space:nowrap}
+
+#ppb-app .ppb-top{cursor:pointer}
+#ppb-app .ppb-nav{position:sticky;bottom:0;z-index:15;display:flex;background:var(--n);border-top:2px solid var(--g);margin-top:18px}
+#ppb-app .ppb-nav button{flex:1;background:none;color:#fff;font-size:12px;font-weight:700;padding:10px 2px 12px;letter-spacing:.04em}
+#ppb-app .ppb-nav button b{display:block;font-size:18px;color:var(--g);line-height:1.2}
+#ppb-app .ppb-nav button.on{color:var(--g)}
+#ppb-app .ppb-ov{position:fixed;inset:0;z-index:999;background:rgba(10,31,61,.6);display:flex;align-items:flex-end;justify-content:center}
+#ppb-app .ppb-sheet{background:var(--c);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 16px 24px;max-height:90vh;overflow:auto}
+#ppb-app .ppb-sheet h2{margin-top:0}
+#ppb-app .ppb-sheet textarea{width:100%;min-height:220px;font-size:15px;line-height:1.4;padding:12px;border-radius:10px;border:1.5px solid #cfc8ba;font-family:inherit;color:var(--n)}
+#ppb-app .ppb-pc{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px;font-size:14px}
+#ppb-app .ppb-pc b{font-size:24px;color:var(--n)}
+#ppb-app .ppb-pg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#ppb-app .ppb-pb{border-radius:10px;padding:12px 4px;font-size:14px;font-weight:800;background:#ece7dd;color:var(--n);min-height:50px}
+#ppb-app .ppb-pb.b{background:#e3ecf7}
+#ppb-app .ppb-pb.s{background:#fbf3dc}
+#ppb-app .ppb-pb:disabled{opacity:.35}
+#ppb-app .ppb-done{background:var(--g);color:var(--n);border-radius:10px;padding:8px 10px;font-weight:800;font-size:14px;margin-top:6px;text-align:center}
+#ppb-app .ppb-next.go{background:var(--g);color:var(--n)}
+#ppb-app .ppb-auto{font-size:11px;color:#1b6b4a;font-weight:800}
+#ppb-app .ppb-ct{background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:10px;margin:6px 0}
+#ppb-app .ppb-ct .ppb-in{margin:4px 0}
+#ppb-app .ppb-chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+#ppb-app .ppb-chk input{width:22px;height:22px}
+#ppb-app .ppb-num2{width:64px!important;flex:0 0 64px;text-align:center}
+
+@media (min-width:820px){
+#ppb-app.wide{max-width:1180px}
+#ppb-app.wide .ppb-secs{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+#ppb-app.wide .ppb-l2{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+#ppb-app.wide .ppb-lcol{position:sticky;top:84px;margin-top:8px}
+#ppb-app.wide .ppb-rcol .ppb-secs .ppb-sec:first-child{margin-top:8px}
+#ppb-app.wide .ppb-tap{min-height:64px;font-size:16px}
+#ppb-app.wide .ppb-pb{min-height:60px;font-size:15px}
+}
+#ppb-app .ppb-card{background:#fff;border:1.5px solid var(--b);border-radius:14px;padding:14px;margin:12px 0}
+#ppb-app .ppb-card h3{margin:0 0 6px;font-size:18px}
+#ppb-app .ppb-code{font-size:34px;font-weight:800;letter-spacing:.18em;color:var(--n);background:#fbf3dc;border-radius:12px;padding:10px;text-align:center;margin:8px 0}
+#ppb-app .ppb-stat{font-size:13px;color:#5b6779;margin:-4px 0 6px}
+#ppb-app .ppb-stat a,#ppb-app .ppb-link{color:#8a6d1f;font-weight:800;background:none;padding:0;font-size:13px;text-decoration:underline;cursor:pointer}
+#ppb-app .ppb-err{background:#f8e1e1;color:#7a1f1f;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}
+#ppb-app .ppb-pcard{background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:10px;margin:8px 0}
+#ppb-app .ppb-pcard .ppb-pname{font-size:17px;font-weight:700}
+#ppb-app .ppb-pcard .ppb-rrow{margin:8px 0 0}
+#ppb-app .ppb-pl{font-weight:800;color:#8a6d1f}
+#ppb-app textarea.ppb-in{font-family:inherit;min-height:120px}
+#ppb-app .ppb-pg{grid-template-columns:repeat(6,1fr)}
+#ppb-app .ppb-pg .ppb-pb{grid-column:span 2}
+#ppb-app .ppb-pg .ppb-pb.w3{grid-column:span 3}
+#ppb-app .ppb-pb.x{background:#e6f1ea}
+#ppb-app .ppb-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1000;background:#1b6b4a;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:92vw;transition:opacity .4s;line-height:1.35}
+#ppb-app .ppb-toast b{color:#C9A84C;margin-right:4px}
+#ppb-app .ppb-top{padding:26px 12px 20px}
+#ppb-app .ppb-mark span{font-size:23px;letter-spacing:.3em;padding-left:.3em}
+#ppb-app .ppb-mark i{width:190px;height:3px;margin:8px auto}
+#ppb-app .ppb-sub{font-size:15px;letter-spacing:.2em;margin-top:12px;font-weight:700}
+</style>
+<script>
+(function(){
+var root=document.getElementById('ppb-app');if(!root)return;
+var KEY='ppb_data_v1';
+function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);}
+function I(l,p){return{id:uid(),label:l,pts:p};}
+function gameBoard(){return[
+{name:'Pace of Game',items:[I('Team energy',1)]},
+{name:'Pitcher',items:[I('First pitch thrown for a strike',1),I('Win the 1-1 count',2),I('Batter out in under 4 pitches',3),I('No freebies in the inning (HBP, BB, PB, WP, SB, E)',4),I('1-2-3 inning',2),I('12 pitches or less in an inning',3),I('Win the 3-2 battle',2)]},
+{name:'Defence',items:[I('Catcher blocks',3)]},
+{name:'Offense',items:[I('Any freebie (HBP, BB, PB, WP, error)',2),I('QAB (7 pitches or solid contact)',2),I('Good aggressive swing on 0-0 count',4),I('Quality two-strike approach',4)]},
+{name:'Mental Performance',items:[I('Pre-inning mental rehearsal or shadow bullpen (pitcher)',4),I('Pre at-bat mental rehearsal (hitter)',4),I('Appropriate use of release routine (pitcher & hitter)',2)]}];}
+function practiceBoard(){return[
+{name:'Practice Energy',items:[I('Team energy & communication',1),I('Ready and on time to start the station',2)]},
+{name:'Pitching (Bullpen)',items:[I('First pitch strike',1),I('Win the 1-1 count (sim or live)',2),I('Hit the target 3 in a row',2),I('Shadow bullpen or mental rehearsal before throwing',4)]},
+{name:'Defence',items:[I('Clean rep: field, transfer, throw',1),I('Catcher blocks',3),I('Communication on every ball',2)]},
+{name:'Hitting (Cage)',items:[I('Quality rep: solid contact',1),I('Good aggressive swing on first good pitch',3),I('Quality two-strike approach rep',2)]},
+{name:'Mental Performance',items:[I('Pre at-bat mental rehearsal (hitter)',4),I('Appropriate use of release routine',2),I('Breath Ladder used before a rep or station',2),I('Names the process after a bad rep',2)]}];}
+function labBoard(){return[
+{name:'Pitcher',role:'p',items:[I('First pitch strike',1),I('Win the 1-1 battle',2),I('Batter out in under 4 pitches',3),I('Win the comeback battle (behind 2-1 or 3-1)',2),I('Win the 3-2 battle',2),I('Release routine after a tough moment',2)]},
+{name:'Hitter',role:'h',items:[I('Good aggressive swing on 0-0',4),I('Quality two-strike approach',4),I('QAB: 7 pitches or solid contact',2),I('Win the 3-2 battle',2),I('Earns a freebie (BB, HBP)',2),I('Release routine after a tough moment',2)]},
+{name:'Catcher',role:'c',items:[I('Blocks',3),I('Resets the pitcher',2),I('Release routine after a tough moment',2)]},
+{name:'End of inning',role:'i',items:[I('No freebies in the inning (HBP, BB, PB, WP, SB, E)',4),I('1-2-3 inning',2),I('12 pitches or less in the inning',3),I('Team energy',1)]}];}
+function fresh(){return{team:'',roster:[],boards:{game:gameBoard(),practice:practiceBoard(),liveab:labBoard()},sessions:[],cur:null};}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.boards&&d.sessions){if(!d.roster)d.roster=[];if(!d.boards.liveab)d.boards.liveab=labBoard();return d;}}}catch(e){}return null;}
+var S=load()||fresh();
+var C={st:'loading'};
+function save(){saveLocal();if(inTeam())schedulePush();}
+var V={paste:false,v:'home',p:null,pt:false,absent:{},modal:null,rep:null,open:-1,col:0,tt:'liveab',hf:'all',eb:'liveab',arm:null,flash:null,vs:false,asg:{},both:{},tmp:{}};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function tot(s,f){var t=0;s.taps.forEach(function(x){if(!f||f(x))t+=x.p;});return t;}
+function imap(s){var m={};s.board.forEach(function(sec,si){sec.items.forEach(function(it){m[it.id]={it:it,si:si};});});return m;}
+function secTot(s,si){var m=imap(s);return tot(s,function(x){return m[x.i]&&m[x.i].si===si;});}
+function mentalIdx(s){var idx=-1;s.board.forEach(function(sec,i){if(/mental/i.test(sec.name))idx=i;});return idx;}
+function mentalTot(s){var i=mentalIdx(s);return i<0?0:secTot(s,i);}
+function cn(s,i){return(s.type==='game'?'Inning ':'Station ')+(i+1);}
+function cs(s,i){return(s.type==='game'?'Inn ':'Stn ')+(i+1);}
+function tl(t){return t==='game'?'Game':t==='liveab'?'Live ABs':'Practice';}
+function fd(iso){try{return new Date(iso).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}catch(e){return String(iso).slice(0,10);}}
+function md(iso){var d=new Date(iso);return(d.getMonth()+1)+'/'+d.getDate();}
+function find(id){for(var i=0;i<S.sessions.length;i++)if(S.sessions[i].id===id)return S.sessions[i];return null;}
+function pname(s,id){if(!id)return '';if(s&&s.names&&s.names[id])return s.names[id];for(var i=0;i<S.roster.length;i++)if(S.roster[i].id===id)return S.roster[i].name;return 'Player';}
+function other(x){return x==='A'?'B':'A';}
+var HEAD='<div class="ppb-top" data-a="go" data-v="home" title="Home"><div class="ppb-mark"><span>BASELINE</span><i></i><span>MINDSET</span></div><div class="ppb-sub">Process Point Board</div></div>';
+function go(v,p){V.v=v;V.p=(p==null?null:p);render();try{var y=root.getBoundingClientRect().top+window.pageYOffset;if(window.pageYOffset>y)window.scrollTo(0,y);}catch(e){}}
+function render(){var f={home:vHome,team:vTeam,'new':vNew,score:vScore,hist:vHist,det:vDet,trend:vTrend,edit:vEdit,backup:vBackup,roster:vRoster,newlab:vNewLab,lab:vLab,players:vPlayers,player:vPlayer,account:vAccount}[V.v]||vHome;
+var bare=(V.v==='score'||V.v==='lab')&&S.cur;var body=f();
+var nav=bare||!S.team?'':'<div class="ppb-nav">'+[['home','⌂','Home'],['hist','☰','History'],['players','●','Players'],['trend','↗','Trends'],['account','⚑','Team']].map(function(n){return '<button class="'+(V.v===n[0]||(n[0]==='players'&&V.v==='player')||(n[0]==='hist'&&V.v==='det')?'on':'')+'" data-a="go" data-v="'+n[0]+'"><b>'+n[1]+'</b>'+n[2]+'</button>';}).join('')+'</div>';
+root.className=bare?'wide':'';root.innerHTML=(bare?'':HEAD)+body+nav+modal();
+var on=root.querySelector('.ppb-chip.on');if(on){var bar=on.parentNode;bar.scrollLeft=on.offsetLeft-bar.clientWidth/2+on.clientWidth/2;}}
+var PAD='<div class="ppb-pad">',BACK='<button class="ppb-back" data-a="go" data-v="home">‹ Home</button>';
+
+function vTeam(){return PAD+'<h2>Welcome, Coach</h2><p class="ppb-muted">Set up your team once. Everything saves on this phone.</p><label class="ppb-l">Team name</label><input id="ppb-team" class="ppb-in" placeholder="e.g. Royals 17U" value="'+esc(S.team)+'"><button class="ppb-big ppb-navy" data-a="saveteam">Save team</button>'+(C.st!=='off'?'<div class="ppb-card"><h3>Joining your team\'s shared account?</h3><p class="ppb-muted">If your head coach already set up team access, sign in and enter the team code.</p><button class="ppb-big ppb-line" data-a="go" data-v="account">Sign in to my team</button></div>':'')+'</div>';}
+
+function vHome(){if(!S.team)return vTeam();
+var h=PAD+'<div class="ppb-muted">Team</div><h2>'+esc(S.team)+'</h2><div class="ppb-stat">'+(inTeam()?'Shared with your staff · '+(C.role==='head'?'head coach':'coach')+' '+esc(myName()):C.st==='off'?'Saved on this phone only':'Saved on this phone only · <button class="ppb-link" data-a="go" data-v="account">Set up team access</button>')+'</div>'+(C.msg&&inTeam()?'<div class="ppb-err">'+esc(C.msg)+'</div>':'');
+if(S.cur)h+='<button class="ppb-big ppb-gold" data-a="resume">Resume '+tl(S.cur.type)+'<small>'+(S.cur.label?esc(S.cur.label)+' · ':'')+tot(S.cur)+' points so far</small></button>';
+else h+='<button class="ppb-big ppb-navy" data-a="newlab">Start Live ABs<small>Team vs team or one-on-one</small></button><button class="ppb-big ppb-navy" data-a="new" data-t="game">Start Game<small>Game board, inning by inning</small></button><button class="ppb-big ppb-line" data-a="new" data-t="practice">Start Practice (Beta)<small>Best with a parent, manager or injured player keeping score</small></button>';
+function cnt(t){return S.sessions.filter(function(s){return s.type===t;}).length;}
+h+='<div class="ppb-stat3"><div><b>'+cnt('liveab')+'</b><small>Live AB days</small></div><div><b>'+cnt('game')+'</b><small>Games</small></div><div><b>'+cnt('practice')+'</b><small>Practices</small></div></div>';
+h+='<div class="ppb-grid2"><button class="ppb-btn" data-a="go" data-v="hist">History</button><button class="ppb-btn" data-a="go" data-v="trend">Trends</button><button class="ppb-btn" data-a="go" data-v="players">Players</button><button class="ppb-btn" data-a="go" data-v="roster">Roster ('+S.roster.length+')</button><button class="ppb-btn" data-a="go" data-v="edit">Edit Boards</button><button class="ppb-btn" data-a="go" data-v="backup">Team & Backup</button></div>';
+h+='<p class="ppb-quote">We compete to a standard, not a scoreboard.</p><a class="ppb-fb" href="mailto:coachkrismpm7@gmail.com?subject=Process%20Point%20Board%20feedback">Send feedback to Coach Kris</a></div>';return h;}
+
+/* ---------- roster ---------- */
+function vRoster(){var h=PAD+BACK+'<h2>Roster</h2><p class="ppb-muted">Add your players once. Tag pitchers <b>P</b> and catchers <b>C</b> so they show up first when you pick them. Tap <b>✉</b> to add a parent email for reports.</p><div class="ppb-rrow"><input id="ppb-newp" class="ppb-in" placeholder="Add a player: full name"><button class="ppb-btn" data-a="addp">Add</button></div><button class="ppb-add" data-a="pastebox">'+(V.paste?'− Hide paste box':'+ Paste a whole roster')+'</button>'+(V.paste?'<div class="ppb-ct"><p class="ppb-muted" style="margin:0 0 6px">One player per line. Number first is fine, e.g. <b>12 Jordan Smith</b>. Copy from Excel, Google Sheets, TeamSnap or a text.</p><textarea id="ppb-paste" class="ppb-in" rows="6" placeholder="12 Jordan Smith&#10;7 Alex Brown"></textarea><button class="ppb-big ppb-navy" data-a="pasteadd">Add these players</button></div>':'')+'';
+if(!S.roster.length)h+='<div class="ppb-empty">No players yet.</div>';
+S.roster.forEach(function(r,k){h+='<div class="ppb-pcard"><input class="ppb-in ppb-pname" data-f="rname" data-k="'+k+'" placeholder="Full name" value="'+esc(r.name)+'"><div class="ppb-rrow"><span class="ppb-pl">#</span><input class="ppb-in ppb-num2" data-f="rf" data-n="num" data-k="'+k+'" inputmode="numeric" placeholder="No." value="'+esc(r.num||'')+'"><button class="ppb-tg'+(r.P?' on':'')+'" data-a="rtag" data-t="P" data-k="'+k+'">P</button><button class="ppb-tg'+(r.C?' on':'')+'" data-a="rtag" data-t="C" data-k="'+k+'">C</button><button class="ppb-tg'+(r.parentEmail?' on':'')+'" data-a="ropen" data-k="'+k+'" aria-label="Contacts">✉</button><span style="flex:1"></span><button class="ppb-x" data-a="delp" data-k="'+k+'">'+(V.arm==='dp'+k?'!':'×')+'</button></div>';
+if(V.open===k)h+='<div class="ppb-ct"><input class="ppb-in" data-f="rf" data-n="parentName" data-k="'+k+'" placeholder="Parent name" value="'+esc(r.parentName||'')+'"><input class="ppb-in" type="email" data-f="rf" data-n="parentEmail" data-k="'+k+'" placeholder="Parent email (reports go here)" value="'+esc(r.parentEmail||'')+'"><input class="ppb-in" type="email" data-f="rf" data-n="email" data-k="'+k+'" placeholder="Player email (copied on reports, optional)" value="'+esc(r.email||'')+'"><label class="ppb-chk"><input type="checkbox" data-f="consent" data-k="'+k+'"'+(r.consent?' checked':'')+'> Parent agreed to receive process reports by email</label></div>';h+='</div>';});
+if(V.arm&&V.arm.indexOf('dp')===0)h+='<div class="ppb-note">Tap <b>!</b> again to remove that player. Their past points stay in History.</div>';
+return h+'</div>';}
+
+/* ---------- live ABs setup ---------- */
+function vNewLab(){var t=V.tmp;
+var h=PAD+BACK+'<h2>Live ABs</h2>';
+if(S.roster.length<2)return h+'<div class="ppb-empty">Add your roster first so you can pick pitchers, hitters and catchers.</div><button class="ppb-big ppb-navy" data-a="go" data-v="roster">Set up roster</button></div>';
+h+='<div class="ppb-tabs"><button class="ppb-tab'+(!V.vs?' on':'')+'" data-a="vs" data-f="0">Live ABs</button><button class="ppb-tab'+(V.vs?' on':'')+'" data-a="vs" data-f="1">Team vs team</button></div>';
+h+='<p class="ppb-muted">'+(V.vs?'Split into two sides. Pitchers and catchers score for the side in the field, hitters for the side at bat.':'Pick a pitcher, a catcher and the hitters coming up. Every player\'s points go to their season trends.')+'</p>';
+h+='<label class="ppb-chk"><input type="checkbox" id="ppb-pt"'+(V.pt?' checked':'')+'> Track pitches (optional). Tap each pitch and the app keeps the count, auto-scores first-pitch strikes, 7-pitch at-bats and walks, and adds pitch data to player trends.</label>';
+h+='<label class="ppb-l">Today\'s focus (optional)</label><input id="ppb-lab" class="ppb-in" data-t="1" placeholder="e.g. Win the 1-1 battle" value="'+esc(t['ppb-lab']||'')+'">';
+if(V.vs){h+='<div class="ppb-grid2"><div><label class="ppb-l">Side A</label><input id="ppb-sa" class="ppb-in" data-t="1" value="'+esc(t['ppb-sa']||'Navy')+'"></div><div><label class="ppb-l">Side B</label><input id="ppb-sb" class="ppb-in" data-t="1" value="'+esc(t['ppb-sb']||'Gold')+'"></div></div>';
+h+='<label class="ppb-l">Pick sides</label>';var ca=0,cb=0;
+var cx=0;S.roster.forEach(function(r){var a=V.asg[r.id],ab=!!V.absent[r.id];if(ab)cx++;else{if(a==='A')ca++;if(a==='B')cb++;}
+h+='<div class="ppb-arow"'+(ab?' style="opacity:.55"':'')+'><b>'+esc((r.num?'#'+r.num+' ':'')+r.name)+(r.P?'<em>P</em>':'')+(r.C?'<em>C</em>':'')+'</b><button class="ppb-tg'+(a==='A'&&!ab?' on':'')+'" data-a="asg" data-id="'+r.id+'" data-f="A">A</button><button class="ppb-tg'+(a==='B'&&!ab?' on':'')+'" data-a="asg" data-id="'+r.id+'" data-f="B">B</button>'+(r.C&&!ab?'<button class="ppb-tg w'+(V.both[r.id]?' on':'')+'" data-a="both" data-id="'+r.id+'">Catches both</button>':'')+'<button class="ppb-tg w'+(ab?' on':'')+'" data-a="absent" data-id="'+r.id+'">Absent</button></div>';});
+h+='<p class="ppb-muted">Side A: '+ca+' · Side B: '+cb+' · Absent: '+cx+'</p>';}
+else{h+='<label class="ppb-l">Who\'s here today?</label>';var here=0;S.roster.forEach(function(r){var ab=!!V.absent[r.id];if(!ab)here++;
+h+='<div class="ppb-arow"'+(ab?' style="opacity:.55"':'')+'><b>'+esc((r.num?'#'+r.num+' ':'')+r.name)+(r.P?'<em>P</em>':'')+(r.C?'<em>C</em>':'')+'</b><button class="ppb-tg w'+(ab?' on':'')+'" data-a="absent" data-id="'+r.id+'">'+(ab?'Absent':'Here')+'</button></div>';});
+h+='<p class="ppb-muted">'+here+' here · '+(S.roster.length-here)+' absent. Tap a player to switch.</p>';}
+return h+'<button class="ppb-big ppb-navy" data-a="startlab">Start '+(V.vs?'team vs team':'live ABs')+'</button></div>';}
+function initAsg(){V.asg={};V.both={};S.roster.forEach(function(r,i){V.asg[r.id]=i%2?'B':'A';});}
+
+function elig(s,role){var ids=Object.keys(s.names);var out=ids.filter(function(id){if(!s.vs)return true;var a=s.asg[id];
+if(role==='p')return a===s.field;if(role==='c')return a===s.field||!!s.both[id];return a===other(s.field);});
+var tag=role==='p'?'P':role==='c'?'C':null;if(tag)out.sort(function(x,y){return(s.tags[y]&&s.tags[y][tag]?1:0)-(s.tags[x]&&s.tags[x][tag]?1:0);});
+if(role==='h'&&!s.vs){out=out.filter(function(id){var ab=s.abs[s.abs.length-1];return !ab||(id!==ab.p&&id!==ab.c);});}
+return s.order?out.sort(function(a,b){return role==='h'?s.order.indexOf(a)-s.order.indexOf(b):0;}):out;}
+function firstTag(s,role,tag){var l=elig(s,role);for(var i=0;i<l.length;i++)if(s.tags[l[i]]&&s.tags[l[i]][tag])return l[i];return l[0]||'';}
+function nextHitter(s,after){var l=elig(s,'h');if(!l.length)return '';var i=l.indexOf(after);return l[(i+1)%l.length];}
+
+/* ---------- live ABs scoring ---------- */
+function vLab(){var s=S.cur;if(!s||s.type!=='liveab')return vHome();var n=s.abs.length-1,ab=s.abs[n];
+var h='<div class="ppb-sticky"><div class="ppb-sr"><button class="ppb-back2" data-a="leave" aria-label="Leave">‹</button><div class="ppb-st"><b>'+(s.vs?'Team vs team':'Live ABs')+'</b>'+(s.label?' · '+esc(s.label):'')+'</div>'+(s.vs?'':'<div class="ppb-tt">'+tot(s)+'<small>pts</small></div>')+'</div>';
+if(s.vs){h+='<div class="ppb-vs"><div class="'+(s.field==='A'?'f':'')+'"><small>'+esc(s.sides.A)+'</small><b>'+tot(s,function(x){return x.sd==='A';})+'</b></div><i>vs</i><div class="'+(s.field==='B'?'f':'')+'"><small>'+esc(s.sides.B)+'</small><b>'+tot(s,function(x){return x.sd==='B';})+'</b></div></div><div class="ppb-fld">Inning '+(s.inn+1)+' · '+esc(s.sides[s.field])+' in the field · '+esc(s.sides[other(s.field)])+' at bat</div>';}
+h+='</div><div class="ppb-pad"><div class="ppb-l2"><div class="ppb-lcol"><div class="ppb-mu">';
+[['p','Pitcher'],['h','Hitter'],['c','Catcher']].forEach(function(r){var l=elig(s,r[0]);
+h+='<label><span>'+r[1]+'</span><select data-f="ab" data-r="'+r[0]+'"><option value="">'+(r[0]==='c'?'No catcher':'Pick '+r[1].toLowerCase())+'</option>';
+l.forEach(function(id){h+='<option value="'+id+'"'+(ab[r[0]]===id?' selected':'')+'>'+esc(pname(s,id))+'</option>';});
+if(ab[r[0]]&&l.indexOf(ab[r[0]])<0)h+='<option value="'+ab[r[0]]+'" selected>'+esc(pname(s,ab[r[0]]))+'</option>';
+h+='</select></label>';});
+var cc=cnt(ab);
+if(s.pt){h+='<div class="ppb-pc"><span>Count <b>'+cc.b+'-'+cc.k+'</b> · '+cc.n+' pitch'+(cc.n===1?'':'es')+'</span><span>'+(ab.p?esc(pname(s,ab.p).replace(/^#\S+ /,''))+': '+pitcherCount(s,ab.p)+' total':'')+'</span></div><div class="ppb-pg">';
+[['B','Ball','b'],['K','Strike looking','s'],['S','Swing & miss','s'],['F','Foul','s w3'],['H','Hit by pitch','b w3'],['X','In play: solid contact','x w3'],['W','In play: weak contact','x w3']].forEach(function(q){h+='<button class="ppb-pb '+q[2]+'" data-a="pitch" data-c="'+q[0]+'"'+(cc.done||!ab.p||!ab.h?' disabled':'')+'>'+q[1]+'</button>';});
+h+='</div>';if(cc.done)h+='<div class="ppb-done">At-bat over: '+(cc.done==='In play'?(ab.pitches[ab.pitches.length-1]==='W'?'weak contact':'solid contact'):cc.done.toLowerCase())+'. Tap Next batter when ready.</div>';
+h+='<button class="ppb-add" data-a="undopitch">Undo last pitch</button>';}
+h+='<div class="ppb-abn"><b>At-bat '+(n+1)+'</b><button class="ppb-next'+(cc.done?' go':'')+'" data-a="nextab">Next batter ›</button></div></div></div><div class="ppb-rcol"><div class="ppb-secs">';
+s.board.forEach(function(sec,si){var role=sec.role,pl=role==='i'?ab.p:ab[role];
+h+='<div class="ppb-sec"><h3>'+esc(sec.name)+' <span class="ppb-who">'+(role==='i'?'Inning '+(s.inn+1):esc(pname(s,pl)))+'</span><span>'+secTot(s,si)+'</span></h3>';
+if(!pl&&role!=='i'){h+='<div class="ppb-pick">Pick a '+sec.name.toLowerCase()+' above to score this section.</div></div>';return;}
+sec.items.forEach(function(it){var n2=s.taps.filter(function(x){return x.i===it.id&&(role==='i'?x.inn===s.inn:x.ab===n);}).length;
+var au=s.taps.some(function(x){return x.i===it.id&&x.ab===n&&x.auto;});
+h+='<div class="ppb-row"><button class="ppb-tap'+(V.flash===it.id?' fl':'')+'" data-a="ltap" data-id="'+it.id+'"><span class="ppb-lbl">'+esc(it.label)+(au?' <span class="ppb-auto">auto</span>':'')+'</span><span class="ppb-pts">+'+it.pts+'</span><span class="ppb-cnt">'+(n2?'×'+n2:'')+'</span></button><button class="ppb-minus" data-a="luntap" data-id="'+it.id+'" aria-label="Remove one">−</button></div>';});
+h+='</div>';});
+h+='</div><div class="ppb-grid2"><button class="ppb-btn" data-a="undo">Undo last tap</button><button class="ppb-btn" data-a="endinn">'+(s.vs?'End inning · switch':'End inning / set')+'</button></div><button class="ppb-big ppb-gold" data-a="finish">Finish & Save<small>Saves to History, Trends and Players</small></button><button class="ppb-del" data-a="discard">'+(V.arm==='discard'?'Tap again to discard this session':'Discard')+'</button></div></div></div>';return h;}
+
+/* ---------- practice / game scoring ---------- */
+function vNew(){var t=V.p,g=t==='game',o='';for(var i=1;i<=12;i++)o+='<option value="'+i+'"'+(i===(g?7:6)?' selected':'')+'>'+i+'</option>';
+return PAD+BACK+'<h2>New '+tl(t)+'</h2><label class="ppb-l">'+(g?'Opponent':'Today\'s focus')+' (optional)</label><input id="ppb-lab" class="ppb-in" placeholder="'+(g?'e.g. Tigers':'e.g. Two-strike approach')+'"><label class="ppb-l">'+(g?'Innings':'Practice stations')+'</label><select id="ppb-cols" class="ppb-in">'+o+'</select><p class="ppb-muted">You can add more '+(g?'innings':'stations')+' while scoring.</p><button class="ppb-big ppb-navy" data-a="start" data-t="'+t+'">Start '+tl(t)+'</button></div>';}
+
+function vScore(){var s=S.cur;if(!s)return vHome();if(s.type==='liveab')return vLab();if(V.col>=s.cols)V.col=s.cols-1;var c=V.col;
+var h='<div class="ppb-sticky"><div class="ppb-sr"><button class="ppb-back2" data-a="leave" aria-label="Leave">‹</button><div class="ppb-st"><b>'+tl(s.type)+'</b>'+(s.label?' · '+esc(s.label):'')+'</div><div class="ppb-tt">'+tot(s)+'<small>pts</small></div></div><div class="ppb-cols">';
+for(var i=0;i<s.cols;i++){var ci=i;h+='<button class="ppb-chip'+(i===c?' on':'')+'" data-a="col" data-c="'+i+'">'+cs(s,i)+'<em>'+tot(s,function(x){return x.c===ci;})+'</em></button>';}
+h+='<button class="ppb-chip add" data-a="addcol" aria-label="Add">+</button></div></div>'+PAD+'<div class="ppb-now">Scoring <b>'+cn(s,c)+'</b> · tap a row to add points</div><div class="ppb-secs">';
+s.board.forEach(function(sec,si){h+='<div class="ppb-sec"><h3>'+esc(sec.name)+'<span>'+secTot(s,si)+'</span></h3>';
+sec.items.forEach(function(it){var n=s.taps.filter(function(x){return x.i===it.id&&x.c===c;}).length;
+h+='<div class="ppb-row"><button class="ppb-tap'+(V.flash===it.id?' fl':'')+'" data-a="tap" data-id="'+it.id+'"><span class="ppb-lbl">'+esc(it.label)+'</span><span class="ppb-pts">+'+it.pts+'</span><span class="ppb-cnt">'+(n?'×'+n:'')+'</span></button><button class="ppb-minus" data-a="untap" data-id="'+it.id+'" aria-label="Remove one">−</button></div>';});h+='</div>';});
+h+='</div><div class="ppb-grid2"><button class="ppb-btn" data-a="undo">Undo last tap</button><button class="ppb-btn" data-a="leave">Pause or leave</button></div><button class="ppb-big ppb-gold" data-a="finish">Finish & Save<small>Saves to History and Trends</small></button><button class="ppb-del" data-a="discard">'+(V.arm==='discard'?'Tap again to discard this '+tl(s.type).toLowerCase():'Discard')+'</button></div>';return h;}
+
+/* ---------- results ---------- */
+function bars(s){var T=tot(s),h='<h4 class="ppb-h4">Where our points came from</h4>';
+s.board.forEach(function(sec,si){var v=secTot(s,si),pc=T?Math.round(v/T*100):0;h+='<div class="ppb-bar"><div class="ppb-bl"><span>'+esc(sec.name)+'</span><b>'+v+(T?' · '+pc+'%':'')+'</b></div><div class="ppb-bt"><i style="width:'+pc+'%"></i></div></div>';});return h;}
+function delBtn(s){if(inTeam()&&!isHead())return '<p class="ppb-muted" style="text-align:center">Saved sessions are locked. Ask your head coach to delete one.</p>';return '<button class="ppb-del" data-a="delsess" data-p="'+s.id+'">'+(V.arm==='del'+s.id?'Tap again to delete for good':'Delete this session')+'</button>';}
+function sessPlayers(s){var m={};function g(id){if(!m[id])m[id]={id:id,pts:0,ab:0,bf:0,cg:0};return m[id];}
+s.abs.forEach(function(a){if(a.h)g(a.h).ab++;if(a.p)g(a.p).bf++;if(a.c)g(a.c).cg++;});
+s.taps.forEach(function(x){if(x.pl)g(x.pl).pts+=x.p;});
+return Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){return b.pts-a.pts;});}
+function vLabDet(s){var T=tot(s);
+var h=PAD+'<button class="ppb-back" data-a="go" data-v="hist">‹ History</button><div class="ppb-muted">'+fd(s.date)+' · '+(s.vs?'Team vs team':'Live ABs')+' · '+s.abs.length+' at-bats</div><h2>'+esc(s.label||(s.vs?'Team vs team':'Live ABs'))+'</h2>';
+if(s.vs){var a=tot(s,function(x){return x.sd==='A';}),b=tot(s,function(x){return x.sd==='B';});
+h+='<div class="ppb-win">'+(a===b?'All square':esc(a>b?s.sides.A:s.sides.B)+' wins the process battle')+'<b>'+esc(s.sides.A)+' '+a+' · '+esc(s.sides.B)+' '+b+'</b></div>';}
+else h+='<div class="ppb-hero">'+T+'<small>Process points</small></div>';
+var pl=sessPlayers(s);
+if(pl.length){h+='<h4 class="ppb-h4">Top process performers</h4><div class="ppb-top3">';pl.slice(0,3).forEach(function(p){h+='<div><b>'+p.pts+'</b><small>'+esc(pname(s,p.id))+'</small></div>';});h+='</div>';}
+h+=bars(s);
+h+='<h4 class="ppb-h4">Every player</h4><div class="ppb-scroll"><table class="ppb-tbl"><tr><th class="ppb-tl">Player</th>'+(s.vs?'<th>Side</th>':'')+'<th>AB</th><th>BF</th>'+(s.pt?'<th>P</th>':'')+'<th>C</th><th>Pts</th></tr>';
+pl.forEach(function(p){h+='<tr><td class="ppb-tl">'+esc(pname(s,p.id))+'</td>'+(s.vs?'<td>'+esc((s.sides[s.asg[p.id]]||'').slice(0,6))+'</td>':'')+'<td>'+(p.ab||'')+'</td><td>'+(p.bf||'')+'</td>'+(s.pt?'<td>'+(pitcherCount(s,p.id)||'')+'</td>':'')+'<td>'+(p.cg||'')+'</td><td><b>'+p.pts+'</b></td></tr>';});
+h+='</table></div><p class="ppb-muted">AB = at-bats as a hitter · BF = batters faced as a pitcher'+(s.pt?' · P = pitches thrown':'')+' · C = at-bats caught</p>';
+h+='<h4 class="ppb-h4">Send player reports</h4><p class="ppb-muted">Each report is written from today\'s taps. You can read and edit it before it goes to the parent.</p>';
+pl.forEach(function(p){var r=rosterOf(p.id),ok=r&&r.parentEmail&&r.consent;h+='<div class="ppb-arow"><b>'+esc(pname(s,p.id))+'<em>'+(ok?'parent email on file':'no parent email')+'</em></b><button class="ppb-next" data-a="report" data-p="'+p.id+'" data-s="'+s.id+'">Report</button></div>';});
+return h+delBtn(s)+'</div>';}
+function vDet(){var s=find(V.p);if(!s)return vHist();if(s.type==='liveab')return vLabDet(s);var T=tot(s),i;
+var h=PAD+'<button class="ppb-back" data-a="go" data-v="hist">‹ History</button><div class="ppb-muted">'+fd(s.date)+' · '+tl(s.type)+'</div><h2>'+esc(s.label||tl(s.type))+'</h2><div class="ppb-hero">'+T+'<small>Process points</small></div>'+bars(s);
+h+='<h4 class="ppb-h4">'+(s.type==='game'?'Inning by inning':'Station by station')+'</h4><div class="ppb-scroll"><table class="ppb-tbl"><tr><th class="ppb-tl"></th>';
+for(i=0;i<s.cols;i++)h+='<th>'+(i+1)+'</th>';h+='<th>Tot</th></tr>';
+s.board.forEach(function(sec){h+='<tr class="ppb-trs"><td colspan="'+(s.cols+2)+'">'+esc(sec.name)+'</td></tr>';
+sec.items.forEach(function(it){h+='<tr><td class="ppb-tl">'+esc(it.label)+' <em>+'+it.pts+'</em></td>';for(var k=0;k<s.cols;k++){var kk=k,v=tot(s,function(x){return x.i===it.id&&x.c===kk;});h+='<td>'+(v||'')+'</td>';}h+='<td><b>'+(tot(s,function(x){return x.i===it.id;})||'')+'</b></td></tr>';});});
+h+='<tr class="ppb-tf"><td class="ppb-tl">Total</td>';for(i=0;i<s.cols;i++){var ii=i;h+='<td>'+tot(s,function(x){return x.c===ii;})+'</td>';}h+='<td>'+T+'</td></tr></table></div>';
+return h+delBtn(s)+'</div>';}
+
+function vHist(){var f=V.hf,list=S.sessions.slice().sort(function(a,b){return a.date<b.date?1:-1;}).filter(function(s){return f==='all'||s.type===f;});
+var h=PAD+BACK+'<h2>History</h2><div class="ppb-tabs">';
+[['all','All'],['liveab','Live ABs'],['game','Games'],['practice','Practice']].forEach(function(t){h+='<button class="ppb-tab'+(f===t[0]?' on':'')+'" data-a="hf" data-f="'+t[0]+'">'+t[1]+'</button>';});h+='</div>';
+if(!list.length)h+='<div class="ppb-empty">Nothing saved yet. Finish a session and it shows up here.</div>';
+list.forEach(function(s){var sc=s.type==='liveab'&&s.vs?tot(s,function(x){return x.sd==='A';})+'-'+tot(s,function(x){return x.sd==='B';}):tot(s);
+h+='<button class="ppb-hrow" data-a="go" data-v="det" data-p="'+s.id+'"><span class="ppb-tag'+(s.type==='practice'?' p':s.type==='liveab'?' l':'')+'">'+tl(s.type)+'</span><span class="ppb-hl"><b>'+esc(s.label||(s.vs?'Team vs team':tl(s.type)))+'</b><small>'+fd(s.date)+'</small></span><span class="ppb-hn">'+sc+'</span></button>';});
+return h+'</div>';}
+
+/* ---------- trends ---------- */
+function vTrend(){var t=V.tt,list=S.sessions.filter(function(s){return s.type===t;}).sort(function(a,b){return a.date<b.date?-1:1;}).slice(-15);
+var nm=t==='game'?'games':t==='liveab'?'live AB days':'practices';
+var h=PAD+BACK+'<h2>Trends</h2><div class="ppb-tabs"><button class="ppb-tab'+(t==='liveab'?' on':'')+'" data-a="tt" data-f="liveab">Live ABs</button><button class="ppb-tab'+(t==='game'?' on':'')+'" data-a="tt" data-f="game">Games</button><button class="ppb-tab'+(t==='practice'?' on':'')+'" data-a="tt" data-f="practice">Practice</button></div>';
+if(t==='liveab')h+='<p class="ppb-muted">Points per at-bat, so short and long sessions compare fairly. For each player, open Players.</p>';
+if(list.length<2)return h+'<div class="ppb-empty">Save at least 2 '+nm+' to see your trend.</div></div>';
+var lab=t==='liveab';
+var vals=list.map(function(s){return lab?Math.round(tot(s)/Math.max(1,s.abs.length)*10)/10:tot(s);}),men=lab?null:list.map(mentalTot),n=vals.length;
+var avg=Math.round(vals.reduce(function(a,b){return a+b;},0)/n*10)/10,best=Math.max.apply(null,vals);
+h+='<div class="ppb-stat3"><div><b>'+vals[n-1]+'</b><small>Last</small></div><div><b>'+avg+'</b><small>Average</small></div><div><b>'+best+'</b><small>Best</small></div></div>';
+var W=340,H=210,L=30,R=12,T=20,B=30,mx=Math.max(best,1)*1.15;
+function X(i){return L+i*(W-L-R)/(n-1);}function Y(v){return T+(H-T-B)*(1-v/mx);}
+var g='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Points trend">';
+for(var k=0;k<=4;k++){var gv=Math.round(mx*k/4*10)/10,gy=Y(gv);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+gy+'" y2="'+gy+'" stroke="#ece7dd"/><text x="'+(L-5)+'" y="'+(gy+4)+'" font-size="10" text-anchor="end" fill="#5b6779">'+gv+'</text>';}
+if(men)g+='<polyline fill="none" stroke="#0A1F3D" stroke-width="2" stroke-dasharray="5 4" points="'+men.map(function(v,i){return X(i)+','+Y(v);}).join(' ')+'"/>';
+g+='<polyline fill="none" stroke="#C9A84C" stroke-width="3.5" stroke-linejoin="round" points="'+vals.map(function(v,i){return X(i)+','+Y(v);}).join(' ')+'"/>';
+vals.forEach(function(v,i){g+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4.5" fill="#C9A84C" stroke="#0A1F3D" stroke-width="1.5"/>';if(n<=10||i%2===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(Y(v)-9)+'" font-size="11" font-weight="700" text-anchor="middle" fill="#0A1F3D">'+v+'</text>';if(n<=8||i%2===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(H-10)+'" font-size="10" text-anchor="middle" fill="#5b6779">'+md(list[i].date)+'</text>';});
+g+='</svg>';
+h+='<div class="ppb-chart">'+g+'<div class="ppb-leg"><span><i style="background:#C9A84C"></i>'+(lab?'Points per at-bat':'Total points')+'</span>'+(men?'<span><i style="background:#0A1F3D"></i>Mental performance points</span>':'')+'</div></div>';
+function av(a){return a.reduce(function(x,y){return x+y;},0)/a.length;}
+var d=Math.round((av(vals.slice(Math.floor(n/2)))-av(vals.slice(0,Math.ceil(n/2))))*10)/10;
+h+='<div class="ppb-note">'+(d>0?'Up <b>'+d+' points</b> on average from your earlier '+nm+' to your recent ones.':d<0?'Down <b>'+(-d)+' points</b> on average from earlier to recent. Check which section dropped in History.':'Holding steady from earlier to recent.')+'</div></div>';return h;}
+
+/* ---------- players ---------- */
+function pstats(pid){var r={pts:0,ab:0,bf:0,cg:0,days:0,role:{p:0,h:0,c:0,i:0},items:{},series:[]};
+S.sessions.filter(function(s){return s.type==='liveab';}).sort(function(a,b){return a.date<b.date?-1:1;}).forEach(function(s){
+var inv=false,sp=0,m=imap(s);
+s.abs.forEach(function(a){if(a.h===pid){r.ab++;inv=true;}if(a.p===pid){r.bf++;inv=true;}if(a.c===pid){r.cg++;inv=true;}});
+s.taps.forEach(function(x){if(x.pl!==pid)return;inv=true;r.pts+=x.p;sp+=x.p;r.role[x.r]=(r.role[x.r]||0)+x.p;var it=m[x.i];var key=x.r+'|'+(it?it.it.label:'Item');r.items[key]=(r.items[key]||0)+1;});
+if(inv){r.days++;r.series.push({d:s.date,v:sp});}});return r;}
+function pct(a,b){return b?Math.round(a/b*100)+'%':'–';}
+function irow(a,b){return '<div class="ppb-irow"><span>'+a+'</span><span>'+b+'</span></div>';}
+function pitchData(pid){var h={pa:0,pit:0,fs:0,sw:0,con:0,beh:0,deep:0,bb:0},p={bf:0,pit:0,fps:0,st:0,bb:0};
+S.sessions.forEach(function(s){if(s.type!=='liveab'||!s.pt)return;s.abs.forEach(function(a){var ps=a.pitches||[];if(!ps.length)return;var c=cnt(a),bb=(c.done==='Walk'||c.done==='Hit by pitch')?1:0,f=ps[0];
+if(a.h===pid){h.pa++;h.pit+=ps.length;if(f==='S'||f==='F'||f==='X'||f==='W')h.fs++;if(f==='K'||f==='S'||f==='F')h.beh++;if(ps.length>=6)h.deep++;h.bb+=bb;ps.forEach(function(q){if(q==='S'||q==='F'||q==='X'||q==='W'){h.sw++;if(q!=='S')h.con++;}});}
+if(a.p===pid){p.bf++;p.pit+=ps.length;if(f!=='B'&&f!=='H')p.fps++;p.bb+=bb;ps.forEach(function(q){if(q!=='B'&&q!=='H')p.st++;});}});});return{h:h,p:p};}
+function vPlayers(){var h=PAD+BACK+'<h2>Players</h2><p class="ppb-muted">Season process points from live ABs. Tap a player to see their process battles.</p>';
+if(!S.roster.length)return h+'<div class="ppb-empty">Add your roster to start tracking players.</div><button class="ppb-big ppb-navy" data-a="go" data-v="roster">Set up roster</button></div>';
+var list=S.roster.map(function(r){return{r:r,s:pstats(r.id)};}).sort(function(a,b){return b.s.pts-a.s.pts;});
+list.forEach(function(o){var s=o.s,bits=[];if(s.ab)bits.push(s.ab+' AB');if(s.bf)bits.push(s.bf+' batters faced');if(s.cg)bits.push(s.cg+' caught');
+h+='<button class="ppb-hrow" data-a="go" data-v="player" data-p="'+o.r.id+'"><span class="ppb-hl"><b>'+esc(o.r.name)+'</b><small>'+(bits.join(' · ')||'No live ABs yet')+'</small></span><span class="ppb-hn">'+s.pts+'</span></button>';});
+return h+'</div>';}
+function vPlayer(){var r=null;S.roster.forEach(function(x){if(x.id===V.p)r=x;});if(!r)return vPlayers();var s=pstats(r.id);
+var h=PAD+'<button class="ppb-back" data-a="go" data-v="players">‹ Players</button><h2>'+esc(r.name)+'</h2>';
+h+='<div class="ppb-stat3"><div><b>'+s.pts+'</b><small>Season points</small></div><div><b>'+s.days+'</b><small>Live AB days</small></div><div><b>'+(s.ab?Math.round(s.role.h/s.ab*10)/10:'–')+'</b><small>Pts per AB</small></div></div>';
+var base=S.boards.liveab;
+[['p','As a pitcher',s.bf,'batters'],['h','As a hitter',s.ab,'at-bats'],['c','As a catcher',s.cg,'at-bats caught']].forEach(function(z){if(!z[2])return;
+h+='<h4 class="ppb-h4">'+z[1]+' · '+z[2]+' '+z[3]+'</h4>';var shown={};
+base.forEach(function(sec){if(sec.role!==z[0])return;sec.items.forEach(function(it){var c=s.items[z[0]+'|'+it.label]||0;shown[it.label]=1;h+='<div class="ppb-irow"><span>'+esc(it.label)+'</span><span>'+c+' of '+z[2]+(z[2]?' · '+Math.round(c/z[2]*100)+'%':'')+'</span></div>';});});
+Object.keys(s.items).forEach(function(k){var p=k.split('|');if(p[0]===z[0]&&!shown[p[1]])h+='<div class="ppb-irow"><span>'+esc(p[1])+'</span><span>'+s.items[k]+' of '+z[2]+'</span></div>';});});
+var pd=pitchData(r.id);
+if(pd.h.pa){var H=pd.h;h+='<h4 class="ppb-h4">Pitch data at the plate · '+H.pa+' tracked at-bats</h4>'+irow('Pitches seen per at-bat',(H.pit/H.pa).toFixed(1))+irow('Swings at the first pitch',H.fs+' of '+H.pa+' · '+pct(H.fs,H.pa))+irow('Contact when swinging',H.con+' of '+H.sw+' · '+pct(H.con,H.sw))+irow('Fell behind 0-1',H.beh+' of '+H.pa+' · '+pct(H.beh,H.pa))+irow('Went deep (6+ pitches)',H.deep+' of '+H.pa+' · '+pct(H.deep,H.pa))+irow('Walks or HBP',H.bb);}
+if(pd.p.bf){var P=pd.p;h+='<h4 class="ppb-h4">Pitch data on the mound · '+P.bf+' tracked batters</h4>'+irow('Pitches',P.pit)+irow('Pitches per batter',(P.pit/P.bf).toFixed(1))+irow('First-pitch strikes',P.fps+' of '+P.bf+' · '+pct(P.fps,P.bf))+irow('Strike rate',pct(P.st,P.pit))+irow('Walks or HBP',P.bb);}
+if(s.role.i){h+='<h4 class="ppb-h4">End-of-inning points as pitcher</h4><div class="ppb-irow"><span>Points</span><span>'+s.role.i+'</span></div>';}
+if(s.series.length){var mx=Math.max.apply(null,s.series.map(function(x){return x.v;}))||1;h+='<h4 class="ppb-h4">Points by day</h4>';
+s.series.slice(-10).forEach(function(x){h+='<div class="ppb-bar"><div class="ppb-bl"><span>'+fd(x.d)+'</span><b>'+x.v+'</b></div><div class="ppb-bt"><i style="width:'+Math.round(x.v/mx*100)+'%"></i></div></div>';});}
+else h+='<div class="ppb-empty">No live AB points yet.</div>';
+return h+'</div>';}
+
+/* ---------- edit boards ---------- */
+function vEdit(){if(inTeam()&&!isHead())return PAD+BACK+'<h2>Edit Boards</h2><div class="ppb-empty">Only the head coach can change the boards, so every coach scores the same items.</div></div>';var b=S.boards[V.eb],lab=V.eb==='liveab';
+var h=PAD+BACK+'<h2>Edit Boards</h2><div class="ppb-tabs">'+[['liveab','Live ABs'],['game','Game'],['practice','Practice']].map(function(t){return '<button class="ppb-tab'+(V.eb===t[0]?' on':'')+'" data-a="eb" data-f="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div class="ppb-note">Changes apply to new sessions. Past sessions keep the board they were scored with.</div>';
+b.forEach(function(sec,si){h+='<div class="ppb-esec"><div class="ppb-erow">'+(lab?'<b style="padding:8px 2px;text-transform:uppercase;letter-spacing:.08em">'+esc(sec.name)+'</b>':'<input class="ppb-in ppb-sn" data-f="sec" data-s="'+si+'" value="'+esc(sec.name)+'"><button class="ppb-x" data-a="delsec" data-s="'+si+'" aria-label="Delete section">'+(V.arm==='ds'+si?'!':'×')+'</button>')+'</div>';
+sec.items.forEach(function(it,ki){h+='<div class="ppb-erow"><input class="ppb-in" data-f="lab" data-s="'+si+'" data-k="'+ki+'" value="'+esc(it.label)+'"><input class="ppb-in ppb-num" type="number" inputmode="numeric" data-f="pts" data-s="'+si+'" data-k="'+ki+'" value="'+it.pts+'"><button class="ppb-x" data-a="delit" data-s="'+si+'" data-k="'+ki+'" aria-label="Delete item">×</button></div>';});
+h+='<button class="ppb-add" data-a="addit" data-s="'+si+'">+ Add item</button></div>';});
+if(V.arm&&V.arm.indexOf('ds')===0)h+='<div class="ppb-note">Tap <b>!</b> again to delete that whole section.</div>';
+var nm={practice:'practice',liveab:'live ABs',game:'game'}[V.eb];
+if(!lab)h+='<button class="ppb-btn" style="width:100%" data-a="addsec">+ Add section</button>';
+return h+'<button class="ppb-del" data-a="resetb">'+(V.arm==='resetb'?'Tap again to reset the '+nm+' board':'Reset '+nm+' board to default')+'</button></div>';}
+
+function vBackup(){if(inTeam())return PAD+BACK+'<h2>Team & Backup</h2><div class="ppb-note">Your team\'s roster, boards and history are saved online and shared with your staff. Team name and boards are set by the head coach.</div>'+(isHead()?'<label class="ppb-l">Team name</label><input id="ppb-team" class="ppb-in" value="'+esc(S.team)+'"><button class="ppb-btn" style="width:100%;margin-top:8px" data-a="saveteam">Save</button>':'')+'<button class="ppb-big ppb-line" data-a="go" data-v="account">Team access and coaches</button></div>';return PAD+BACK+'<h2>Team & Backup</h2><label class="ppb-l">Team name</label><input id="ppb-team" class="ppb-in" value="'+esc(S.team)+'"><label class="ppb-l">Coach name (signs player reports)</label><input id="ppb-coach" class="ppb-in" placeholder="e.g. Coach Kris" value="'+esc(S.coach||'')+'"><button class="ppb-btn" style="width:100%;margin-top:8px" data-a="saveteam">Save</button>'+
+'<div class="ppb-note" style="margin-top:18px">Your boards, roster and history are saved on <b>this phone</b>. Download a backup now and then, or to move to a new phone.</div>'+
+'<button class="ppb-big ppb-navy" data-a="export">Download backup</button><label class="ppb-big ppb-line" style="cursor:pointer">Restore from backup<small>Choose a backup file you downloaded</small><input id="ppb-file" type="file" accept=".json,application/json" style="display:none"></label>'+
+'<button class="ppb-del" data-a="wipe">'+(V.arm==='wipe'?'Tap again to erase everything on this phone':'Erase all data')+'</button></div>';}
+
+
+/* ---------- pitch counter ---------- */
+var PL={B:'Ball',K:'Strike looking',S:'Swing & miss',F:'Foul',X:'Solid contact',W:'Weak contact',H:'Hit by pitch'};
+function cnt(ab){var b=0,k=0,done='';(ab.pitches||[]).forEach(function(c){if(done)return;if(c==='B'){b++;if(b>=4)done='Walk';}else if(c==='K'||c==='S'){k++;if(k>=3)done='Strikeout';}else if(c==='F'){if(k<2)k++;}else if(c==='X'||c==='W')done='In play';else if(c==='H')done='Hit by pitch';});return{b:b,k:k,done:done,n:(ab.pitches||[]).length};}
+function findItem(s,role,re){var f=null;s.board.forEach(function(sec){if(sec.role!==role)return;sec.items.forEach(function(it){if(!f&&re.test(it.label))f=it;});});return f;}
+function autoTap(s,role,re,pi){var it=findItem(s,role,re);if(!it)return;var n=s.abs.length-1,ab=s.abs[n],pl=ab[role];if(!pl)return;
+if(s.taps.some(function(x){return x.ab===n&&x.i===it.id;}))return;
+s.taps.push({i:it.id,p:Number(it.pts)||0,r:role,pl:pl,sd:s.vs?(role==='h'?other(s.field):s.field):'',ab:n,inn:s.inn,t:Date.now(),auto:pi});AUTO.push('+'+it.pts+' '+it.label+' ('+pname(s,pl).replace(/^#\S+ /,'')+')');return it;}
+function states(ps){var b=0,k=0,out=[];ps.forEach(function(c){out.push(b+'-'+k);if(c==='B')b++;else if(c==='K'||c==='S')k++;else if(c==='F'){if(k<2)k++;}});return out;}
+function pitch(s,code){var n=s.abs.length-1,ab=s.abs[n];if(!ab.pitches)ab.pitches=[];if(cnt(ab).done)return;var c0=cnt(ab);ab.pitches.push(code);var pi=ab.pitches.length;AUTO=[];
+var strike=code==='K'||code==='S'||code==='F'||code==='W';
+if(pi===1&&code!=='B'&&code!=='H')autoTap(s,'p',/first pitch strike/i,pi);
+if(c0.b===1&&c0.k===1&&strike)autoTap(s,'p',/1-1/i,pi);
+if(pi===7||code==='X')autoTap(s,'h',/QAB/i,pi);
+var c=cnt(ab);
+if(c.done==='Walk'||c.done==='Hit by pitch')autoTap(s,'h',/freebie/i,pi);
+if(c.done){var pw=c.done==='Strikeout'||code==='W',hw=code==='X'||c.done==='Walk'||c.done==='Hit by pitch';
+if(pw&&pi<=3)autoTap(s,'p',/under 4/i,pi);
+if(c0.b===3&&c0.k===2){if(pw)autoTap(s,'p',/3-2/i,pi);if(hw)autoTap(s,'h',/3-2/i,pi);}
+if(pw){var st=states(ab.pitches);if(st.indexOf('2-1')>=0||st.indexOf('3-1')>=0)autoTap(s,'p',/comeback/i,pi);}}
+showAuto();}
+var AUTO=[];
+function showAuto(){if(!AUTO.length)return;var m=AUTO.slice();AUTO=[];setTimeout(function(){var t=document.createElement('div');t.className='ppb-toast';t.innerHTML='<b>Auto</b> '+m.map(esc).join('<br>');root.appendChild(t);setTimeout(function(){t.style.opacity='0';},2200);setTimeout(function(){t.remove();},2700);},0);}
+function undoPitch(s){var n=s.abs.length-1,ab=s.abs[n];if(!ab.pitches||!ab.pitches.length)return;var pi=ab.pitches.length;ab.pitches.pop();s.taps=s.taps.filter(function(x){return !(x.ab===n&&x.auto===pi);});}
+function pitcherCount(s,pid){var t=0;s.abs.forEach(function(a){if(a.p===pid)t+=(a.pitches||[]).length;});return t;}
+
+/* ---------- sheets (in-app pop-ups) ---------- */
+function modal(){if(!V.modal)return '';var h='<div class="ppb-ov" data-a="mclose"><div class="ppb-sheet" data-a="noop">';
+if(V.modal==='leave'&&S.cur){h+='<h2>Leave this session?</h2><p class="ppb-muted">Nothing is lost if you go home. You can resume any time from the home screen.</p>'+
+'<button class="ppb-big ppb-navy" data-a="mclose">Keep scoring</button><button class="ppb-big ppb-line" data-a="pausehome">Go home, finish later</button><button class="ppb-big ppb-gold" data-a="finish">Finish & Save now</button>'+
+'<button class="ppb-del" data-a="discard">'+(V.arm==='discard'?'Tap again to throw this session away':'Started this by mistake? Discard it')+'</button>';}
+else if(V.modal==='report'&&V.rep){var r=V.rep;h+='<h2>Report for '+esc(r.name)+'</h2><p class="ppb-muted">Read it over and edit anything before you send.'+(r.to?' Sends to <b>'+esc(r.to)+'</b>'+(r.cc?' with '+esc(r.cc)+' copied':'')+'.':' No parent email on file, so copy it or add the email in Roster.')+'</p><textarea id="ppb-rep">'+esc(r.text)+'</textarea>'+
+(r.to?'<button class="ppb-big ppb-navy" data-a="repsend">Send by email</button>':'')+'<button class="ppb-big ppb-line" data-a="repcopy">Copy report</button><button class="ppb-del" data-a="mclose" style="color:#0A1F3D">Close</button>';}
+return h+'</div></div>';}
+
+/* ---------- reports ---------- */
+function rosterOf(id){for(var i=0;i<S.roster.length;i++)if(S.roster[i].id===id)return S.roster[i];return null;}
+function itemCounts(s,pid,role){var m=imap(s),o={};s.taps.forEach(function(x){if(x.pl!==pid||x.r!==role)return;var it=m[x.i];if(!it)return;o[it.it.label]=(o[it.it.label]||0)+1;});return o;}
+function buildReport(s,pid){var r=rosterOf(pid),name=pname(s,pid),first=(r&&r.name||name).split(' ')[0],sp=sessPlayers(s).filter(function(x){return x.id===pid;})[0]||{pts:0,ab:0,bf:0,cg:0};
+var L=[],hi='Hi'+(r&&r.parentName?' '+r.parentName.split(' ')[0]:'')+',';L.push(hi);L.push('');
+L.push('Here is '+first+'\'s process report from '+(s.vs?'team vs team':'live ABs')+' on '+fd(s.date)+'.'+(s.label?' Today\'s focus: '+s.label+'.':''));L.push('');
+function lc(k){return /^[A-Z0-9]{2}/.test(k)?k:k.charAt(0).toLowerCase()+k.slice(1);}
+function list(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a];}).map(function(k){return lc(k)+(o[k]>1?' ('+o[k]+')':'');}).join(', ');}
+function miss(role,o){var out=[];s.board.forEach(function(sec){if(sec.role!==role)return;sec.items.forEach(function(it){if(!o[it.label])out.push(lc(it.label));});});return out;}
+var focus=[];
+if(sp.ab){var o=itemCounts(s,pid,'h'),pa=s.abs.filter(function(a){return a.h===pid;}),pit=pa.reduce(function(t,a){return t+(a.pitches||[]).length;},0);
+L.push('At the plate: '+sp.ab+' at-bat'+(sp.ab>1?'s':'')+(pit?', '+pit+' pitches seen':'')+'.');
+if(Object.keys(o).length)L.push('Process wins: '+list(o)+'.');var mh=miss('h',o);if(mh.length)focus.push(mh[0]);L.push('');}
+if(sp.bf){var o2=itemCounts(s,pid,'p'),pc=pitcherCount(s,pid);
+L.push('On the mound: faced '+sp.bf+' batter'+(sp.bf>1?'s':'')+(pc?', '+pc+' pitches':'')+'.');
+if(Object.keys(o2).length)L.push('Process wins: '+list(o2)+'.');var mp=miss('p',o2);if(mp.length)focus.push(mp[0]);L.push('');}
+if(sp.cg){var o3=itemCounts(s,pid,'c');L.push('Behind the plate: caught '+sp.cg+' at-bat'+(sp.cg>1?'s':'')+'.'+(Object.keys(o3).length?' Process wins: '+list(o3)+'.':''));L.push('');}
+L.push('Total process points today: '+sp.pts+'.');
+if(focus.length)L.push('Focus for next time: '+focus[0]+'.');
+L.push('');L.push('We compete to a standard, not a scoreboard.');L.push('');L.push((myName()||S.coach||'Coach')+(S.team?', '+S.team:''));L.push('');L.push('Process report from the Baseline Mindset Process Point Board');L.push('baselinemindset.ca');
+return L.join('\n');}
+function openReport(s,pid){var r=rosterOf(pid),to=r&&r.parentEmail&&r.consent?r.parentEmail:'',cc=to&&r.email?r.email:'';
+V.rep={name:pname(s,pid),text:buildReport(s,pid),to:to,cc:cc,sid:s.id};V.modal='report';render();}
+
+/* ---------- actions ---------- */
+function startLab(){var names={},tags={},asg={},both={};
+S.roster.forEach(function(r){if(V.absent[r.id])return;if(V.vs&&!V.asg[r.id]&&!V.both[r.id])return;names[r.id]=(r.num?'#'+r.num+' ':'')+r.name;tags[r.id]={P:!!r.P,C:!!r.C};if(V.vs){asg[r.id]=V.asg[r.id]||'';if(V.both[r.id])both[r.id]=1;}});
+var s={id:uid(),type:'liveab',vs:V.vs,pt:V.pt,label:(V.tmp['ppb-lab']||'').trim(),date:new Date().toISOString(),board:clone(S.boards.liveab),taps:[],abs:[],names:names,tags:tags,asg:asg,both:both,field:'A',inn:0,
+sides:{A:(V.tmp['ppb-sa']||'Navy').trim()||'Navy',B:(V.tmp['ppb-sb']||'Gold').trim()||'Gold'},order:S.roster.map(function(r){return r.id;}),lastH:{}};
+s.abs.push({p:'',h:'',c:'',f:'A',inn:0,pitches:[]});var ab=s.abs[0];ab.p=firstTag(s,'p','P');ab.c=firstTag(s,'c','C');if(ab.c===ab.p)ab.c='';ab.h=elig(s,'h')[0]||'';
+S.cur=s;V.tmp={};save();go('lab');}
+function nextAb(s){var ab=s.abs[s.abs.length-1],bat=s.vs?other(s.field):'X';s.lastH[bat]=ab.h;
+var nb={p:ab.p,c:ab.c,h:'',f:s.field,inn:s.inn,pitches:[]};s.abs.push(nb);nb.h=nextHitter(s,ab.h);}
+function endInn(s){var ab=s.abs[s.abs.length-1];var bat=s.vs?other(s.field):'X';s.lastH[bat]=ab.h;
+if(s.pt){AUTO=[];var tp=0,any=false;s.abs.forEach(function(a){if(a.inn===s.inn){any=true;tp+=(a.pitches||[]).length;}});var it12=findItem(s,'i',/12 pitches/i);
+if(any&&tp>0&&tp<=12&&it12&&!s.taps.some(function(x){return x.i===it12.id&&x.inn===s.inn;})){s.taps.push({i:it12.id,p:Number(it12.pts)||0,r:'i',pl:ab.p||'',sd:s.vs?s.field:'',ab:s.abs.length-1,inn:s.inn,t:Date.now(),auto:'inn'});AUTO.push('+'+it12.pts+' '+it12.label+' ('+tp+' pitches)');}showAuto();}
+s.inn++;
+var used=s.taps.some(function(x){return x.ab===s.abs.length-1;})||(ab.pitches&&ab.pitches.length>0);
+if(s.vs){s.field=other(s.field);var nb={p:'',c:'',h:'',f:s.field,inn:s.inn,pitches:[]};if(!used)s.abs.pop();s.abs.push(nb);nb.p=firstTag(s,'p','P');nb.c=firstTag(s,'c','C');if(nb.c===nb.p)nb.c='';var bt=other(s.field);nb.h=s.lastH[bt]?nextHitter(s,s.lastH[bt]):(elig(s,'h')[0]||'');}
+else{if(used)nextAb(s);}}
+function finishLab(s){var last=s.abs.length-1,ab=s.abs[last];if(last>0&&!s.taps.some(function(x){return x.ab===last;})&&!(ab.pitches&&ab.pitches.length))s.abs.pop();}
+
+root.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-a]'):null;if(!b||!root.contains(b))return;
+var a=b.getAttribute('data-a'),d=b.dataset,armed=V.arm,s=S.cur;V.arm=null;if(cloudClick(a,b,d,armed))return;
+switch(a){
+case 'go':V.modal=null;go(d.v,d.p);break;
+case 'noop':return;
+case 'mclose':if(e.target!==b&&b.classList.contains('ppb-ov'))return;V.modal=null;render();break;
+case 'leave':V.modal='leave';render();break;
+case 'pausehome':V.modal=null;go('home');break;
+case 'pitch':pitch(s,d.c);try{navigator.vibrate&&navigator.vibrate(10);}catch(x){}save();render();break;
+case 'undopitch':undoPitch(s);save();render();break;
+case 'ropen':V.open=V.open===+d.k?-1:+d.k;render();break;
+case 'report':var rs=find(d.s);if(rs)openReport(rs,d.p);break;
+case 'repcopy':var ta=document.getElementById('ppb-rep');try{navigator.clipboard.writeText(ta.value);b.textContent='Copied';}catch(x){ta.select();try{document.execCommand('copy');b.textContent='Copied';}catch(y){}}return;
+case 'repsend':var tx=document.getElementById('ppb-rep').value,r0=V.rep;var url='mailto:'+encodeURIComponent(r0.to)+'?'+(r0.cc?'cc='+encodeURIComponent(r0.cc)+'&':'')+'subject='+encodeURIComponent(r0.name.replace(/^#\S+ /,'')+'\'s process report')+'&body='+encodeURIComponent(tx);window.location.href=url;return;
+case 'saveteam':var te=document.getElementById('ppb-team'),tv=(te&&te.value||'').trim();if(!tv){te&&te.focus();return;}S.team=tv;if(inTeam()&&isHead()){C.db.collection('teams').doc(C.tid).update({name:tv}).catch(function(){});}var ce=document.getElementById('ppb-coach');if(ce)S.coach=ce.value.trim();save();go('home');break;
+case 'new':go('new',d.t);break;
+case 'newlab':V.vs=false;V.pt=false;V.absent={};V.tmp={};initAsg();go('newlab');break;
+case 'vs':V.vs=d.f==='1';render();break;
+case 'asg':V.asg[d.id]=d.f;delete V.absent[d.id];render();break;
+case 'absent':if(V.absent[d.id])delete V.absent[d.id];else{V.absent[d.id]=1;delete V.both[d.id];}render();break;
+case 'both':if(V.both[d.id])delete V.both[d.id];else V.both[d.id]=1;render();break;
+case 'startlab':startLab();break;
+case 'start':var lab=(document.getElementById('ppb-lab').value||'').trim(),nc=parseInt(document.getElementById('ppb-cols').value,10)||6;
+S.cur={id:uid(),type:d.t,label:lab,date:new Date().toISOString(),cols:nc,board:clone(S.boards[d.t]),taps:[]};V.col=0;save();go('score');break;
+case 'resume':if(S.cur.type==='liveab'){go('lab');break;}var mc=0;S.cur.taps.forEach(function(x){if(x.c>mc)mc=x.c;});V.col=mc;go('score');break;
+case 'col':V.col=parseInt(d.c,10);render();break;
+case 'addcol':s.cols++;V.col=s.cols-1;save();render();break;
+case 'tap':var m=imap(s)[d.id];if(!m)return;s.taps.push({i:d.id,c:V.col,p:Number(m.it.pts)||0,t:Date.now()});try{navigator.vibrate&&navigator.vibrate(12);}catch(x){}V.flash=d.id;save();render();V.flash=null;break;
+case 'untap':for(var j=s.taps.length-1;j>=0;j--){if(s.taps[j].i===d.id&&s.taps[j].c===V.col){s.taps.splice(j,1);break;}}save();render();break;
+case 'ltap':var mm=imap(s)[d.id];if(!mm)return;var role=s.board[mm.si].role,n=s.abs.length-1,ab=s.abs[n],pl=role==='i'?ab.p:ab[role];if(!pl&&role!=='i')return;
+s.taps.push({i:d.id,p:Number(mm.it.pts)||0,r:role,pl:pl||'',sd:s.vs?(role==='h'?other(s.field):s.field):'',ab:n,inn:s.inn,t:Date.now()});try{navigator.vibrate&&navigator.vibrate(12);}catch(x){}V.flash=d.id;save();render();V.flash=null;break;
+case 'luntap':var m2=imap(s)[d.id],r2=m2?s.board[m2.si].role:'',n2=s.abs.length-1;for(var q=s.taps.length-1;q>=0;q--){var tq=s.taps[q];if(tq.i===d.id&&(r2==='i'?tq.inn===s.inn:tq.ab===n2)){s.taps.splice(q,1);break;}}save();render();break;
+case 'nextab':nextAb(s);save();render();break;
+case 'endinn':endInn(s);save();render();break;
+case 'undo':s.taps.pop();save();render();break;
+case 'finish':V.modal=null;if(s.type==='liveab')finishLab(s);s.end=new Date().toISOString();S.sessions.push(s);cloudAddSession(s);S.cur=null;save();V.hf='all';go('det',s.id);break;
+case 'discard':if(armed==='discard'){S.cur=null;V.modal=null;save();go('home');}else{V.arm='discard';render();}break;
+case 'delsess':if(inTeam()&&!isHead())return;if(armed==='del'+d.p){if(inTeam())cloudDelSession(d.p).catch(function(e){C.msg=errMsg(e);render();});S.sessions=S.sessions.filter(function(x){return x.id!==d.p;});save();go('hist');}else{V.arm='del'+d.p;render();}break;
+case 'hf':V.hf=d.f;render();break;
+case 'tt':V.tt=d.f;render();break;
+case 'eb':V.eb=d.f;render();break;
+case 'pastebox':V.paste=!V.paste;render();break;
+case 'pasteadd':var pt=document.getElementById('ppb-paste'),lines=(pt&&pt.value||'').split(/\r?\n/),added=0;lines.forEach(function(L){L=L.replace(/\t+/g,' ').replace(/[,;]+/g,' ').replace(/\s+/g,' ').trim();if(!L||/^(#|no\.?|number|name|player)\b/i.test(L)&&!/\d/.test(L.split(' ')[0]))return;var m=L.match(/^#?(\d{1,3})\s+(.+)$/)||L.match(/^(.+?)\s+#?(\d{1,3})$/);var num='',nm=L;if(m){if(/^\d/.test(m[1])||m[1].charAt(0)==='#'){num=m[1].replace('#','');nm=m[2];}else{nm=m[1];num=m[2];}}nm=nm.trim();if(!nm)return;var dup=S.roster.some(function(x){return x.name.toLowerCase()===nm.toLowerCase();});if(dup)return;S.roster.push({id:uid(),name:nm,num:num,P:false,C:false});added++;});V.paste=false;save();render();break;
+case 'addp':var ip=document.getElementById('ppb-newp'),nv=(ip&&ip.value||'').trim();if(!nv){ip&&ip.focus();return;}S.roster.push({id:uid(),name:nv,P:false,C:false});save();render();var ip2=document.getElementById('ppb-newp');if(ip2)ip2.focus();break;
+case 'rtag':var rr=S.roster[+d.k];if(rr){rr[d.t]=!rr[d.t];save();}render();break;
+case 'delp':if(armed==='dp'+d.k){S.roster.splice(+d.k,1);save();}else V.arm='dp'+d.k;render();break;
+case 'addit':S.boards[V.eb][+d.s].items.push(I('New item',1));save();render();break;
+case 'delit':S.boards[V.eb][+d.s].items.splice(+d.k,1);save();render();break;
+case 'delsec':if(armed==='ds'+d.s){S.boards[V.eb].splice(+d.s,1);save();}else V.arm='ds'+d.s;render();break;
+case 'addsec':S.boards[V.eb].push({name:'New Section',items:[I('New item',1)]});save();render();break;
+case 'resetb':if(armed==='resetb'){S.boards[V.eb]=V.eb==='game'?gameBoard():V.eb==='liveab'?labBoard():practiceBoard();save();}else V.arm='resetb';render();break;
+case 'export':try{var blob=new Blob([JSON.stringify(S)],{type:'application/json'}),u=URL.createObjectURL(blob),ln=document.createElement('a');ln.href=u;ln.download='process-point-board-'+(S.team||'team').replace(/[^a-z0-9]+/gi,'-')+'-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(ln);ln.click();setTimeout(function(){ln.remove();URL.revokeObjectURL(u);},500);}catch(x){}break;
+case 'wipe':if(armed==='wipe'){S=fresh();save();go('home');}else{V.arm='wipe';render();}break;
+}});
+root.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='ppb-newp'){e.preventDefault();var b=root.querySelector('[data-a=addp]');if(b)b.click();}});
+root.addEventListener('input',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-t')==='1')V.tmp[t.id]=t.value;});
+root.addEventListener('change',function(e){var t=e.target,f=t.getAttribute&&t.getAttribute('data-f');
+if(t.id==='ppb-file'&&t.files&&t.files[0]){var r=new FileReader();r.onload=function(){try{var dd=JSON.parse(r.result);if(dd&&dd.boards&&dd.sessions){if(!dd.roster)dd.roster=[];if(!dd.boards.liveab)dd.boards.liveab=labBoard();S=dd;save();go('home');}else badFile();}catch(x){badFile();}};r.readAsText(t.files[0]);return;}
+if(f==='ab'&&S.cur){var ab=S.cur.abs[S.cur.abs.length-1];ab[t.getAttribute('data-r')]=t.value;save();render();return;}
+if(t.id==='ppb-pt'){V.pt=t.checked;return;}
+if(f==='rf'){var rf=S.roster[+t.getAttribute('data-k')];if(rf){rf[t.getAttribute('data-n')]=t.value.trim();save();}return;}
+if(f==='consent'){var rc=S.roster[+t.getAttribute('data-k')];if(rc){rc.consent=t.checked;save();}return;}
+if(f==='rname'){var rr=S.roster[+t.getAttribute('data-k')];if(rr){rr.name=t.value.trim()||rr.name;save();}return;}
+if(!f)return;var b=S.boards[V.eb],si=+t.getAttribute('data-s'),ki=+t.getAttribute('data-k');
+if(f==='sec'&&b[si])b[si].name=t.value.trim()||'Section';
+if(f==='lab'&&b[si]&&b[si].items[ki])b[si].items[ki].label=t.value.trim()||'Item';
+if(f==='pts'&&b[si]&&b[si].items[ki]){var p=parseInt(t.value,10);b[si].items[ki].pts=isNaN(p)?0:p;}
+save();});
+/* ---------- team accounts (Firebase) ---------- */
+var FB_CFG={apiKey:"AIzaSyBmPZAN8iBrJBwMZn6g2P_-ZPIxXLX1HW0",authDomain:"process-point-board-mindset.firebaseapp.com",projectId:"process-point-board-mindset",storageBucket:"process-point-board-mindset.firebasestorage.app",messagingSenderId:"1007391801719",appId:"1:1007391801719:web:58b16b5a1a4dc83f952172"};
+var FBV='10.12.2',TEAMKEY='ppb_team_cache';
+function loadScript(src){return new Promise(function(res,rej){var el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el);});}
+function errMsg(e){var c=e&&e.code||'';var m={'auth/invalid-email':'That email address doesn\'t look right.','auth/invalid-action-code':'That sign-in link has expired or was already used. Send a new one.','auth/expired-action-code':'That sign-in link has expired. Send a new one.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','permission-denied':'You don\'t have permission to do that.','unavailable':'No connection right now. Your taps are safe on this phone; try again in a moment.'}[c];return m||(e&&e.message)||'Something went wrong.';}
+function rerender(){var ae=document.activeElement;if(ae&&root.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;render();}
+function inTeam(){return C.st==='team'&&C.tid;}
+function isHead(){return inTeam()&&C.role==='head';}
+function myName(){return inTeam()&&C.team&&C.team.members&&C.user&&C.team.members[C.user.uid]?C.team.members[C.user.uid].name:'';}
+function teamSig(){return JSON.stringify({n:S.team,r:S.roster,b:S.boards});}
+function clean(o){return JSON.parse(JSON.stringify(o));}
+function fbInit(){
+var p=(window.firebase&&window.firebase.auth&&window.firebase.firestore)?Promise.resolve():loadScript('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-app-compat.js').then(function(){return Promise.all([loadScript('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-auth-compat.js'),loadScript('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-firestore-compat.js')]);});
+p.then(function(){var fb=window.firebase;if(!fb.apps.length)fb.initializeApp(FB_CFG);C.auth=fb.auth();C.db=fb.firestore();C.FV=fb.firestore.FieldValue;
+try{C.db.enablePersistence&&C.db.enablePersistence({synchronizeTabs:true}).catch(function(){});}catch(e){}
+if(C.auth.isSignInWithEmailLink(pageHref())){var em=null;try{em=localStorage.getItem('ppb_email');}catch(e){}if(em)finishLink(em);else{C.needEmail=true;V.v='account';render();}}
+C.auth.onAuthStateChanged(function(u){C.user=u;if(!u){stopSync();C.st='out';C.tid=null;rerender();return;}
+C.st='checking';rerender();
+C.db.collection('users').doc(u.uid).get().then(function(d){var t=d.exists&&d.data().teamId;if(t)startSync(t);else{C.st='noteam';rerender();}}).catch(function(e){C.st='noteam';C.msg=errMsg(e);rerender();});});
+}).catch(function(){C.st='off';rerender();});}
+var LESSON_URL='https://www.baselinemindset.ca/school/course/process-point-board';
+function pageHref(){var h='';try{h=window.top.location.href;}catch(e){}if(!h||h.indexOf('http')!==0){try{h=window.parent.location.href;}catch(e){}}if(!h||h.indexOf('http')!==0)h=location.href;return h;}
+function returnUrl(){var h=pageHref();if(h.indexOf('http')!==0)return LESSON_URL;h=h.split('#')[0].split('?')[0];return h.replace('://baselinemindset.ca','://www.baselinemindset.ca');}
+function cleanUrl(){try{var w=window.top;w.history.replaceState(null,'',w.location.pathname+w.location.hash);}catch(e){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e2){}}}
+function finishLink(em){C.auth.signInWithEmailLink(em,pageHref()).then(function(){try{localStorage.removeItem('ppb_email');}catch(e){}C.needEmail=false;cleanUrl();V.v='account';}).catch(function(e){C.needEmail=false;C.msg=errMsg(e);C.st='out';V.v='account';render();});}
+function sendLink(em){C.msg='';C.auth.sendSignInLinkToEmail(em,{url:returnUrl(),handleCodeInApp:true}).then(function(){try{localStorage.setItem('ppb_email',em);}catch(e){}C.sent=em;render();}).catch(function(e){C.msg=errMsg(e);render();});}
+function stopSync(){if(C.unT){C.unT();C.unT=null;}if(C.unS){C.unS();C.unS=null;}if(C.st==='team'){var cur=S.cur;S=load()||fresh();S.cur=S.cur||cur;}}
+function startSync(tid){if(C.unT||C.unS){if(C.unT)C.unT();if(C.unS)C.unS();}C.tid=tid;var uid=C.user.uid;
+if(C.st!=='team'){var cur=S.cur,cache=null;try{cache=JSON.parse(localStorage.getItem(TEAMKEY)||'null');}catch(e){}S=cache&&cache.tid===tid?cache.S:{team:'',roster:[],boards:{game:gameBoard(),practice:practiceBoard(),liveab:labBoard()},sessions:[],cur:null};S.cur=cur;}
+var ref=C.db.collection('teams').doc(tid);
+C.unT=ref.onSnapshot(function(d){if(!d.exists)return;var t=d.data();C.team=t;C.role=t.members&&t.members[uid]?t.members[uid].role:null;
+if(!C.role){stopSync();C.st='noteam';C.msg='You were removed from this team.';C.db.collection('users').doc(uid).set({teamId:null},{merge:true});rerender();return;}
+C.st='team';S.team=t.name||'';S.roster=t.roster||[];S.boards=t.boards||S.boards;if(!S.boards.liveab)S.boards.liveab=labBoard();C.last=teamSig();saveLocal();rerender();},function(e){C.msg=errMsg(e);rerender();});
+C.unS=ref.collection('sessions').onSnapshot(function(q){S.sessions=q.docs.map(function(x){var v=x.data();delete v.createdAt;return v;});saveLocal();rerender();},function(e){C.msg=errMsg(e);rerender();});}
+function saveLocal(){try{if(C.st==='team'&&C.tid)localStorage.setItem(TEAMKEY,JSON.stringify({tid:C.tid,S:S}));else localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function schedulePush(){clearTimeout(C.pt);C.pt=setTimeout(function(){if(!inTeam())return;var sig=teamSig();if(sig===C.last)return;C.last=sig;
+C.db.collection('teams').doc(C.tid).update({name:S.team,roster:clean(S.roster),boards:clean(S.boards)}).catch(function(e){C.msg='Not saved to the team yet: '+errMsg(e);rerender();});},700);}
+function cloudAddSession(s){if(!inTeam())return;var d=clean(s);d.createdBy=C.user.uid;d.createdAt=C.FV.serverTimestamp();
+C.db.collection('teams').doc(C.tid).collection('sessions').doc(s.id).set(d).catch(function(e){C.msg='Session saved on this phone but not to the team yet: '+errMsg(e);rerender();});}
+function cloudDelSession(id){return C.db.collection('teams').doc(C.tid).collection('sessions').doc(id).delete();}
+function newCode(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='';for(var i=0;i<6;i++)c+=a.charAt(Math.floor(Math.random()*a.length));return c;}
+function createTeam(name,coach,bring){var uid=C.user.uid,db=C.db,tid=db.collection('teams').doc().id,code=newCode(),local=load()||fresh();
+var mem={};mem[uid]={name:coach,role:'head',email:C.user.email||''};
+var b=db.batch();
+b.set(db.collection('teams').doc(tid),{name:name,code:code,owner:uid,members:mem,roster:clean(bring?local.roster:[]),boards:clean(bring?local.boards:{game:gameBoard(),practice:practiceBoard(),liveab:labBoard()}),created:C.FV.serverTimestamp()});
+b.set(db.collection('codes').doc(code),{teamId:tid,owner:uid});
+b.set(db.collection('users').doc(uid),{teamId:tid,email:C.user.email||''});
+return b.commit().then(function(){if(!bring||!local.sessions.length)return;var chunks=[];for(var i=0;i<local.sessions.length;i+=400)chunks.push(local.sessions.slice(i,i+400));
+return chunks.reduce(function(pr,ch){return pr.then(function(){var bb=db.batch();ch.forEach(function(s){var d=clean(s);d.createdBy=uid;bb.set(db.collection('teams').doc(tid).collection('sessions').doc(s.id),d);});return bb.commit();});},Promise.resolve());}).then(function(){startSync(tid);});}
+function joinTeam(code,coach){var uid=C.user.uid,db=C.db;code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');
+return db.collection('codes').doc(code).get().then(function(d){if(!d.exists)throw{code:'nocode'};var tid=d.data().teamId,u={};u['members.'+uid]={name:coach,role:'coach',email:C.user.email||''};
+return db.collection('teams').doc(tid).update(u).then(function(){return db.collection('users').doc(uid).set({teamId:tid,email:C.user.email||''});}).then(function(){startSync(tid);});});}
+function removeCoach(uid){var u={};u['members.'+uid]=C.FV.delete();return C.db.collection('teams').doc(C.tid).update(u);}
+function signOut(){stopSync();C.st='out';C.tid=null;C.team=null;C.auth.signOut();render();}
+
+function vAccount(){var h=PAD+BACK+'<h2>Team access</h2>';if(C.msg)h+='<div class="ppb-err">'+esc(C.msg)+'</div>';
+if(C.st==='loading'||C.st==='checking')return h+'<div class="ppb-empty">Connecting…</div></div>';
+if(C.st==='off')return h+'<div class="ppb-empty">Team access can\'t connect right now. The board still works and saves on this phone. Check your internet and reload the page.</div></div>';
+if(C.needEmail)return h+'<p class="ppb-muted">To finish signing in, enter the email address the link was sent to.</p><input id="ppb-em" class="ppb-in" type="email" placeholder="you@example.com"><button class="ppb-big ppb-navy" data-a="finishlink">Finish signing in</button></div>';
+if(C.st==='out'){h+='<p class="ppb-muted">Sign in to share one team\'s roster, history and trends with your whole coaching staff. No password: we email you a sign-in link.</p>';
+if(C.sent)return h+'<div class="ppb-note">Check <b>'+esc(C.sent)+'</b> for an email with your sign-in link (check spam too). Open the link <b>on this device</b>.</div><button class="ppb-link" data-a="resend">Use a different email</button></div>';
+return h+'<label class="ppb-l">Your email</label><input id="ppb-em" class="ppb-in" type="email" placeholder="you@example.com"><button class="ppb-big ppb-navy" data-a="sendlink">Email me a sign-in link</button><p class="ppb-muted">Not ready? Everything still saves on this phone.</p></div>';}
+var em=C.user&&C.user.email||'';
+if(C.st==='noteam'){var local=load()||fresh(),has=local.sessions.length||local.roster.length;
+h+='<p class="ppb-muted">Signed in as '+esc(em)+'. <button class="ppb-link" data-a="signout">Sign out</button></p>';
+h+='<div class="ppb-card"><h3>Head coach: create your team</h3><input id="ppb-tn" class="ppb-in" placeholder="Team name, e.g. Royals 17U" value="'+esc(local.team||'')+'" style="margin:6px 0"><input id="ppb-cn" class="ppb-in" placeholder="Your name as it shows on reports, e.g. Coach Kris" value="'+esc(local.coach||'')+'" style="margin:6px 0">'+(has?'<label class="ppb-chk"><input type="checkbox" id="ppb-bring" checked> Bring this phone\'s roster, boards and history into the team</label>':'')+'<button class="ppb-big ppb-navy" data-a="mkteam">Create team</button></div>';
+h+='<div class="ppb-card"><h3>Assistant coach: join a team</h3><p class="ppb-muted">Ask your head coach for the 6-letter team code.</p><input id="ppb-jc" class="ppb-in" placeholder="Team code" style="text-transform:uppercase;margin:6px 0"><input id="ppb-jn" class="ppb-in" placeholder="Your name, e.g. Coach Seth" style="margin:6px 0"><button class="ppb-big ppb-line" data-a="jointeam">Join team</button></div>';
+return h+'</div>';}
+var t=C.team||{},mem=t.members||{};
+h+='<p class="ppb-muted">Signed in as '+esc(em)+' · '+(C.role==='head'?'Head coach':'Coach')+'</p><div class="ppb-card"><h3>'+esc(t.name||'Your team')+'</h3><p class="ppb-muted">Share this code with your assistant coaches so they can join:</p><div class="ppb-code">'+esc(t.code||'')+'</div></div>';
+h+='<h4 class="ppb-h4">Coaching staff</h4>';Object.keys(mem).forEach(function(k){var m=mem[k];h+='<div class="ppb-arow"><b>'+esc(m.name||'Coach')+'<em>'+(m.role==='head'?'head coach':'coach')+'</em></b>'+(isHead()&&m.role!=='head'?'<button class="ppb-tg w" data-a="rmcoach" data-id="'+k+'">'+(V.arm==='rm'+k?'Tap again':'Remove')+'</button>':'')+'</div>';});
+h+='<div class="ppb-note" style="margin-top:14px">Saved sessions are locked. Only the head coach can delete one. A session in progress stays on the phone scoring it until you tap Finish & Save.</div>';
+return h+'<button class="ppb-big ppb-line" data-a="signout">Sign out on this device</button></div>';}
+
+function cloudClick(a,b,d,armed){switch(a){
+case 'sendlink':var em=(document.getElementById('ppb-em').value||'').trim();if(!em)return true;sendLink(em);return true;
+case 'resend':C.sent=null;render();return true;
+case 'finishlink':var e2=(document.getElementById('ppb-em').value||'').trim();if(e2)finishLink(e2);return true;
+case 'signout':signOut();return true;
+case 'mkteam':var tn=(document.getElementById('ppb-tn').value||'').trim(),cn=(document.getElementById('ppb-cn').value||'').trim(),br=document.getElementById('ppb-bring');
+if(!tn||!cn){C.msg='Add a team name and your name.';render();return true;}C.msg='';b.disabled=true;b.textContent='Creating…';createTeam(tn,cn,br?br.checked:false).catch(function(e){C.msg=errMsg(e);render();});return true;
+case 'jointeam':var jc=(document.getElementById('ppb-jc').value||'').trim(),jn=(document.getElementById('ppb-jn').value||'').trim();
+if(!jc||!jn){C.msg='Add the team code and your name.';render();return true;}C.msg='';b.disabled=true;b.textContent='Joining…';joinTeam(jc,jn).catch(function(e){C.msg=e&&e.code==='nocode'?'No team found with that code. Check it with your head coach.':errMsg(e);render();});return true;
+case 'rmcoach':if(armed==='rm'+d.id){removeCoach(d.id).catch(function(e){C.msg=errMsg(e);render();});}else{V.arm='rm'+d.id;render();}return true;
+}return false;}
+
+function badFile(){var n=root.querySelector('.ppb-note');if(n)n.innerHTML='That file isn\'t a Process Point Board backup. Try another file.';}
+render();
+fbInit();
+})();
+</script>
+
+<!-- ===== TREND REPORTS ADD-ON (Stage 3, rules-based), now built into the same box as the board ===== -->
+<div id="ppbt-root"></div>
+<style>
+#ppb-app .ppbt-card{background:#fff;border:1.5px solid #e4dfd5;border-radius:14px;padding:12px 14px;margin:14px 0}
+#ppb-app .ppbt-card h3{margin:0 0 2px;font-size:17px;color:#0A1F3D}
+#ppb-app .ppbt-card .ppbt-sub{font-size:13px;color:#5b6779;margin:0 0 8px}
+#ppb-app .ppbt-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #eee}
+#ppb-app .ppbt-row b{flex:1;font-size:15px;color:#0A1F3D}
+#ppb-app .ppbt-row b small{display:block;font-weight:500;font-size:12px;color:#5b6779}
+#ppb-app .ppbt-open{background:#0A1F3D;color:#fff;border-radius:10px;padding:10px 14px;font-weight:800;font-size:14px}
+#ppb-app .ppbt-open.new{background:#C9A84C;color:#0A1F3D}
+#ppb-app .ppbt-tag{font-size:11px;font-weight:800;border-radius:6px;padding:3px 6px;background:#e6f1ef;color:#1b6b4a;margin-left:6px}
+#ppb-app .ppbt-tag.n{background:#fbf3dc;color:#8a6d1f}
+#ppb-app .ppbt-lock{font-size:13px;color:#5b6779;padding:8px 0;border-top:1px solid #eee}
+#ppb-app .ppbt-old{background:none;color:#8a6d1f;font-weight:800;font-size:13px;text-decoration:underline;padding:4px 8px 4px 0}
+.ppbt-ov{position:relative;display:block;margin:0 auto 12px;max-width:640px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;scroll-margin-top:90px}
+.ppbt-sheet{background:#F5F2EE;width:100%;border:2px solid #C9A84C;border-radius:16px;padding:18px 16px 24px;color:#0A1F3D;box-sizing:border-box;box-shadow:0 6px 24px rgba(10,31,61,.18)}
+.ppbt-sheet h2{margin:0 0 4px;font-size:22px;color:#0A1F3D}
+.ppbt-sheet p{font-size:14px;color:#5b6779;margin:4px 0 10px}
+.ppbt-sheet textarea{width:100%;min-height:340px;font-size:15px;line-height:1.45;padding:12px;border-radius:10px;border:1.5px solid #cfc8ba;font-family:inherit;color:#0A1F3D;box-sizing:border-box;background:#fff}
+.ppbt-sheet button{font-family:inherit;cursor:pointer;border:0}
+.ppbt-pr{display:flex;gap:6px;align-items:center;margin:0 0 10px;font-size:13px;font-weight:700}
+.ppbt-pr button{padding:8px 12px;border-radius:10px;background:#ece7dd;color:#0A1F3D;font-weight:800;font-size:13px}
+.ppbt-pr button.on{background:#0A1F3D;color:#C9A84C}
+.ppbt-big{display:block;width:100%;padding:16px;border-radius:14px;font-size:18px;font-weight:800;margin:10px 0 0;text-align:center;box-sizing:border-box}
+.ppbt-navy{background:#0A1F3D;color:#fff}
+.ppbt-line{background:#fff;color:#0A1F3D;border:2px solid #0A1F3D!important}
+.ppbt-close{display:block;width:100%;background:none;color:#0A1F3D;font-weight:700;font-size:14px;padding:12px}
+.ppbt-pick{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #e4dfd5!important;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:15px;font-weight:700;color:#0A1F3D}
+.ppbt-pick small{display:block;font-weight:500;font-size:12px;color:#5b6779;margin-top:2px}
+.ppbt-pick.on{border:2px solid #C9A84C!important;background:#fbf3dc}
+.ppbt-tip{background:#fbf3dc;border-left:4px solid #C9A84C;border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0;line-height:1.45}
+#ppb-app{min-height:0!important}
+@media (max-width:700px){#ppb-app{width:100vw!important;max-width:100vw!important;position:relative!important;left:50%!important;margin-left:-50vw!important;margin-right:0!important}
+#ppbt-ov{width:100vw;max-width:100vw;position:relative;left:50%;margin-left:-50vw}}
+</style>
+<script>
+(function(){
+var KEY='ppb_data_v1',TK='ppb_team_cache',SENT='ppb_trend_sent',PRO='ppb_trend_pron',STEP=15;
+function ls(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function lset(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ---------- data ---------- */
+function hasName(S,n){return S&&S.roster&&S.roster.some(function(r){return r.name===n;});}
+function data(name){var c=ls(TK),cs=c&&c.S,p=ls(KEY);if(hasName(cs,name))return cs;if(hasName(p,name))return p;return cs||p;}
+function imap(s){var m={};(s.board||[]).forEach(function(sec){(sec.items||[]).forEach(function(it){m[it.id]=it.label;});});return m;}
+function info(ps){var b=0,k=0,r={tracked:ps.length>0,n:ps.length,fb:ps[0]==='B',behind:ps[0]==='K'||ps[0]==='S'||ps[0]==='F',two:false,full:false,oo:false,pb:false,walk:false};
+for(var i=0;i<ps.length;i++){var c=ps[i];if(c==='B'){b++;if(b>=4){r.walk=true;break;}}else if(c==='K'||c==='S'){k++;if(k>=3)break;}else if(c==='F'){if(k<2)k++;}else break;
+if(k>=2)r.two=true;if(b===3&&k===2)r.full=true;if(b===1&&k===1)r.oo=true;if(k===1&&(b===2||b===3))r.pb=true;}return r;}
+function recs(S,pid,role){var out=[];(S.sessions||[]).filter(function(s){return s.type==='liveab';}).sort(function(a,b){return a.date<b.date?-1:1;}).forEach(function(s){var m=imap(s);
+(s.abs||[]).forEach(function(a,n){if(a[role]!==pid)return;var labs={},pts=0;(s.taps||[]).forEach(function(x){if(x.ab===n&&x.r===role&&x.pl===pid){var l=m[x.i];if(l)labs[l]=(labs[l]||0)+1;pts+=Number(x.p)||0;}});out.push({labs:labs,pts:pts,i:info(a.pitches||[]),d:s.date});});});return out;}
+function labelsFor(S,role){var seen={},out=[];function add(b){(b||[]).forEach(function(sec){if(sec.role!==role)return;(sec.items||[]).forEach(function(it){if(!seen[it.label]){seen[it.label]=1;out.push(it.label);}});});}
+add(S.boards&&S.boards.liveab);(S.sessions||[]).forEach(function(s){if(s.type==='liveab')add(s.board);});return out;}
+
+/* ---------- the story library ---------- */
+var CAT={h:[['zero',/0-0/],['two',/two.strike|2.strike/i],['qab',/QAB|quality at.bat/i],['full',/3-2/],['free',/freebie/i],['rel',/release/i]],
+p:[['fps',/first.pitch/i],['oo',/1-1/],['quick',/under 4/i],['comeback',/comeback/i],['full',/3-2/],['rel',/release/i]]};
+var OPP={two:function(i){return i.two;},full:function(i){return i.full;},oo:function(i){return i.oo;},comeback:function(i){return i.pb;}};
+var COUNT={free:1,rel:1};
+function keyOf(label,role){var l=CAT[role]||[];for(var i=0;i<l.length;i++)if(l[i][1].test(label))return l[i][0];return 'gen';}
+var T={
+zero:{name:'an aggressive swing on the first pitch',short:'attacking strike one',next:'attacking the first good pitch',unit:'at-bats',
+s:'{F} took an aggressive swing on the first pitch in {x}. Going after strike one means {he} gets to hit in good counts instead of digging out of a hole, and pitchers can\'t steal an easy strike.',
+g:'{F} took an aggressive swing on the first pitch in {x}. When {he} takes strike one, {he} starts the at-bat at 0-1, and that leads to more 0-2 and 1-2 counts early, where the pitcher is in control and {he} has to protect instead of attack.',
+how:'Before every at-bat, decide what pitch {he} is hunting in {his} zone, and if {he} gets it on the first pitch, commit and let it go. In the cage, start rounds with a "first pitch is live" rule.',
+q:'Did you go after the first good pitch you saw?'},
+qab:{name:'more quality at-bats: 7+ pitches or solid contact',short:'putting together tough at-bats',next:'making more at-bats count',unit:'at-bats',
+s:'{F} had a quality at-bat (7 or more pitches, or solid contact) in {x}. That means even a lot of {his} outs were hard-fought, the kind of at-bats that raise a pitcher\'s count and tell the dugout {he} is in the fight.',
+g:'{F} had a quality at-bat (7 or more pitches, or solid contact) in {x}. Too many at-bats are ending quickly or on weak contact, which lets the pitcher off the hook even when the result isn\'t an out.',
+how:'Make the pitcher work: see pitches, foul off the tough ones, and save the swing for hard contact. In live at-bats, the goal is "make him throw one more pitch."',
+q:'Which at-bat made the pitcher work the hardest today?'},
+two:{name:'a quality two-strike approach',short:'battling with two strikes',next:'the two-strike approach',unit:'two-strike at-bats',
+s:'With two strikes, {F} kept a quality approach in {x}. That\'s the hardest spot in hitting, and {he} isn\'t giving those at-bats away.',
+g:'With two strikes, {F}\'s approach held up in {x}. The two-strike at-bats are the ones slipping away right now, and those are the at-bats where battling turns into walks, foul balls and balls in play.',
+how:'Two-strike rounds in the cage: shorten up, widen the zone a little, and battle. The goal with two strikes is contact and competing, not the perfect swing.',
+q:'How did you battle when you had two strikes?'},
+full:{name:'winning the 3-2 battle',short:'winning full-count battles',next:'winning the 3-2 battle',unit:'full counts',
+s:'{F} won the 3-2 battle in {x}. Full counts are pure competing, and {he} is coming out on top.',
+g:'{F} won the 3-2 battle in {x}. Full counts are where composure shows up most, and there\'s room to grow here.',
+how:'Simulate full counts in practice so 3-2 feels normal: one breath, trust {his} plan, compete on the pitch.',
+q:'What were you thinking on 3-2?'},
+fps:{name:'first-pitch strikes',short:'starting hitters with strike one',next:'getting ahead with strike one',unit:'batters',
+s:'{F} threw a first-pitch strike to {x}. Starting ahead keeps hitters on the defensive, keeps {his} pitch count down and lets {him} pitch to {his} plan instead of the count.',
+g:'{F} threw a first-pitch strike to {x}. Starting 1-0 forces {him} to come back into the zone with a pitch the hitter is expecting, and it puts the at-bat in the hitter\'s hands early.',
+how:'In every bullpen, treat pitch one to each imaginary hitter as the most important pitch of the at-bat: full routine, one breath, strike to the glove.',
+q:'How many hitters did you start with strike one?'},
+oo:{name:'winning the 1-1 pitch',short:'winning the 1-1 pitch',next:'winning the 1-1 pitch',unit:'1-1 counts',
+s:'{F} won the 1-1 battle in {x}. That one pitch decides whether the at-bat goes to 1-2, a pitcher\'s count, or 2-1, a hitter\'s count, and {he} is winning it.',
+g:'{F} won the 1-1 battle in {x}. Too many at-bats are tipping to 2-1, where the hitter is sitting on a fastball and {F} has to give in.',
+how:'Bullpens with counts: call 1-1 out loud and throw {his} best strike pitch with full intent. Make 1-1 a pitch {he} has rehearsed, not one {he} hopes for.',
+q:'What did you throw on 1-1, and did you trust it?'},
+quick:{name:'outs in under 4 pitches',short:'getting quick outs',next:'shorter at-bats',unit:'batters',
+s:'{F} got the batter out in under 4 pitches in {x}. Short at-bats keep {his} pitch count low and keep the defence sharp behind {him}.',
+g:'{F} got the batter out in under 4 pitches in {x}. Quick outs keep {his} pitch count low and the defence sharp, and there\'s room to win more at-bats early in the count.',
+how:'Attack the zone early in the count and trust the defence. In bullpens, work on "3 pitches or less" sequences.',
+q:'Which inning felt quick and in control?'},
+comeback:{name:'winning the comeback battle when behind 2-1 or 3-1',short:'fighting back when behind',next:'fighting back when behind',unit:'at-bats where {he} fell behind',
+s:'When {he} fell behind 2-1 or 3-1, {F} still won the battle in {x}. That\'s composure: getting back into an at-bat instead of giving in.',
+g:'When {he} fell behind 2-1 or 3-1, {F} won the battle in {x}. Falling behind is turning into walks or hitter\'s pitches right now.',
+how:'Practise "behind in the count" pitches in bullpens: one breath, release, then {his} best strike pitch, not a softer one.',
+q:'When you fell behind, what got you back?'},
+gen:{name:'{label}',short:'{label}',next:'{label}',unit:'at-bats',
+s:'{F} scored "{label}" in {x}.',g:'{F} scored "{label}" in {x}, so there\'s room to grow here.',
+how:'Pick one practice rep each day that builds "{label}".',q:'What was your one Better today?'}};
+var ADDS={free:'earned a freebie (walk or hit by pitch) {n} time{s}',rel:'used {his} release routine after a tough moment {n} time{s}, the reset we teach in Core 4',fullc:'won the 3-2 battle {n} time{s}'};
+
+/* ---------- helpers ---------- */
+var PR={he:['he','him','his'],she:['she','her','her']};
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function fill(t,o){return t.replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m;});}
+function fr(x,n){if(!n)return '';var r=x/n;if(x===n)return 'every time';if(x===0)return 'none yet';
+var L=[[1,10,'about 1 in 10'],[1,5,'about 1 in 5'],[1,4,'about 1 in 4'],[1,3,'about 1 in 3'],[2,5,'about 2 in 5'],[1,2,'about half the time'],[3,5,'about 3 in 5'],[2,3,'about 2 out of every 3'],[3,4,'about 3 out of every 4'],[4,5,'about 4 out of every 5'],[9,10,'about 9 out of every 10']];
+var b=L[0];L.forEach(function(l){if(Math.abs(l[0]/l[1]-r)<Math.abs(b[0]/b[1]-r))b=l;});return b[2];}
+function xs(x,n,unit){return x+' of '+n+' '+unit+' ('+Math.round(x/n*100)+'%, '+fr(x,n)+')';}
+function avg(a){return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:0;}
+function r1(v){return Math.round(v*10)/10;}
+
+function stat(rs,label,key){var hit=function(r){return (r.labs[label]||0)>0;};
+if(COUNT[key])return{x:rs.filter(hit).length,rated:false};
+if(OPP[key]){var tr=rs.filter(function(r){return r.i.tracked;}),op=tr.filter(function(r){return OPP[key](r.i);});
+if(op.length>=6)return{x:op.filter(hit).length,n:op.length,rated:true,sit:true};return{x:rs.filter(hit).length,rated:false};}
+return{x:rs.filter(hit).length,n:rs.length,rated:rs.length>=8};}
+function allStats(S,role,rs){return labelsFor(S,role).map(function(l){var k=keyOf(l,role),st=stat(rs,l,k);st.label=l;st.key=k;st.rate=st.n?st.x/st.n:0;return st;});}
+function pick(stats,nStr){var rated=stats.filter(function(s){return s.rated;}).sort(function(a,b){return b.rate-a.rate;});
+var str=rated.filter(function(s){return s.rate>=0.5;}).slice(0,nStr),weak=false;if(!str.length&&rated.length){str=[rated[0]];weak=true;}
+var rest=rated.filter(function(s){return str.indexOf(s)<0;});var pref=rest.filter(function(s){return s.key!=='gen';});var pool=pref.length?pref:rest;
+var gr=pool.length?pool.reduce(function(a,b){return b.rate<a.rate?b:a;}):null;return{str:str,gr:gr,weak:weak};}
+
+/* ---------- one section (plate or mound) ---------- */
+function section(S,pid,role,cp,season,o){
+var all=recs(S,pid,role),rs=season?all:all.slice(0,cp),n=rs.length;if(n<STEP)return null;
+var unitRole=role==='h'?'at-bats':'batters',big=season||n>=30;
+var st=allStats(S,role,rs),pk=pick(st,big?3:2),L=[];
+function tx(s,which){var t=T[s.key]||T.gen,u=fill(t.unit,o);var oo={};for(var k in o)oo[k]=o[k];oo.label=s.label;oo.x=s.n?xs(s.x,s.n,u):s.x+' times';return fill(t[which],oo);}
+L.push(role==='h'?'AT THE PLATE · '+n+' at-bats':'ON THE MOUND · '+n+' batters faced');L.push('');
+L.push(pk.weak?'Closest to a strength':(pk.str.length>1?'Strengths':'Strength'));
+pk.str.forEach(function(s){if(pk.weak){var u0=fill((T[s.key]||T.gen).unit,o);L.push('• '+o.F+'\'s best number right now is '+fill((T[s.key]||T.gen).name,{label:s.label})+': '+(s.n?xs(s.x,s.n,u0):s.x+' times')+'.');}else L.push('• '+tx(s,'s'));});
+if(pk.weak)L.push(n<30?'  Nothing is above half yet, which is normal early on. This is the one closest to becoming a strength.':'  Nothing is above half yet. This is the one closest to becoming a strength, and the one to protect while the Better gets the work.');
+L.push('');
+var gr=pk.gr,link='';
+if(gr){var tr=rs.filter(function(r){return r.i.tracked;});
+if(tr.length>=8){var t=tr.length;
+if(gr.key==='zero'){var be=tr.filter(function(r){return r.i.behind;}).length,tw=tr.filter(function(r){return r.i.two;}).length;link=' In the '+t+' at-bats where pitches were tracked, '+o.F+' fell behind 0-1 in '+be+' and the count reached two strikes in '+tw+'.';}
+if(gr.key==='qab'){link=' '+o.F+' is seeing '+r1(avg(tr.map(function(r){return r.i.n;})))+' pitches per at-bat on average.';}
+if(gr.key==='fps'||gr.key==='comeback'||gr.key==='oo'){var w=tr.filter(function(r){return r.i.walk;}),wb=w.filter(function(r){return r.i.fb;}).length;if(w.length>=2)link=' Of the '+w.length+' walks in tracked at-bats, '+wb+' started with ball one.';}
+if(gr.key==='quick'){var ap=avg(tr.map(function(r){return r.i.n;}));if(ap>=4.5)link=' '+cap(o.he)+' is averaging '+r1(ap)+' pitches per batter.';}}
+L.push('Growth area');L.push('• '+tx(gr,'g')+link);L.push('');}
+/* since the last report */
+if(n>=30){var prev=rs.slice(0,n-STEP),last=rs.slice(-STEP),pp=pick(allStats(S,role,prev),3).gr;
+L.push(season?'How the season moved':'Since the last report');
+if(pp){var t2=T[pp.key]||T.gen,nm=fill(t2.name,{label:pp.label}),a=stat(prev,pp.label,pp.key),b=stat(last,pp.label,pp.key);
+var ar=a.n?a.x/a.n:0,br=b.n?b.x/b.n:0;
+if(a.n&&b.n){var sa=Math.round(ar*100)+'%',sb=Math.round(br*100)+'%';
+if(season)L.push('• Earlier in the season, the focus was '+nm+' ('+sa+'). Over the last '+STEP+' '+unitRole+' it was '+sb+'.'+(br-ar>=0.15?' That\'s the work showing up.':''));
+else if(br-ar>=0.15)L.push('• At the last report, '+o.F+'\'s Better was '+nm+' ('+sa+'). In the last '+STEP+' '+unitRole+' it was '+sb+'. That\'s the work showing up.'+(gr&&gr.label===pp.label?' It stays the Better for one more stretch to lock it in.':' That frees up a new Better, below.'));
+else if(br-ar<=-0.15)L.push('• At the last report, '+o.F+'\'s Better was '+nm+' ('+sa+'). In the last '+STEP+' '+unitRole+' it dipped to '+sb+'. Real change takes reps, so it stays the focus for the next '+STEP+'.');
+else L.push('• At the last report, '+o.F+'\'s Better was '+nm+' ('+sa+'). In the last '+STEP+' '+unitRole+' it was '+sb+', about the same. Real change takes reps, so it stays the focus for the next '+STEP+'.');}}
+var ch=[];for(var i=0;i+STEP<=n;i+=STEP)ch.push(r1(avg(rs.slice(i,i+STEP).map(function(r){return r.pts;}))));var pk2=Math.max.apply(null,ch.length?ch:[0]);
+if(ch.length>=2){var dir=ch[ch.length-1]-ch[0];
+L.push('• Process points per '+(role==='h'?'at-bat':'batter')+', in stretches of '+STEP+': '+ch.map(function(v){return v.toFixed(1);}).join(' → ')+'. '+(ch.length>=3&&pk2-ch[ch.length-1]>=1&&pk2-ch[0]>=1?'The best stretch was in the middle, so it\'s worth looking at what was working then.':dir>=0.3?'That\'s a real climb.':dir<=-0.3?'That\'s a dip worth watching, not panicking over.':'Steady, which is what consistency looks like.'));
+if(season&&ch.length>=3){var bi=ch.indexOf(Math.max.apply(null,ch));L.push('• '+o.F+'\'s best stretch was '+unitRole+' '+(bi*STEP+1)+' to '+((bi+1)*STEP)+' ('+ch[bi].toFixed(1)+' points per '+(role==='h'?'at-bat':'batter')+').');}}
+L.push('');}
+/* also */
+var adds=[];st.forEach(function(s){if(s.key==='free'&&s.x)adds.push(fill(ADDS.free,{n:s.x,s:s.x===1?'':'s'}));if(s.key==='rel'&&s.x)adds.push(fill(ADDS.rel,{n:s.x,s:s.x===1?'':'s',his:o.his}));if(s.key==='full'&&!s.rated&&s.x)adds.push(fill(ADDS.fullc,{n:s.x,s:s.x===1?'':'s'}));});
+if(adds.length){L.push('Also: '+o.F+' '+(adds.length>1?adds.slice(0,-1).join(', ')+', and '+adds[adds.length-1]:adds[0])+'.');L.push('');}
+var trend=null;if(n>=30){var f15=avg(rs.slice(0,STEP).map(function(r){return r.pts;})),l15=avg(rs.slice(-STEP).map(function(r){return r.pts;}));trend=[r1(f15),r1(l15)];}
+return{lines:L,str:pk.str,weak:pk.weak,gr:gr,n:n,role:role,trend:trend};}
+
+/* ---------- the full report ---------- */
+function report(S,pid,k,opt){opt=opt||{};var r=null;(S.roster||[]).forEach(function(x){if(x.id===pid)r=x;});
+var full=(r&&r.name)||'Player',F=full.replace(/^#\S+\s*/,'').split(' ')[0]||full,pr=PR[opt.pron||'he'];
+var o={F:F,he:pr[0],him:pr[1],his:pr[2],He:cap(pr[0]),His:cap(pr[2])};
+var season=k==='season',role=season?null:k.charAt(0),cp=season?0:parseInt(k.slice(1),10);
+var ab=recs(S,pid,'h').length,bf=recs(S,pid,'p').length;
+var hcp=season?0:(role==='h'?cp:Math.floor(ab/STEP)*STEP),pcp=season?0:(role==='p'?cp:Math.floor(bf/STEP)*STEP);
+var H=(season?ab>=STEP:hcp>=STEP)?section(S,pid,'h',hcp,season,o):null,P=(season?bf>=STEP:pcp>=STEP)?section(S,pid,'p',pcp,season,o):null;
+var secs=role==='p'?[P,H]:[H,P];secs=secs.filter(Boolean);
+var lab=season?'the season':(role==='h'?cp+' at-bats':cp+' batters faced');
+var L=[],parent=r&&r.parentName?r.parentName.split(' ')[0]:'';
+L.push('Hi'+(parent?' '+parent:'')+',');L.push('');
+L.push(season?'Here is '+F+'\'s season process report from our live at-bats.':(role==='h'?'Here is '+F+'\'s process report after '+cp+' live at-bats.':'Here is '+F+'\'s process report after facing '+cp+' batters in live at-bats.'));
+L.push('This report is built from what '+F+' did, not the results. Hits, outs and runs aren\'t in it on purpose, because they depend on a lot '+o.he+' can\'t control. The process is what '+o.he+' can.');L.push('');
+/* headline */
+var hs=[],gs=[];secs.forEach(function(s){var w=s.role==='h'?' at the plate':' on the mound';if(s.str[0]&&!s.weak)hs.push(fill((T[s.str[0].key]||T.gen).short,{label:s.str[0].label})+w);if(s.gr)gs.push({t:fill((T[s.gr.key]||T.gen).next,{label:s.gr.label}),w:w});});
+L.push('THE HEADLINE');
+var head=F+' is '+(hs.length?hs.join(' and '):'building '+o.his+' process')+'.';
+if(gs.length)head+=' The next step is '+gs.map(function(g){return g.t+(secs.length>1?g.w:'');}).join(', and ')+'.';
+var up=[],dn=[];secs.forEach(function(s){if(s.trend){var d=s.trend[1]-s.trend[0],w=(s.role==='h'?'at the plate':'on the mound')+', from '+s.trend[0].toFixed(1)+' to '+s.trend[1].toFixed(1)+' per '+(s.role==='h'?'at-bat':'batter');if(d>=0.3)up.push(w);else if(d<=-0.3)dn.push(w);}});
+if(up.length)head+=' '+o.His+' process points are up '+up.join(', and ')+', comparing '+o.his+' first 15 with '+o.his+' last 15.';
+if(dn.length)head+=' '+(up.length?'They dipped ':o.His+' process points dipped ')+dn.join(', and ')+' over the last 15, which tells us exactly where to focus.';
+L.push(head);L.push('');
+secs.forEach(function(s){L=L.concat(s.lines);});
+/* plan */
+L.push('THE PLAN');
+secs.forEach(function(s){if(!s.gr)return;var t=T[s.gr.key]||T.gen,u=s.role==='h'?'at-bats':'batters faced';var oo={};for(var x in o)oo[x]=o[x];oo.label=s.gr.label;
+L.push((season?'Heading into next season, ':'For the next '+STEP+' '+u+', ')+F+'\'s one Better '+(s.role==='h'?'at the plate':'on the mound')+' is '+fill(t.name,{label:s.gr.label})+'.');
+L.push('How: '+fill(t.how,oo));L.push('');});
+L.push('FOR PARENTS');
+var g0=secs.filter(function(s){return s.gr;})[0],q=g0?(T[g0.gr.key]||T.gen).q:'What was your one Better today?';
+L.push('After '+o.his+' next game or practice, try asking: "'+q+'" Ask it before anything about hits or the score. It tells '+o.him+' the process matters to you.');L.push('');
+if(!season){var nx=[];if(role==='h'||ab>=STEP)nx.push(((role==='h'?cp:hcp)+STEP)+' at-bats');if(role==='p'||bf>=STEP)nx.push(((role==='p'?cp:pcp)+STEP)+' batters faced');if(nx.length){L.push('Next report: at '+nx.join(' or ')+'.');L.push('');}}
+L.push('We compete to a standard, not a scoreboard.');L.push('');
+L.push((opt.coach||S.coach||'Coach')+(S.team?', '+S.team:''));L.push('');L.push('Process report from the Baseline Mindset Process Point Board');L.push('baselinemindset.ca');
+return{text:L.join('\n'),label:lab,first:F,to:r&&r.parentEmail&&r.consent?r.parentEmail:'',cc:r&&r.parentEmail&&r.consent&&r.email?r.email:''};}
+window.ppbTrendReport=report;window.ppbTrendRecs=recs;
+
+/* ---------- card on the player page ---------- */
+var CUR=null;
+function sentMap(){return ls(SENT)||{};}
+function rowsFor(S,pid,role){var n=recs(S,pid,role).length,u=role==='h'?'at-bats':'batters faced',sm=sentMap()[pid]||{},h='';
+if(n<STEP)return n?'<div class="ppbt-lock">'+(role==='h'?'At the plate':'On the mound')+': first report unlocks at '+STEP+' '+u+' · '+(STEP-n)+' to go</div>':'';
+var top=Math.floor(n/STEP)*STEP,k=role+top,isNew=!sm[k];
+h+='<div class="ppbt-row"><b>'+(role==='h'?'At the plate':'On the mound')+' · '+top+' '+u+(isNew?'<span class="ppbt-tag n">New</span>':'<span class="ppbt-tag">Sent</span>')+'<small>Next unlock at '+(top+STEP)+' · '+(top+STEP-n)+' to go</small></b><button class="ppbt-open'+(isNew?' new':'')+'" data-tr="open" data-k="'+k+'" data-pid="'+pid+'">Open</button></div>';
+if(top>STEP){h+='<div>';for(var c=STEP;c<top;c+=STEP)h+='<button class="ppbt-old" data-tr="open" data-k="'+role+c+'" data-pid="'+pid+'">'+c+(sm[role+c]?' ✓':'')+'</button>';h+='<span style="font-size:12px;color:#5b6779">earlier reports</span></div>';}
+return h;}
+function inject(){var app=document.getElementById('ppb-app');if(!app)return;var back=app.querySelector('.ppb-back[data-v="players"]');if(!back||app.querySelector('.ppbt-trend'))return;
+var h2=app.querySelector('h2'),name=h2?h2.textContent:'',S=data(name);if(!S)return;var r=null;(S.roster||[]).forEach(function(x){if(!r&&x.name===name)r=x;});if(!r)return;
+var ab=recs(S,r.id,'h').length,bf=recs(S,r.id,'p').length,sm=sentMap()[r.id]||{};
+var h='<div class="ppbt-card ppbt-trend"><h3>Trend reports</h3><p class="ppbt-sub">Unlock every '+STEP+' at-bats and every '+STEP+' batters faced. You read and edit each one before it goes home.</p>';
+h+=rowsFor(S,r.id,'h')+rowsFor(S,r.id,'p');
+if(ab>=STEP||bf>=STEP)h+='<div class="ppbt-row"><b>Season report'+(sm.season?'<span class="ppbt-tag">Sent</span>':'')+'<small>Everything so far, any time</small></b><button class="ppbt-open" data-tr="open" data-k="season" data-pid="'+r.id+'">Open</button></div>';
+if(!ab&&!bf)h+='<div class="ppbt-lock">No live at-bats yet. The first report unlocks at '+STEP+' at-bats or '+STEP+' batters faced.</div>';
+h+='</div>';var el=document.createElement('div');el.innerHTML=h;var anchor=app.querySelector('.ppb-stat3');
+if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(el.firstChild,anchor.nextSibling);else back.parentNode.appendChild(el.firstChild);}
+
+function openSheet(pid,k){var app=document.getElementById('ppb-app'),h2=app&&app.querySelector('h2'),S=data(h2?h2.textContent:'');if(!S)return;
+var pm=ls(PRO)||{},pron=pm[pid]||'he',rep=report(S,pid,k,{pron:pron});CUR={pid:pid,k:k,rep:rep,pron:pron};
+var ov=document.createElement('div');ov.className='ppbt-ov';ov.id='ppbt-ov';
+ov.innerHTML='<div class="ppbt-sheet"><h2>'+esc(rep.first)+' · '+esc(rep.label)+'</h2><p>Read it over and edit anything before you send.'+(rep.to?' Sends to <b>'+esc(rep.to)+'</b>'+(rep.cc?' with '+esc(rep.cc)+' copied':'')+'.':' No parent email on file (or no consent ticked), so copy it, or add the email in Roster.')+'</p>'+
+'<div class="ppbt-pr">Write it as: '+['he','she'].map(function(p){return '<button data-tr="pron" data-p="'+p+'" class="'+(p===pron?'on':'')+'">'+p+'</button>';}).join('')+'</div>'+
+'<textarea id="ppbt-text">'+esc(rep.text)+'</textarea>'+(rep.to?'<button class="ppbt-big ppbt-navy" data-tr="send">Send by email</button>':'')+'<button class="ppbt-big ppbt-line" data-tr="copy">Copy report</button><button class="ppbt-close" data-tr="close">Close</button></div>';
+placeSheet(ov);}
+function placeSheet(ov){var app=document.getElementById('ppb-app');if(app&&app.parentNode)app.parentNode.insertBefore(ov,app);else document.body.appendChild(ov);try{ov.scrollIntoView({block:'start'});}catch(e){}pushBack('sheet');}
+function closeSheet(back){var ov=document.getElementById('ppbt-ov');if(ov){ov.remove();if(back!==false){var c=document.querySelector('#ppb-app .ppbt-trend')||document.querySelector('#ppb-app .ppbt-team');if(c)try{c.scrollIntoView({block:'center'});}catch(e){}}}CUR=null;}
+function markSent(){if(!CUR)return;var m=sentMap();m[CUR.pid]=m[CUR.pid]||{};m[CUR.pid][CUR.k]=1;lset(SENT,m);var c=document.querySelector('#ppb-app .ppbt-trend');if(c)c.remove();inject();}
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-tr]'):null;
+if(!b)return;var a=b.getAttribute('data-tr');
+if(a==='open'){openSheet(b.getAttribute('data-pid'),b.getAttribute('data-k'));return;}
+if(a==='close'){closeSheet();return;}
+if(a==='pron'&&CUR){var pm=ls(PRO)||{};pm[CUR.pid]=b.getAttribute('data-p');lset(PRO,pm);var pid=CUR.pid,k=CUR.k;closeSheet(false);openSheet(pid,k);return;}
+if(a==='copy'){var ta=document.getElementById('ppbt-text');function fb(){ta.select();try{document.execCommand('copy');}catch(y){}}try{navigator.clipboard.writeText(ta.value).catch(fb);}catch(x){fb();}b.textContent='Copied';markSent();return;}
+if(a==='send'&&CUR){var tx=document.getElementById('ppbt-text').value,r=CUR.rep;markSent();
+window.location.href='mailto:'+encodeURIComponent(r.to)+'?'+(r.cc?'cc='+encodeURIComponent(r.cc)+'&':'')+'subject='+encodeURIComponent(r.first+'\'s process report · '+r.label)+'&body='+encodeURIComponent(tx);return;}});
+/* ---------- coaches section: weekly focus (Monday to Monday), layer, review, tips, team view ---------- */
+var CF='ppb_coach_focus',FS=null;
+var LAYERS=[['technical','Technical','A mechanic that needs fixing: a swing flaw or a pitching mechanic.'],['tactical','Tactical','A thought or approach that needs work: the plan, what he is hunting, how he attacks a count.'],['mental','Mental performance','He is stuck in Survival or looking for the result: rushing, tight, slow to reset.']];
+function lname(k){for(var i=0;i<LAYERS.length;i++)if(LAYERS[i][0]===k)return LAYERS[i][1];return '';}
+var TIPS={
+zero:{technical:'Check his timing. A late load makes it hard to swing at pitch one. Front-toss and machine rounds focused on being on time.',tactical:'Give him one pitch and one zone to hunt on 0-0. If he gets it, he swings. Run "first pitch is live" rounds in BP.',mental:'Taking strike one is often fear of making an out. Breath before the box, Look Forward to swinging at strike one, and praise the swing, not the result.'},
+two:{technical:'Shorter two-strike swing: choke up, wider base, less stride. Rep it in two-strike rounds.',tactical:'Widen the zone a little and fight off tough pitches. The goal is a foul or a ball in play, not the perfect swing.',mental:'Two strikes pushes hitters toward Survival. Releasing Breath 2-1-2 after strike two, one self-talk cue, then compete.'},
+qab:{technical:'Weak contact? Look at bat path and staying on plane. Tee and front-toss work for line drives.',tactical:'Make the pitcher work: see a pitch, foul off the tough ones, wait for one he can drive.',mental:'Short at-bats often come from rushing. Slow him down between pitches with his release routine and a focal point.'},
+full:{technical:'Same swing at 3-2 as at 1-0. Rep full-count swings so the body stays loose.',tactical:'Agree on his 3-2 plan: what he is sitting on and what he will spit on.',mental:'Full counts are pressure. One breath, trust the plan, compete on the pitch.'},
+free:{technical:'Does he see the ball well enough to lay off? Tracking drills in the cage.',tactical:'Know the pitcher: if he is wild early, make him throw strikes.',mental:'Patience comes from calm. Breath and focal point between pitches.'},
+rel:{technical:'Make the release routine a physical habit: same action every time.',tactical:'Agree when he uses it: after every tough pitch, not just big mistakes.',mental:'Feel it. Breathe. Release. Reinforce it out loud when you see him use it.'},
+fps:{technical:'Check that his delivery repeats from the windup and the stretch. A rushed first pitch often misses arm side.',tactical:'Pick the pitch he trusts most for strike one, aimed at the big part of the zone, not the corner.',mental:'Pitch one carries pressure. Breath before the set, see the target, commit. Score first-pitch strikes in every bullpen.'},
+oo:{technical:'A consistent release on his best strike pitch. Bullpen reps of that pitch at 1-1.',tactical:'Decide his 1-1 pitch before the at-bat. Call 1-1 out loud in pens and throw it with intent.',mental:'1-1 is where hitters wait for a mistake. Stabilizing breath, trust the pitch, no aiming.'},
+quick:{technical:'Fastball command down in the zone. Track pitches per batter in bullpens.',tactical:'Attack early in the count and let the defence work. Early contact is a win.',mental:'Nibbling usually comes from fear of contact. Remind him the defence is behind him.'},
+comeback:{technical:'When he is behind, is he slowing his arm to guide it in? Pen reps at 2-1 and 3-1 with full intent.',tactical:'Give him a go-to strike pitch for 2-1 and 3-1, aimed at the big part of the zone.',mental:'Behind in the count, use the release routine: Feel it. Breathe. Release. Then his best pitch, not a softer one.'},
+fullp:{technical:'Same delivery at 3-2, no guiding the ball. Full-count reps in bullpens.',tactical:'Know his 3-2 pitch before the at-bat and throw it to the big part of the zone.',mental:'Full counts are pressure. Stabilizing breath, see the target, commit.'},
+gen:{technical:'Is there a mechanic stopping it? Pick one fix and rep it.',tactical:'Is there a plan for it? Agree on one simple plan.',mental:'Is he in Survival or chasing the result? Breath, release, one cue.'}};
+function tipSet(key,role){return (key==='full'&&role==='p'?TIPS.fullp:TIPS[key])||TIPS.gen;}
+function fmap(){return ls(CF)||{};}
+function fsave(m){lset(CF,m);}
+function nextMonday(d){var x=new Date(d);x.setHours(0,0,0,0);var add=(8-x.getDay())%7||7;x.setDate(x.getDate()+add);return x.toISOString();}
+function sd(iso){try{return new Date(iso).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}catch(e){return String(iso).slice(0,10);}}
+function rateOf(rs,label,key){var hit=function(r){return (r.labs[label]||0)>0;};if(OPP[key]){var op=rs.filter(function(r){return r.i.tracked&&OPP[key](r.i);});if(op.length)return{x:op.filter(hit).length,n:op.length};}return{x:rs.filter(hit).length,n:rs.length};}
+function pc(o){return o&&o.n?Math.round(o.x/o.n*100)+'%':'–';}
+function fname(key,label){return fill((T[key]||T.gen).name,{label:label});}
+function anyData(){var c=ls(TK),cs=c&&c.S,p=ls(KEY);return cs&&cs.roster&&cs.roster.length?cs:p;}
+function weekOf(S,pid,f){var rs=recs(S,pid,f.role),t=new Date(f.start).getTime(),e=new Date(f.review).getTime();
+var before=rs.filter(function(r){return new Date(r.d).getTime()<t;}),wk=rs.filter(function(r){var x=new Date(r.d).getTime();return x>=t&&x<e;});
+return{before:rateOf(before,f.label,f.key),week:rateOf(wk,f.label,f.key),reps:wk.length};}
+function verdict(w){if(w.week.n<5)return{t:'Not enough reps this week to judge it. Keep it for another week.',moved:null};
+var b=w.before.n?w.before.x/w.before.n:0,a=w.week.x/w.week.n;if(a-b>=0.15)return{t:'It moved. That\'s the work showing up.',moved:true};
+return{t:'It didn\'t move yet.',moved:false};}
+
+function focusCard(S,r){var m=fmap(),pf=m[r.id]||{},f=pf.cur,ab=recs(S,r.id,'h').length,bf=recs(S,r.id,'p').length;
+var h='<div class="ppbt-card ppbt-focus"><h3>Weekly W.I.N. · this week\'s focus</h3><p class="ppbt-sub">Coaches only. Never goes in the parent report. One focus, Monday to Monday, then review.</p>';
+if(!ab&&!bf)return h+'<div class="ppbt-lock">No live at-bats yet.</div></div>';
+if(f){var w=weekOf(S,r.id,f),due=Date.now()>=new Date(f.review).getTime();
+h+='<div class="ppbt-row"><b>'+esc(cap(fname(f.key,f.label)))+'<small>'+(f.role==='h'?'At the plate':'On the mound')+' · '+esc(lname(f.layer))+' · set '+sd(f.start)+'</small></b></div>';
+h+='<div class="ppbt-lock">This week: <b>'+(w.week.n?w.week.x+' of '+w.week.n+' ('+pc(w.week)+')':'no reps yet')+'</b> · Before: '+pc(w.before)+'</div>';
+if(f.note)h+='<div class="ppbt-lock">Plan: '+esc(f.note)+'</div>';
+var tip=tipSet(f.key,f.role)[f.layer];if(tip)h+='<div class="ppbt-lock"><b>Coach tip ('+esc(lname(f.layer))+'):</b> '+esc(tip)+'</div>';
+h+='<div class="ppbt-row"><b>'+(due?'Review is due<small>The week ended '+sd(f.review)+'</small>':'Review on '+sd(f.review)+'<small>Stay with it until then</small>')+'</b><button class="ppbt-open'+(due?' new':'')+'" data-tr="'+(due?'freview':'fset')+'" data-pid="'+r.id+'">'+(due?'Review':'Change')+'</button></div>';}
+else h+='<div class="ppbt-row"><b>No focus set this week<small>Pick one thing to work on until next Monday</small></b><button class="ppbt-open new" data-tr="fset" data-pid="'+r.id+'">Set focus</button></div>';
+if(pf.log&&pf.log.length){h+='<div class="ppbt-lock"><b>Past weeks</b>';pf.log.slice(-4).reverse().forEach(function(l){h+='<br>Week of '+sd(l.start)+' · '+esc(fname(l.key,l.label))+' · '+esc(lname(l.layer))+' · '+l.b+' → '+l.a+(l.moved===true?' · moved':l.moved===false?' · didn\'t move':' · not enough reps');});h+='</div>';}
+return h+'</div>';}
+function injectFocus(){var app=document.getElementById('ppb-app');if(!app)return;var back=app.querySelector('.ppb-back[data-v="players"]');if(!back||app.querySelector('.ppbt-focus'))return;
+var h2=app.querySelector('h2'),name=h2?h2.textContent:'',S=data(name);if(!S)return;var r=null;(S.roster||[]).forEach(function(x){if(!r&&x.name===name)r=x;});if(!r)return;
+var el=document.createElement('div');el.innerHTML=focusCard(S,r);var after=app.querySelector('.ppbt-trend')||app.querySelector('.ppb-stat3');if(after&&after.parentNode)after.parentNode.insertBefore(el.firstChild,after.nextSibling);}
+
+function teamCard(S){var m=fmap(),h='<div class="ppbt-card ppbt-team"><h3>Coaches view</h3><p class="ppbt-sub">Team trends from live at-bats, and every player\'s focus for the week.</p>';
+[['h','At the plate'],['p','On the mound']].forEach(function(z){var all=[];(S.roster||[]).forEach(function(r){all=all.concat(recs(S,r.id,z[0]));});if(all.length<20)return;
+var st=allStats(S,z[0],all),pk=pick(st,1);if(!pk.gr)return;var tipT=tipSet(pk.gr.key,z[0]);
+h+='<div class="ppbt-lock"><b>'+z[1]+', team growth area:</b> '+esc(fname(pk.gr.key,pk.gr.label))+': '+pk.gr.x+' of '+pk.gr.n+' ('+Math.round(pk.gr.rate*100)+'%).'+(pk.str[0]&&!pk.weak?' Team strength: '+esc(fname(pk.str[0].key,pk.str[0].label))+' ('+Math.round(pk.str[0].rate*100)+'%).':'')+'<br><i>A tactical idea for every '+(z[0]==='h'?'hitter':'pitcher')+': '+esc(tipT.tactical)+'</i></div>';});
+var due=0,none=0,rows='';(S.roster||[]).forEach(function(r){var f=(m[r.id]||{}).cur,ab=recs(S,r.id,'h').length+recs(S,r.id,'p').length;if(!ab)return;
+if(!f){none++;return;}var d=Date.now()>=new Date(f.review).getTime();if(d)due++;
+rows+='<div class="ppbt-row"><b>'+esc(r.name)+'<small>'+esc(fname(f.key,f.label))+' · '+esc(lname(f.layer))+' · '+(d?'review due':'review '+sd(f.review))+'</small></b><button class="ppbt-open'+(d?' new':'')+'" data-a="go" data-v="player" data-p="'+r.id+'">Open</button></div>';});
+h+='<div class="ppbt-lock"><b>This week\'s focus board</b> · '+due+' review'+(due===1?'':'s')+' due · '+none+' player'+(none===1?'':'s')+' with no focus set</div>'+rows;
+return h+'</div>';}
+function injectTeam(){var app=document.getElementById('ppb-app');if(!app)return;var h2=app.querySelector('h2');if(!h2||h2.textContent!=='Players'||!app.querySelector('.ppb-back[data-v="home"]')||app.querySelector('.ppbt-team'))return;
+var S=anyData();if(!S||!S.roster||!S.roster.length)return;var el=document.createElement('div');el.innerHTML=teamCard(S);var after=app.querySelector('.ppb-pad .ppb-muted')||h2;after.parentNode.insertBefore(el.firstChild,after.nextSibling);}
+
+/* focus sheets */
+function sheet(inner){var old=document.getElementById('ppbt-ov');if(old){old.innerHTML='<div class="ppbt-sheet">'+inner+'</div>';return;}var ov=document.createElement('div');ov.className='ppbt-ov';ov.id='ppbt-ov';ov.innerHTML='<div class="ppbt-sheet">'+inner+'</div>';placeSheet(ov);}
+function curS(){var app=document.getElementById('ppb-app'),h2=app&&app.querySelector('h2');return data(h2?h2.textContent:'');}
+function focusSheet(){var S=curS();if(!S||!FS)return;var r=null;S.roster.forEach(function(x){if(x.id===FS.pid)r=x;});var ab=recs(S,FS.pid,'h').length,bf=recs(S,FS.pid,'p').length;
+if(!FS.role)FS.role=ab>=bf?'h':'p';var rs=recs(S,FS.pid,FS.role),st=allStats(S,FS.role,rs),pk=pick(st,3),sug=pk.gr?pk.gr.label:'';
+if(!FS.label)FS.label=sug||(st[0]&&st[0].label);
+var h='<h2>'+esc(r?r.name:'')+' · Weekly W.I.N.</h2><p>This week\'s focus, from today until next Monday, '+sd(nextMonday(new Date()))+'. One focus only.</p>';
+if(ab&&bf)h+='<div class="ppbt-pr">Where: <button data-tr="frole" data-p="h" class="'+(FS.role==='h'?'on':'')+'">At the plate</button><button data-tr="frole" data-p="p" class="'+(FS.role==='p'?'on':'')+'">On the mound</button></div>';
+h+='<div style="font-weight:800;margin:8px 0 4px">1. Pick the focus</div>';
+st.forEach(function(s){var rt=rateOf(rs,s.label,s.key);h+='<button data-tr="fitem" data-l="'+esc(s.label)+'" class="ppbt-pick'+(FS.label===s.label?' on':'')+'">'+esc(s.label)+'<small>'+(rt.n?rt.x+' of '+rt.n+' ('+pc(rt)+')':'no reps yet')+(s.label===sug?' · suggested by the numbers':'')+'</small></button>';});
+h+='<div style="font-weight:800;margin:14px 0 4px">2. Which layer do you think it is?</div><p>Your best read. If it doesn\'t move this week, try a different layer next week.</p>';
+LAYERS.forEach(function(L){h+='<button data-tr="flayer" data-p="'+L[0]+'" class="ppbt-pick'+(FS.layer===L[0]?' on':'')+'">'+L[1]+'<small>'+esc(L[2])+'</small></button>';});
+if(FS.layer){var k=keyOf(FS.label,FS.role),tip=tipSet(k,FS.role)[FS.layer];h+='<div class="ppbt-tip"><b>Coach tip:</b> '+esc(tip)+'</div>';}
+h+='<div style="font-weight:800;margin:14px 0 4px">3. The plan for the week (optional)</div><textarea id="ppbt-note" style="min-height:80px" placeholder="e.g. Two-strike rounds Tue and Thu, cue: see it late">'+esc(FS.note||'')+'</textarea>';
+h+='<button class="ppbt-big ppbt-navy" data-tr="fsave"'+(FS.layer&&FS.label?'':' disabled style="opacity:.4"')+'>Save this week\'s focus</button><button class="ppbt-close" data-tr="close">Cancel</button>';sheet(h);}
+function reviewSheet(pid){var S=curS(),m=fmap(),f=(m[pid]||{}).cur;if(!S||!f)return;var w=weekOf(S,pid,f),v=verdict(w),tried={};((m[pid]||{}).log||[]).concat([f]).forEach(function(l){if(l.label===f.label)tried[l.layer]=1;});
+var others=LAYERS.filter(function(L){return L[0]!==f.layer;}),fresh=others.filter(function(L){return !tried[L[0]];});
+var h='<h2>Review the week</h2><p>'+esc(fname(f.key,f.label))+' · '+esc(lname(f.layer))+' · since '+sd(f.start)+'</p>';
+h+='<div class="ppbt-tip">This week: <b>'+(w.week.n?w.week.x+' of '+w.week.n+' ('+pc(w.week)+')':'no reps')+'</b><br>Before this week: '+pc(w.before)+(w.before.n?' ('+w.before.x+' of '+w.before.n+')':'')+'<br><b>'+v.t+'</b>'+(v.moved===false?' If the player did the work and it still didn\'t move, the problem may sit in a different layer.'+(fresh.length?' Next, look at it as '+fresh.map(function(L){return L[1].toLowerCase();}).join(' or ')+'.':''):'')+'</div>';
+h+='<button class="ppbt-big ppbt-navy" data-tr="fkeep" data-pid="'+pid+'">Keep it another week ('+esc(lname(f.layer))+')</button>';
+others.forEach(function(L){h+='<button class="ppbt-big ppbt-line" data-tr="fnewlayer" data-p="'+L[0]+'" data-pid="'+pid+'">Same focus, try '+L[1].toLowerCase()+'</button>';});
+h+='<button class="ppbt-big ppbt-line" data-tr="fnew" data-pid="'+pid+'">'+(v.moved?'It moved: pick a new focus':'Pick a new focus')+'</button><button class="ppbt-close" data-tr="close">Close</button>';sheet(h);}
+function logWeek(pid){var S=curS(),m=fmap(),pf=m[pid]||{},f=pf.cur;if(!f)return m;var w=weekOf(S,pid,f),v=verdict(w);pf.log=(pf.log||[]).concat([{label:f.label,key:f.key,role:f.role,layer:f.layer,start:f.start,b:pc(w.before),a:pc(w.week),moved:v.moved}]);pf.cur=null;m[pid]=pf;return m;}
+function startWeek(m,pid,role,label,layer,note){var pf=m[pid]||{};pf.cur={role:role,label:label,key:keyOf(label,role),layer:layer,note:note||'',start:new Date().toISOString(),review:nextMonday(new Date())};m[pid]=pf;fsave(m);}
+function refresh(){closeSheet();var a=document.querySelectorAll('#ppb-app .ppbt-focus,#ppb-app .ppbt-team');for(var i=0;i<a.length;i++)a[i].remove();injectFocus();injectTeam();}
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-tr]'):null;if(!b)return;var a=b.getAttribute('data-tr'),pid=b.getAttribute('data-pid');
+if(a==='fset'){var cur=(fmap()[pid]||{}).cur;FS={pid:pid,role:cur?cur.role:'',label:cur?cur.label:'',layer:cur?cur.layer:'',note:cur?cur.note:''};focusSheet();}
+else if(a==='frole'&&FS){FS.role=b.getAttribute('data-p');FS.label='';focusSheet();}
+else if(a==='fitem'&&FS){var nt=document.getElementById('ppbt-note');if(nt)FS.note=nt.value;FS.label=b.getAttribute('data-l');focusSheet();}
+else if(a==='flayer'&&FS){var nt2=document.getElementById('ppbt-note');if(nt2)FS.note=nt2.value;FS.layer=b.getAttribute('data-p');focusSheet();}
+else if(a==='fsave'&&FS&&FS.layer&&FS.label){var n3=document.getElementById('ppbt-note'),m=fmap(),old=(m[FS.pid]||{}).cur;if(old){m[FS.pid].cur=null;}startWeek(m,FS.pid,FS.role,FS.label,FS.layer,n3?n3.value:'');FS=null;refresh();}
+else if(a==='freview'){reviewSheet(pid);}
+else if(a==='fkeep'){var c=(fmap()[pid]||{}).cur;var m2=logWeek(pid);startWeek(m2,pid,c.role,c.label,c.layer,c.note);refresh();}
+else if(a==='fnewlayer'){var c2=(fmap()[pid]||{}).cur;var m3=logWeek(pid);startWeek(m3,pid,c2.role,c2.label,b.getAttribute('data-p'),c2.note);refresh();}
+else if(a==='fnew'){var c3=(fmap()[pid]||{}).cur;fsave(logWeek(pid));FS={pid:pid,role:c3?c3.role:'',label:'',layer:'',note:''};focusSheet();}
+});
+
+/* ---------- phone back button: steps back inside the board instead of leaving the page ---------- */
+var BK={sig:'',busy:false,ready:false};
+function viewSig(){var app=document.getElementById('ppb-app');if(!app)return '';var h=app.querySelector('h2'),b=app.querySelector('.ppb-back'),sc=app.querySelector('.ppb-back2');return (h?h.textContent:'')+'|'+(b?b.getAttribute('data-v'):'')+'|'+(sc?'score':'');}
+function pushBack(tag){try{history.pushState({ppbt:tag||1},'');}catch(e){}}
+function watchView(){var sig=viewSig();if(!BK.ready){BK.sig=sig;BK.ready=true;return;}if(sig===BK.sig)return;BK.sig=sig;if(BK.busy){BK.busy=false;return;}pushBack('view');}
+window.addEventListener('popstate',function(){var ov=document.getElementById('ppbt-ov');if(ov){closeSheet();return;}
+var app=document.getElementById('ppb-app');if(!app)return;var m=document.querySelector('#ppb-app .ppb-ov');if(m){var k=m.querySelector('[data-a="mclose"]');if(k&&k!==m){BK.busy=true;k.click();return;}}
+var b=app.querySelector('.ppb-back')||app.querySelector('.ppb-back2');if(b){BK.busy=true;b.click();return;}});
+/* pop-ups: Systeme wraps lessons in a container that breaks full-screen pop-ups, so undo that wrapper effect */
+function fixFixed(){var app=document.getElementById('ppb-app');if(!app)return;var el=app.parentElement;while(el&&el!==document.documentElement){var cs=getComputedStyle(el);
+if(cs.transform!=='none')el.style.setProperty('transform','none','important');if(cs.filter&&cs.filter!=='none')el.style.setProperty('filter','none','important');if(cs.perspective&&cs.perspective!=='none')el.style.setProperty('perspective','none','important');if(cs.willChange&&/transform|filter/.test(cs.willChange))el.style.setProperty('will-change','auto','important');if(cs.contain&&/paint|layout|strict|content/.test(cs.contain))el.style.setProperty('contain','none','important');el=el.parentElement;}}
+
+function relabel(){var app=document.getElementById('ppb-app');if(!app)return;var ls2=app.querySelectorAll('.ppb-l');for(var i=0;i<ls2.length;i++){if(/^Today.s focus/.test(ls2[i].textContent))ls2[i].textContent='W.I.N. · today\'s focus (optional)';}
+var ta=app.querySelector('#ppb-rep');if(ta&&!ta.getAttribute('data-win')){ta.value=ta.value.replace(/Today's focus:/g,'W.I.N. today:');ta.setAttribute('data-win','1');}}
+function all3(){inject();injectFocus();injectTeam();relabel();watchView();}
+function start(){var app=document.getElementById('ppb-app');if(!app){setTimeout(start,300);return;}fixFixed();setTimeout(fixFixed,1500);all3();
+try{new MutationObserver(function(){all3();}).observe(app,{childList:true,subtree:true});}catch(e){setInterval(all3,800);}}
+if(typeof document!=='undefined'&&document.getElementById)start();
+})();
+</script>
