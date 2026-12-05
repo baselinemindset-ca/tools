@@ -4,8 +4,10 @@
 (function(){
   var me=document.currentScript;
   var base=me&&me.src?me.src.replace(/[^\/]*$/,''):'https://baselinemindset-ca.github.io/tools/attendance/';
-  var holder=document.createElement('div');
-  if(me&&me.parentNode)me.parentNode.insertBefore(holder,me);else document.body.appendChild(holder);
+  var holder=document.createElement('div');holder.id='royals-att';
+  var inBody=me&&me.parentNode&&me.parentNode!==document.head&&document.body&&document.body.contains(me);
+  function place(){if(inBody)me.parentNode.insertBefore(holder,me);else{var b=document.body;b.insertBefore(holder,b.firstChild);}}
+  if(inBody||document.body)place();else document.addEventListener('DOMContentLoaded',place);
   try{if(!document.querySelector('meta[name=viewport]')){var m=document.createElement('meta');m.name='viewport';m.content='width=device-width,initial-scale=1';document.head.appendChild(m);}}catch(e){}
   fetch(base+'index.html?t='+Date.now(),{cache:'no-store'}).then(function(r){
     if(!r.ok)throw new Error('HTTP '+r.status);return r.text();
