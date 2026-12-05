@@ -2,6 +2,7 @@
    The baselinemindset.ca page holds only one line that loads this file.
    The app lives in index.html next to this file, so updates go live without re-pasting. */
 (function(){
+  if(window.__royalsAtt)return;window.__royalsAtt=1;   /* only ever load once, even if the line is pasted twice */
   var me=document.currentScript;
   var base=me&&me.src?me.src.replace(/[^\/]*$/,''):'https://baselinemindset-ca.github.io/tools/attendance/';
   var holder=document.createElement('div');holder.id='royals-att';
