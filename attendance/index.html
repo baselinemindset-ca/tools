@@ -74,7 +74,7 @@ pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.45;bac
 <div id="app"></div>
 <script>
 (function(){
-var API='',KEY='royals_hpp_live_v1',app=document.getElementById('app');
+var API='https://script.google.com/macros/s/AKfycbwL1eet45b0pOOoCXnFoN4aNReTILlcfKge2PFZd0dpCVzYSWm5u_D-9IgSdRlQ2CeD/exec',KEY='royals_hpp_live_v1',app=document.getElementById('app');
 var BLOCKS=[{k:'OF',name:'Outfield',time:'6:00–7:00'},{k:'C',name:'Catchers',time:'7:00–8:00'},{k:'IF',name:'Infield',time:'8:00–9:00'}];
 var FG=[{k:'7',time:'7:00–8:00',lab:'7–8'},{k:'8',time:'8:00–9:00',lab:'8–9'},{k:'9',time:'9:00–10:00',lab:'9–10'}];
 function LEG(){return '<div class="leg">'+FG.map(function(f){return '<span class="c'+f.k+'">'+f.lab+' pm</span>';}).join('')+'</div>';}
