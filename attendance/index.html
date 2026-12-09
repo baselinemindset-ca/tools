@@ -69,6 +69,14 @@ pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.45;bac
 .mail{background:#fff;border:1.5px solid var(--b);border-radius:12px;padding:14px;margin:10px 0;font-size:15px;line-height:1.45}
 .mail .mh{font-weight:800;letter-spacing:.06em}.mail h4{margin:16px 0 6px;font-size:16px;border-bottom:2px solid var(--g);padding-bottom:4px}.mail p{margin:6px 0}
 .lnk{background:none;color:#8a6d1f;font-weight:800;text-decoration:underline;padding:6px 0;font-size:14px}
+.hb{display:flex;gap:8px;margin:4px 0 12px}.hb button{flex:1;padding:12px 2px;border-radius:12px;background:#fff;color:var(--n);font-weight:800;font-size:18px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hb button small{display:block;font-size:11px;font-weight:600;color:#5b6779;margin-top:2px}.hb button.on{background:var(--g)}.hb button.on small{color:var(--n)}
+.tbar{background:var(--n);color:#fff;border-radius:10px;padding:10px 14px;font-size:20px;font-weight:800;margin-bottom:12px}
+.hcols{display:flex;gap:10px;margin-bottom:16px}.hcol{flex:1;min-width:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hcol h4{margin:0;padding:12px;color:#fff;font-size:18px}.hcol h4 span{display:block;font-size:13px;font-weight:500;opacity:.9;margin-top:2px}
+.kOF h4{background:#2f6b3a}.kC h4{background:#8a3b12}.kIF h4{background:#1f4e8c}.kFG h4{background:#6b4fa0}
+.htm{padding:8px 12px;font-weight:800;font-size:16px;color:var(--n);background:#F5F2EE;border-top:2px solid var(--g)}
+.hnm{padding:6px 12px;font-size:16px;border-bottom:1px solid #f3f0ea}
 </style>
 </head>
 <body>
@@ -132,7 +140,7 @@ var UNDO=[];function snap(msg){UNDO.push({d:JSON.stringify(D),msg:msg});if(UNDO.
 function undo(){var u=UNDO.pop();if(!u)return;D=JSON.parse(u.d);save();if(API){D.teams.forEach(function(t){push(t.id);});if(V.admin)pushFg();}V.toast='Undone: '+u.msg;render();}
 function toastHtml(){if(!V.toast)return '';var t=V.toast;V.toast='';return '<div class="toast">'+esc(t)+(UNDO.length?'<button data-a="undo">Undo</button>':'')+'</div>';}
 
-function render(){var f={home:vHome,team:vTeam,admin:vAdmin,report:vReport}[V.v]||vHome;app.innerHTML=f()+sheetHtml()+toastHtml();var tt=app.querySelector('.toast');if(tt)setTimeout(function(){if(tt.parentNode)tt.remove();},4000);}
+function render(){var f={home:vHome,team:vTeam,admin:vAdmin,report:vReport,hour:vHour}[V.v]||vHome;app.innerHTML=f()+sheetHtml()+toastHtml();var tt=app.querySelector('.toast');if(tt)setTimeout(function(){if(tt.parentNode)tt.remove();},4000);}
 function go(v,t){V.v=v;if(t!==undefined)V.t=t;window.scrollTo(0,0);render();}
 
 function vHome(){var w=W(),n=D.teams.filter(function(t){return w.done[t.id];}).length;
@@ -141,6 +149,7 @@ h+='<div class="card"><div style="display:flex;justify-content:space-between"><b
 h+='<h3>Pick your team</h3>';
 D.teams.forEach(function(t){var c=t.players.filter(coming).length;h+='<button class="team" data-a="team" data-t="'+t.id+'"><span><b>'+esc(t.name)+'</b><small>'+c+' of '+t.players.length+' coming</small></span><em class="pill '+(w.done[t.id]?'ok':'go')+'" style="font-style:normal">'+(w.done[t.id]?'Submitted':'Start')+'</em></button>';});
 h+='<button class="big line" data-a="admin">Flat ground groups<small style="display:block;font-size:13px;font-weight:500;margin-top:4px">Set each player\'s hour · preview Tuesday\'s email</small></button>';
+h+='<button class="big line" data-a="hour">By the hour<small style="display:block;font-size:13px;font-weight:500;margin-top:4px">Who\'s in each group at 6, 7, 8 and 9 pm</small></button>';
 h+='<p class="mut" style="text-align:center">'+(SYNC.st==='demo'?'Demo mode: sample rosters.':SYNC.st==='loading'?'Loading rosters…':SYNC.st==='err'?'<span class="warn">'+esc(SYNC.err)+'</span>':'Rosters come from the Royals HPP roster sheet.')+'</p></div>';return h;}
 
 function vTeam(){var t=team(V.t),w=W(),c=t.players.filter(coming).length;if(!t.players.length)return '<div class="bar"><button class="bk" data-a="home" aria-label="Back">‹</button><div class="t"><b>'+esc(t.name)+'</b></div></div><div class="pad"><div class="empty card">No players yet. Add your roster to the '+esc(t.name)+' tab of the roster sheet, then refresh.</div></div>';
@@ -177,6 +186,16 @@ function sheetHtml(){if(!V.sheet)return '';var p=null,t=null;allP().forEach(func
 var h='<div class="ov" data-a="close"><div class="sheet" data-a="noop"><h2 style="font-size:22px">Move '+esc(nm(p))+'</h2><p class="mut">'+esc(t.name)+' · now in <b>'+lab(p.fg)+' pm</b>. Pick the hour they\'ll throw every week.</p>';
 FG.forEach(function(f){var cur=p.fg===f.k,bad=ok.indexOf(f.k)<0;h+='<button class="pick c'+f.k+(cur?' cur':'')+'" data-a="setfg" data-p="'+p.id+'" data-k="'+f.k+'"'+(bad||cur?' disabled':'')+'>'+f.time+' pm<small>'+(cur?'Current hour':bad?'Clashes with '+(f.k==='7'?'catching':'infield')+' at this time':'Move here')+'</small></button>';});
 return h+'<button class="big line" data-a="close">Cancel</button></div></div>';}
+var HOURS=[{h:'6',t:'6:00 – 7:00 pm',c:[['OF','Outfield']]},{h:'7',t:'7:00 – 8:00 pm',c:[['FG7','Flat ground'],['C','Catchers']]},{h:'8',t:'8:00 – 9:00 pm',c:[['IF','Infield'],['FG8','Flat ground']]},{h:'9',t:'9:00 – 10:00 pm',c:[['FG9','Flat ground']]}];
+function colSel(k){if(k.slice(0,2)==='FG'){var f=k.slice(2);return function(p){return inFG(p)&&fgOf(p)===f;};}return function(p){return inBlock(p,k);};}
+var HCOL={OF:'#2f6b3a',C:'#8a3b12',IF:'#1f4e8c',FG:'#6b4fa0'};
+function vHour(){var cur=V.hr||'6',H=null;HOURS.forEach(function(x){if(x.h===cur)H=x;});
+var h='<div class="bar"><button class="bk" data-a="home" aria-label="Back">‹</button><div class="t"><b>By the hour</b><div>'+fd(nextWed())+'</div></div></div><div class="pad">';
+h+='<div class="hb">'+HOURS.map(function(x){return '<button class="'+(x.h===cur?'on':'')+'" data-a="hr" data-f="'+x.h+'">'+x.h+' pm<small>'+x.c.map(function(c){return c[1].split(' ')[0];}).join(' + ')+'</small></button>';}).join('')+'</div>';
+h+='<div class="tbar">'+H.t+'</div><div class="hcols">';
+H.c.forEach(function(c){var g=groupLines(colSel(c[0])),k=c[0].slice(0,2)==='FG'?'FG':c[0];h+='<div class="hcol k'+k+'"><h4>'+c[1]+'<span>'+sum(g)+' players</span></h4>';
+g.forEach(function(x){h+='<div class="htm">'+x.team+' · '+x.n+'</div>'+x.names.map(function(n){return '<div class="hnm">'+esc(n)+'</div>';}).join('');});if(!g.length)h+='<div class="hnm mut">Nobody</div>';h+='</div>';});
+var ab=absentList();h+='</div><div class="card"><b>Not here this week ('+ab.length+')</b><br>'+(ab.map(esc).join('<br>')||'<span class="mut">Everyone is coming.</span>')+'</div></div>';return h;}
 function groupLines(sel){var out=[];D.teams.forEach(function(t){var ps=t.players.filter(sel).map(nm);if(ps.length)out.push({team:t.id,n:ps.length,names:ps});});return out;}
 function reportData(){var R=[];BLOCKS.forEach(function(b){var g=groupLines(function(p){return inBlock(p,b.k);});R.push({title:b.name+' · '+b.time+' pm',g:g});});
 FG.forEach(function(f){var g=groupLines(function(p){return inFG(p)&&fgOf(p)===f.k;});R.push({title:'Flat ground · '+f.time+' pm',g:g});});return R;}
@@ -185,13 +204,15 @@ function coachesHere(){var w=W();return D.teams.map(function(t){return{team:t.id
 function sum(g){return g.reduce(function(a,x){return a+x.n;},0);}
 function reportHtml(){var tot=0;D.teams.forEach(function(t){tot+=t.players.filter(coming).length;});var ab=absentList();
 var h='<div class="mail"><div class="mh">BRAMPTON ROYALS HPP · WEDNESDAY ATTENDANCE</div><div class="mut" style="margin:2px 0 8px">'+fd(nextWed())+'</div><p><b>'+tot+' players coming · '+ab.length+' absent</b></p>';
-reportData().forEach(function(r){h+='<h4>'+esc(r.title)+' · '+sum(r.g)+' players attending</h4>';r.g.forEach(function(x){h+='<p><b>'+x.team+' · '+x.n+' player'+(x.n===1?'':'s')+' attending</b><br>'+x.names.map(esc).join('<br>')+'</p>';});if(!r.g.length)h+='<p class="mut">Nobody</p>';});
+HOURS.forEach(function(H){h+='<div style="background:#0A1F3D;color:#fff;font-size:20px;font-weight:bold;padding:10px 14px;border-radius:8px;margin:18px 0 8px">'+H.t+'</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:6px 0"><tr>';
+H.c.forEach(function(c){var g=groupLines(colSel(c[0])),k=c[0].slice(0,2)==='FG'?'FG':c[0];h+='<td width="'+(H.c.length===2?'50%':'100%')+'" valign="top" style="border:1px solid #e4dfd5;border-radius:8px;padding:0"><div style="background:'+HCOL[k]+';color:#fff;padding:10px;font-size:17px;font-weight:bold">'+c[1]+'<div style="font-size:13px;font-weight:normal;margin-top:2px">'+sum(g)+' players</div></div>';
+g.forEach(function(x){h+='<div style="background:#F5F2EE;border-top:2px solid #C9A84C;color:#0A1F3D;font-size:15px;font-weight:bold;padding:6px 10px">'+x.team+' · '+x.n+'</div><div style="font-size:15px;line-height:1.7;padding:4px 10px 8px">'+x.names.map(esc).join('<br>')+'</div>';});if(!g.length)h+='<div style="padding:8px 10px;color:#5b6779">Nobody</div>';h+='</td>';});h+='</tr></table>';});
 if(ab.length)h+='<h4>Absent</h4><p>'+ab.map(esc).join('<br>')+'</p>';
 h+='<h4>Coaches on deck</h4>';coachesHere().forEach(function(c){h+='<p><b>'+c.team+'</b><br>'+(c.names.map(esc).join('<br>')||'None listed')+'</p>';});
 var miss=D.teams.filter(function(t){return !W().done[t.id];}).map(function(t){return t.id;});if(miss.length)h+='<p class="mut">Not submitted yet: '+miss.join(', ')+'. Everyone on those teams is counted as coming.</p>';
 return h+'</div>';}
 function reportText(){var L=['BRAMPTON ROYALS HPP · WEDNESDAY ATTENDANCE',fd(nextWed()),''];
-reportData().forEach(function(r){L.push(r.title.toUpperCase()+' · '+sum(r.g)+' PLAYERS ATTENDING');r.g.forEach(function(x){L.push(x.team+' · '+x.n+' attending');x.names.forEach(function(n){L.push('   '+n);});});L.push('');});
+HOURS.forEach(function(H){L.push('===== '+H.t.toUpperCase()+' =====');H.c.forEach(function(c){var g=groupLines(colSel(c[0]));L.push(c[1].toUpperCase()+' · '+sum(g)+' players');g.forEach(function(x){L.push(x.team+' · '+x.n);x.names.forEach(function(n){L.push('   '+n);});});L.push('');});});
 var ab=absentList();if(ab.length){L.push('ABSENT');ab.forEach(function(n){L.push('   '+n);});L.push('');}
 L.push('COACHES ON DECK');coachesHere().forEach(function(c){L.push(c.team+': '+(c.names.join(', ')||'none listed'));});return L.join('\n');}
 function emails(){var e=[];D.teams.forEach(function(t){t.coaches.forEach(function(c){if(c.email)e.push(c.email);});});return e;}
@@ -208,6 +229,7 @@ else if(a==='skip'){var p2=P_(d.p),s=w.skip[d.p]=w.skip[d.p]||{};snap(nm(p2)+' g
 else if(a==='here'){var k=V.t+d.i;snap('coach change');w.here[k]=w.here[k]===false?true:false;save();push(V.t);render();}
 else if(a==='submit'){w.done[V.t]=1;save();push(V.t);V.toast='Saved. Thanks, Coach!';go('home');}
 else if(a==='admin')go('admin');
+else if(a==='hour')go('hour');else if(a==='hr'){V.hr=d.f;render();}
 else if(a==='unlock'){var pe=document.getElementById('pin'),c=(pe?pe.value:'').trim();V.pinBad=false;
 var ok=function(){V.admin=true;V.code=c;try{localStorage.setItem('rhpp_code',c);}catch(x){}syncMissingFg();render();};
 if(!API){if(c==='2027')ok();else{V.pinBad=true;render();}return;}
