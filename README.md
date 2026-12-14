@@ -6,3 +6,4 @@ Web tools for baselinemindset.ca, hosted on GitHub Pages and maintained with Cla
 - `home/` · Home page. The Systeme Home step loads `home/loader.js`, which pulls in `home/home.html`.
 - `attendance/` · Royals HPP Wednesday attendance. Data and emails run from a script inside the roster Google Sheet.
 - `games/` · Session games. `games/can-or-cant.html` is the Can or Can't sort from Core 4 Week 5.
+- `cards/` · Free downloads. `parent-reset-card.pdf` (one card, front and back) and `parent-reset-card-phone.png` are linked from the Systeme parent card download page, so replacing a file here updates the download.
