@@ -7,3 +7,4 @@ Web tools for baselinemindset.ca, hosted on GitHub Pages and maintained with Cla
 - `attendance/` · Royals HPP Wednesday attendance. Data and emails run from a script inside the roster Google Sheet.
 - `games/` · Session games. `games/can-or-cant.html` is the Can or Can't sort from Core 4 Week 5.
 - `cards/` · Free downloads. `parent-reset-card.pdf` (one card, front and back) and `parent-reset-card-phone.png` are linked from the Systeme parent card download page, so replacing a file here updates the download.
+- `core4/` · Core 4 sales page (coachkrismpm7.systeme.io/core4). Systeme holds only a one-line script that loads `core4/loader.js`, which pulls in `core4.html`.
