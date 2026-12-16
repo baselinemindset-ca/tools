@@ -15,6 +15,15 @@ const CENTER = { x: 300, y: 48, w: 1320, h: 742 };
 /* Kris's own camera: circle, bottom left, bigger than the seats. In OBS the camera goes at X 22, Y 728, 330 x 330. */
 const ME = { x: 22, y: 728, d: 330 };
 
+/* Where Kris's camera sits in each view. The OBS scene names must match exactly. */
+const VIEW = {
+  games: { scene: 'HQ Games', x: ME.x, y: ME.y, w: ME.d, h: ME.d, r: ME.d / 2 },
+  left:  { scene: 'HQ Left',  x: 40, y: 60, w: 860, h: 960, r: 30 },
+  right: { scene: 'HQ Right', x: 1020, y: 60, w: 860, h: 960, r: 30 },
+  solo:  { scene: 'HQ Just Me', x: 24, y: 24, w: 1872, h: 1032, r: 30 }
+};
+const KEYS = { ArrowUp: 'games', ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'solo' };
+
 /* Seats keep their place when someone new joins, so cameras lined up in OBS stay lined up.
    Left column stops above Kris's circle; the bottom row starts to the right of it. */
 function seatMap(n) {

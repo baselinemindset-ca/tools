@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Core 4 Show · Practice</title>
+<title>Baseline HQ · Practice</title>
 <style>
 *{box-sizing:border-box;margin:0}
 body{background:#0A1F3D;height:100dvh;display:grid;grid-template-columns:1fr 400px;font-family:'Segoe UI',system-ui,Arial,sans-serif}
@@ -15,10 +15,10 @@ body{background:#0A1F3D;height:100dvh;display:grid;grid-template-columns:1fr 400
 </style>
 </head>
 <body>
-<div id="v"><iframe id="s" title="What athletes see"></iframe></div>
+<div id="v"><iframe id="s" allow="camera" title="What athletes see"></iframe></div>
 <iframe id="c" title="Your controls"></iframe>
 <script>
-const q = '?practice=' + Math.random().toString(36).slice(2) + '&v=3';
+const q = '?practice=' + Math.random().toString(36).slice(2) + '&v=4';
 document.getElementById('s').src = 'screen.html' + q; document.getElementById('c').src = 'control.html' + q;
 </script>
 </body>

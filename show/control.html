@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Core 4 Show · Controls</title>
+<title>Baseline HQ · Controls</title>
 <style>
 :root{--navy:#0A1F3D;--p:#12294B;--line:#33507F;--gold:#C9A84C;--cream:#F5F2EE;--dim:#B4BED0}
 *{box-sizing:border-box;margin:0}
@@ -25,16 +25,33 @@ small{color:var(--dim);display:block;margin:4px 0}
 .q span{flex:1;overflow-wrap:anywhere}.q.flag{outline:2px solid #E5B53A}
 #dot{width:12px;height:12px;border-radius:50%;background:#8D9AB2;display:inline-block}#dot.ok{background:#3FA45B}
 #live{font-weight:700;color:var(--gold)}
+#views{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}#views button{padding:8px 4px}
+[aria-pressed=true]{background:var(--cream)!important;color:var(--navy)!important;border-color:var(--cream)!important}
+#tabs{display:grid;grid-template-columns:repeat(7,auto);gap:5px;margin-top:10px}#tabs button{padding:8px 4px}
+#run{margin-top:8px;display:grid;gap:6px}#run button{text-align:left;display:flex;gap:10px;align-items:center;min-height:46px;font-size:15px}
+#run button.did{color:var(--dim)}#run button.did::after{content:'✓';margin-left:auto}#run button.now{background:var(--gold);color:var(--navy)}#run button.now::after{content:'on now'}
+#help{min-height:0}[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div id="top">
   <div class="r"><span id="dot"></span><span id="conn" role="status">Chat not connected</span></div>
+  <div id="views"><button data-v="left">← Me left</button><button data-v="games">↑ Games</button><button data-v="solo">↓ Just me</button><button data-v="right">Me right →</button></div>
+  <div class="r"><button class="go" id="next">Next</button><button id="act" hidden></button></div>
   <div class="r"><button class="stop" id="clear">Clear screen</button><button id="reveal">Show / hide results</button><button id="size">Card: big</button><button id="conf">Confetti</button></div>
   <div>On screen: <span id="live">nothing</span></div>
 </div>
 
-<details open><summary>Practise with a pretend team</summary>
+<div id="tabs" role="group" aria-label="Session"></div>
+<div id="run"></div>
+
+<details id="ptsbox"><summary>My teaching points</summary>
+  <small>These pop up one at a time beside you when you're on the left or right. One per line.</small>
+  <label class="b" for="ptt">Heading</label><input type="text" id="ptt">
+  <label class="b" for="ptl">Points</label><textarea id="ptl"></textarea>
+</details>
+
+<details open class="demo"><summary>Practise with a pretend team</summary>
   <small>Fourteen pretend athletes join and answer whatever you start. No Zoom needed.</small>
   <div class="r"><button class="go" id="demo">Start pretend team</button></div>
 </details>
@@ -44,13 +61,13 @@ small{color:var(--dim);display:block;margin:4px 0}
   <div id="queue"></div><div class="r"><button class="sm" id="qclear">Clear this list</button></div>
 </details>
 
-<details open><summary>Signal lights</summary>
+<details class="game"><summary>Signal lights</summary>
   <label class="b" for="lq">Question</label><input type="text" id="lq" value="Where am I right now?">
   <label><input type="checkbox" id="lseat"> Show each athlete's colour on their seat</label>
   <div class="r"><button class="go" data-go="lights">Start signal lights</button></div>
 </details>
 
-<details><summary>Poll</summary>
+<details class="game"><summary>Poll</summary>
   <label class="b" for="ppre">Ready-made</label><select id="ppre"></select>
   <label class="b" for="pq">Question</label><input type="text" id="pq">
   <label class="b" for="po">Answers, one per line (up to 5)</label><textarea id="po"></textarea>
@@ -59,20 +76,20 @@ small{color:var(--dim);display:block;margin:4px 0}
   <div class="r"><button class="go" data-go="poll">Start poll</button></div>
 </details>
 
-<details><summary>Sort it (Can or Can't, Past / Now / Future)</summary>
+<details class="game"><summary>Sort it (Can or Can't, Past / Now / Future)</summary>
   <label class="b" for="sk">Which game</label><select id="sk"></select>
   <label class="b" for="sl">Items, one per line. The number after the bar is the right answer.</label><textarea id="sl"></textarea>
   <label><input type="checkbox" id="smix" checked> Mix up the order</label>
   <div class="r"><button class="go" data-go="sort">Start</button><button class="go" id="snext">Lock it in</button></div>
 </details>
 
-<details><summary>The weight</summary>
+<details class="game"><summary>The weight</summary>
   <label class="b" for="tq">Question</label><input type="text" id="tq" value="What are you carrying into the game?">
   <small>Each answer drops on as a 5-pound plate. No name on screen, but teammates can still see who typed it in Zoom chat. Longer answers wait under Comments.</small>
   <div class="r"><button class="go" data-go="weight">Start</button><button id="toff">Drop the weight</button></div><div class="r" id="tl"></div>
 </details>
 
-<details><summary>Spinner wheel</summary>
+<details class="game"><summary>Spinner wheel</summary>
   <label class="b" for="wk">What's on the wheel</label>
   <select id="wk"><option value="team">Athletes</option><option value="moments">Pressure moments</option><option value="skills">Core 4 skills</option><option value="breaths">Breath Ladder</option><option value="custom">My own list</option></select>
   <label class="b" for="wc">List, one per line</label><textarea id="wc"></textarea>
@@ -80,50 +97,52 @@ small{color:var(--dim);display:block;margin:4px 0}
   <div class="r"><button class="go" data-go="wheel">Spin</button><button id="wreset">Put everyone back</button></div>
 </details>
 
-<details><summary>Breath Ladder</summary>
+<details class="game"><summary>Breath Ladder</summary>
   <div class="r"><label>Rounds <input type="number" id="brn" value="3" min="1" max="10"></label></div>
   <div class="r" id="brs"></div>
 </details>
 
-<details><summary>Win the 5 seconds</summary><div class="r"><button class="go" data-go="five">Start 5-second countdown</button></div></details>
+<details class="game"><summary>Win the 5 seconds</summary><div class="r"><button class="go" data-go="five">Start 5-second countdown</button></div></details>
 
-<details><summary>Word wall</summary>
+<details class="game"><summary>Word wall</summary>
   <label class="b" for="wpre">Ready-made</label><select id="wpre"></select>
   <label class="b" for="wq">Question</label><input type="text" id="wq">
   <small>Answers of four words or fewer go straight up. Tap one below to take it off.</small>
   <div class="r"><button class="go" data-go="words">Start word wall</button></div><div class="r" id="wl"></div>
 </details>
 
-<details><summary>Board time</summary>
+<details class="game"><summary>Board time</summary>
   <select id="bk" aria-label="Board section"></select>
   <div class="r"><label>Seconds <input type="number" id="bs" value="90" min="10" max="600"></label></div>
   <div class="r"><button class="go" data-go="board">Start board time</button></div>
 </details>
 
-<details><summary>First to type it</summary>
+<details class="game"><summary>First to type it</summary>
   <label class="b" for="fq">Question</label><input type="text" id="fq" value="What's the skill you use in the Overlap?">
   <label class="b" for="fw">Answer to look for</label><input type="text" id="fw" value="The Shift">
   <label><input type="checkbox" id="fs"> Show the answer on screen (a pure race)</label>
   <div class="r"><button data-go="fast">Get ready</button><button class="go" id="fgo">Go!</button></div>
 </details>
 
-<details><summary>Big question</summary>
+<details class="game"><summary>Big question</summary>
   <input type="text" id="aq" aria-label="Big question" value="When is the game over?">
   <div class="r"><button class="go" data-go="ask">Put it on screen</button></div>
 </details>
 
-<details><summary>Athletes and seats</summary>
+<details class="setup"><summary>Athletes and seats</summary>
   <label><input type="checkbox" id="showSeats"> Show seats around the screen</label><br>
   <label><input type="checkbox" id="me"> Show my circle, bottom left</label><br>
   <label><input type="checkbox" id="frame"> Show the navy frame</label><br>
   <label><input type="checkbox" id="auto"> Give a seat to anyone who types</label>
   <label class="b" for="ros">Names, one per line, the same as their Zoom name</label><textarea id="ros"></textarea>
   <div class="r"><button class="go" id="rsave">Save names</button><button id="rclear">Remove all</button></div>
-  <small>Tick a name once that athlete's camera is behind their seat in OBS. The numbers are position X, Y and size.</small>
+  <div class="r"><button id="alloff">Everyone to logo</button><button id="allon">Everyone here</button></div>
+  <small>"Here" off shows your logo in that seat. Anyone who types in the chat wakes up their own seat.</small>
+  <small>Tick "cam" once that athlete's camera is behind their seat in OBS. The numbers are position X, Y and size.</small>
   <div id="cams"></div>
 </details>
 
-<details><summary>Connect to Zoom chat</summary>
+<details class="setup"><summary>Connect to Zoom chat</summary>
   <label class="b" for="sess">Social Stream Ninja session ID</label><input type="text" id="sess" autocomplete="off">
   <label class="b" for="ign">Ignore messages from (names, separated by commas)</label><input type="text" id="ign">
   <div class="r"><button class="go" id="connect">Connect</button><button id="disc">Disconnect</button></div>
@@ -131,7 +150,7 @@ small{color:var(--dim);display:block;margin:4px 0}
   <br><label><input type="checkbox" id="sound"> Sounds</label>
 </details>
 
-<script src="common.js?v=3"></script>
+<script src="common.js?v=4"></script>
 <script>
 const $ = s => document.querySelector(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -161,21 +180,79 @@ const BOARD = [
   ['Mental Rehearsal', 'Week 4', '#5E4F8E', ['Affirmation', 'Look Back', 'Look Forward']],
   ['Process Over Outcome', 'Week 5', '#8A6914', ['My 2 Controllables', "W.I.N. What's Important Now?"]]
 ];
+/* one tap per step. Change the order or wording here. */
+const set = (id, v, fire) => { const e = $(id); if (e.type === 'checkbox') e.checked = v; else e.value = v; if (fire) e.onchange(); };
+const A = {
+  lights: q => ['Signal lights: ' + q, () => { set('#lq', q); GO.lights(); }],
+  words: q => ['Word wall: ' + q, () => { set('#wq', q); GO.words(); }],
+  ask: q => ['Big question: ' + q, () => { set('#aq', q); GO.ask(); }],
+  poll: (q, o) => ['Poll: ' + q, () => { set('#pq', q); set('#po', o.join('\n')); set('#pc', ''); GO.poll(); }],
+  sort: i => ['Sort: ' + SORTS[i][0], () => { set('#sk', i, 1); GO.sort(); }],
+  board: (i, s = 90) => ['Board time: ' + BOARD[i][0], () => { set('#bk', i); set('#bs', s); GO.board(); }],
+  wheel: (k, l) => ['Spinner: ' + l, () => { if ($('#wk').value !== k) set('#wk', k, 1); GO.wheel(); }],
+  breath: (r, n) => [`Breath: ${RUNGS[r].name} ${RUNGS[r].p.join('-')}`, () => start({ kind: 'breath', rung: r, rounds: n })],
+  five: () => ['Win the 5 seconds', () => GO.five()],
+  weight: () => ['The weight', () => { set('#tq', 'What are you carrying into the game?'); GO.weight(); }]
+};
+const RATE = ['1', '2', '3', '4', '5'];
+const SESSION = {
+  1: { name: 'The Identity Engine', pts: ['Survival: wiring, not weakness', 'Free: where your best lives', 'The Overlap: where we win the battle', 'The Shift: Feel it. Breathe. Release.'],
+    run: [A.lights('Where am I right now?'), A.weight(), A.sort(2), A.words('In Survival, my body feels…'), A.words('In Survival, my mind says…'), A.board(0), A.words('In Free, my body feels…'), A.words('In Free, my mind says…'), A.board(1), A.five(), A.lights('Where am I right now?')] },
+  2: { name: 'Focus & Awareness', pts: ['You can only play the pitch in front of you', 'Your breath only happens right now', 'Being present takes practice', 'More time, longer breath'],
+    run: [A.words('What brought me back this week?'), A.sort(1), A.breath('calming', 3), A.breath('releasing', 3), A.words('At my best, my body language is…'), A.board(2), A.board(3), A.lights('Where am I right now?')] },
+  3: { name: 'Steady Under Pressure', pts: ['Recognize', 'My Physical Release', 'Refocus: breath, focal point, self-talk', 'Next pitch'],
+    run: [A.poll(...POLLS[4]), A.wheel('moments', 'pressure moment'), A.five(), A.poll(...POLLS[1]), A.breath('releasing', 3), A.board(4, 120), A.wheel('team', 'who shows us their release?')] },
+  4: { name: 'Mental Rehearsal', pts: ['Breath', 'Affirmation', 'Look Back: confidence', 'Look Forward: see success'],
+    run: [A.poll('Did you replay the bad or rehearse the good?', ['Replayed the bad', 'Rehearsed the good']), A.sort(3), A.breath('stabilizing', 3), A.words('Look Back: my best moment'), A.words('Look Forward: what I see'), A.board(5, 150), A.ask('When is an at-bat over?')] },
+  5: { name: 'Process Over Outcome', pts: ['We compete to a standard, not a scoreboard', 'My 2 Controllables', "W.I.N. What's Important Now?", 'Well. Better. How.'],
+    run: [A.poll('You went 0-for-5. Rate your day.', RATE), A.poll('0-for-5, but three hard lineouts. Rate it now.', RATE), A.sort(0), A.words('One thing I can control'), A.ask("What's Important Now?"), A.board(6, 120), A.ask('When is the game over?')] }
+};
 const BAD = /\b(f+u+c+k\w*|s+h+i+t\w*|b+i+t+c+h\w*|c+u+n+t\w*|d+i+c+k\w*|a+s+s+h+o+l+e\w*|p+u+s+s+y|f+a+g\w*|n+i+g+\w*|r+e+t+a+r+d\w*|c+o+c+k|wh+o+r+e|s+l+u+t|porn|kys)\b/i;
 
 /* ---------- saved settings ---------- */
-const DEF = { seats: [], showSeats: true, me: true, frame: true, size: 'big', hold: true, auto: true, stay: 9, sound: false, sess: '', ign: 'Core 4 Chat' };
+const DEF = { seats: [], showSeats: true, me: true, frame: true, size: 'big', hold: true, auto: true, stay: 9, sound: false, sess: '', ign: 'Core 4 Chat', tab: '1', pts: {} };
+let view = 'games', ptN = 0, ranSteps = new Set(), nowStep = -1;
 let P = DEF; try { P = { ...DEF, ...JSON.parse(localStorage.getItem('core4show') || '{}') }; } catch (_) {}
 const save = () => { try { localStorage.setItem('core4show', JSON.stringify(realSeats ? { ...P, seats: realSeats } : P)); } catch (_) {} };
 let scene = null, votes = new Map(), star = null, queue = [], used = new Set(), realSeats = null, n = Date.now();
 const bc = new BroadcastChannel(CH);
-bc.onmessage = e => { if (e.data.t === 'hello') push(); };
+bc.onmessage = e => { const m = e.data; if (m.t === 'hello') push(); if (m.t === 'key') key(m.k); if (m.t === 'view') goView(m.v); };
+/* ---------- views, sessions, Next ---------- */
+const cur = () => SESSION[P.tab] || SESSION[1];
+const pts = () => P.pts[P.tab] || { title: cur().name, pts: cur().pts };
+function goView(v) { view = v; push(); }
+function drawTabs() {
+  $('#tabs').replaceChildren(...['1', '2', '3', '4', '5', 'All', 'Setup'].map(t => { const b = el('button', '', t); if (+t) b.setAttribute('aria-label', 'Session ' + t); b.setAttribute('aria-pressed', P.tab === t); b.onclick = () => { if (P.tab !== t && +t) { ranSteps.clear(); nowStep = -1; ptN = 0; } P.tab = t; save(); drawTabs(); push(); }; return b; }));
+  const s = SESSION[P.tab];
+  document.querySelectorAll('.game').forEach(d => { d.hidden = P.tab !== 'All'; }); document.querySelectorAll('.setup').forEach(d => { d.hidden = P.tab !== 'Setup'; });
+  document.querySelector('.demo').hidden = !PRACTICE && P.tab !== 'Setup'; $('#ptsbox').hidden = !s;
+  if (s) { $('#ptt').value = pts().title; $('#ptl').value = pts().pts.join('\n'); }
+  drawRun();
+}
+function drawRun() {
+  const s = SESSION[P.tab];
+  $('#run').replaceChildren(...(s ? [el('b', '', `Session ${P.tab} · ${s.name}`), ...s.run.map(([l], i) => { const b = el('button', i === nowStep && scene ? 'now' : ranSteps.has(i) ? 'did' : '', `${i + 1}. ${l}`); b.onclick = () => runStep(i); return b; })] : []));
+}
+function runStep(i) { const s = SESSION[P.tab]; if (!s || !s.run[i]) return; ranSteps.add(i); nowStep = i; s.run[i][1](); drawRun(); }
+function next() {
+  if (view === 'left' || view === 'right') { if (ptN < pts().pts.length) { ptN++; push(); } return; }
+  if (SESSION[P.tab]) runStep(nowStep + 1);
+}
+function key(k) { if (KEYS[k]) goView(KEYS[k]); else if (k === 'n') next(); }
+function labels() {
+  document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
+  const t = view === 'left' || view === 'right', s = SESSION[P.tab], more = t ? ptN < pts().pts.length : s && nowStep + 1 < s.run.length;
+  $('#next').textContent = t ? (more ? 'Next point' : 'All points are up') : more ? `Next: ${s.run[nowStep + 1][0]}` : 'Last one'; $('#next').disabled = !more; $('#next').hidden = !t && !s;
+  const a = scene && view === 'games' && (scene.kind === 'sort' ? (scene.i >= scene.items.length ? '' : scene.locked >= 0 ? 'Next one' : 'Lock it in') : scene.kind === 'weight' && !scene.off ? 'Drop the weight' : '');
+  $('#act').hidden = !a; $('#act').textContent = a || '';
+}
 function push() {
-  bc.postMessage({ t: 'state', S: { seats: P.seats, showSeats: P.showSeats, frame: P.frame, me: P.me, size: P.size, stay: P.stay, sound: P.sound, star, scene } });
+  bc.postMessage({ t: 'state', S: { seats: P.seats, showSeats: P.showSeats, frame: P.frame, me: P.me, size: P.size, stay: P.stay, sound: P.sound, star, scene, view, teach: { title: pts().title, pts: pts().pts, n: ptN } } });
+  labels();
   $('#live').textContent = scene ? ({ poll: 'Poll', lights: 'Signal lights', wheel: 'Spinner wheel', breath: 'Breath Ladder', five: 'Win the 5 seconds', words: 'Word wall', board: 'Board time', fast: 'First to type it', ask: 'Big question', sort: 'Sort it', weight: 'The weight' }[scene.kind]) : 'nothing';
   $('#size').textContent = 'Card: ' + P.size;
 }
-function start(s) { votes = new Map(); star = null; scene = { id: ++n, answered: [], ...s }; tally(); push(); }
+function start(s) { votes = new Map(); star = null; view = 'games'; scene = { id: ++n, answered: [], ...s }; tally(); push(); }
 
 /* ---------- starting things ---------- */
 const lines = id => $(id).value.split('\n').map(x => x.trim()).filter(Boolean);
@@ -184,7 +261,7 @@ const GO = {
   lights() { start({ kind: 'lights', q: $('#lq').value, reveal: true }); },
   poll() { const o = lines('#po').slice(0, 5); if (o.length < 2) return alertLine('Add at least two answers first'); start({ kind: 'poll', q: $('#pq').value, opts: o, correct: +$('#pc').value || 0, reveal: !$('#phide').checked }); },
   wheel() {
-    const k = $('#wk').value; let a = k === 'team' ? P.seats.map(s => s.name) : lines('#wc');
+    const k = $('#wk').value; let a = k === 'team' ? P.seats.filter(s => !s.off && !/^coach\b/i.test(s.name)).map(s => s.name) : lines('#wc');
     if ($('#wrem').checked) { let left = a.filter(x => !used.has(x)); if (!left.length) { used.clear(); left = a; } a = left; }
     a = a.slice(0, 24); if (!a.length) return alertLine(k === 'team' ? 'Add athletes first' : 'Add something to the list first');
     const win = crypto.getRandomValues(new Uint32Array(1))[0] % a.length; used.add(a[win]);
@@ -213,12 +290,17 @@ $('#snext').onclick = () => {
   } else { s.i++; s.locked = -1; votes = new Map(); tally(); }
   push(); nextLab();
 };
+$('#act').onclick = () => $(scene.kind === 'sort' ? '#snext' : '#toff').click();
+$('#next').onclick = next;
+document.querySelectorAll('#views button').forEach(b => b.onclick = () => goView(b.dataset.v));
+addEventListener('keydown', e => { if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches('textarea,select,input:not([type=checkbox])')) return; if (KEYS[e.key] || e.key === 'n') { e.preventDefault(); key(e.key); } });
+$('#ptt').oninput = $('#ptl').oninput = () => { P.pts = { ...P.pts, [P.tab]: { title: $('#ptt').value, pts: lines('#ptl').slice(0, 6) } }; save(); push(); };
 $('#toff').onclick = () => { if (scene && scene.kind === 'weight') { scene.off = true; push(); } };
 function drawT() { $('#tl').replaceChildren(...(scene && scene.load ? scene.load.map(p => { const b = el('button', 'sm', p.t + ' ✕'); b.title = 'Take this off'; b.onclick = () => { scene.load = scene.load.filter(x => x !== p); push(); drawT(); }; return b; }) : [])); }
 function alertLine(t) { $('#live').textContent = t; }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => GO[b.dataset.go]());
 $('#fgo').onclick = () => { if (!scene || scene.kind !== 'fast') GO.fast(); scene.live = true; scene.word = $('#fs').checked ? $('#fw').value : 'Go!'; push(); };
-$('#clear').onclick = () => { scene = null; star = null; bc.postMessage({ t: 'wipe' }); push(); };
+$('#clear').onclick = () => { scene = null; star = null; ptN = 0; bc.postMessage({ t: 'wipe' }); push(); drawRun(); };
 $('#reveal').onclick = () => { if (scene && 'reveal' in scene) { scene.reveal = !scene.reveal; push(); } };
 $('#size').onclick = () => { P.size = P.size === 'big' ? 'side' : 'big'; save(); push(); };
 $('#conf').onclick = () => bc.postMessage({ t: 'confetti' });
@@ -252,6 +334,7 @@ function heard(rawName, rawText) {
   if (!raw || !text) return;
   if (P.ign.split(',').map(norm).filter(Boolean).includes(norm(raw))) return;
   const name = seatName(raw), t = norm(text), s = scene;
+  const seat = P.seats.find(x => x.name === name); if (seat && seat.off) { seat.off = false; save(); roster(); push(); if (/^(here|hi|hey|hello|present)$/.test(t)) return; }
   if (s) {
     if (s.kind === 'poll') { let i = /^\d$/.test(t) ? +t - 1 : s.opts.findIndex(o => norm(o) === t); if (i >= 0 && i < s.opts.length) { votes.set(name, i); tally(); return push(); } }
     if (s.kind === 'sort' && s.locked < 0 && s.i < s.items.length) { const i = /^\d$/.test(t) ? +t - 1 : s.bins.findIndex(o => norm(o) === t || norm(o) === 'i ' + t); if (i >= 0 && i < s.bins.length) { votes.set(name, i); tally(); return push(); } }
@@ -279,9 +362,13 @@ $('#qclear').onclick = () => { queue = []; drawQ(); };
 /* ---------- athletes ---------- */
 function roster() {
   $('#ros').value = P.seats.map(s => s.name).join('\n'); const m = seatMap(P.seats.length);
-  $('#cams').replaceChildren(...P.seats.map((s, i) => { const l = el('label'), c = el('input'); l.style.display = 'flex'; c.type = 'checkbox'; c.checked = s.cam; c.onchange = () => { s.cam = c.checked; save(); push(); }; l.append(c, `${s.name} `, el('small', '', m[i] ? `X ${m[i].x}, Y ${m[i].y}, ${m[i].w} × ${m[i].h}` : 'no seat on screen')); return l; }));
+  $('#cams').replaceChildren(...P.seats.map((s, i) => {
+    const d = el('div', 'r'), box = (t, on, f) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = on; c.onchange = () => { f(c.checked); save(); push(); }; l.append(c, t); return l; };
+    d.append(box('Here', !s.off, v => { s.off = !v; }), box('cam', s.cam, v => { s.cam = v; }), el('b', '', s.name), el('small', '', m[i] ? `X ${m[i].x}, Y ${m[i].y}, ${m[i].w} × ${m[i].h}` : 'no seat on screen')); return d;
+  }));
 }
 $('#rsave').onclick = () => { const old = P.seats; P.seats = [...new Set(lines('#ros'))].slice(0, 20).map(x => old.find(o => o.name === x) || { name: x.slice(0, 40), cam: false }); save(); roster(); push(); };
+[['#alloff', true], ['#allon', false]].forEach(([id, v]) => { $(id).onclick = () => { P.seats.forEach(s => { s.off = v; }); save(); roster(); push(); }; });
 $('#rclear').onclick = () => { P.seats = []; save(); roster(); push(); };
 ['hold', 'auto', 'showSeats', 'me', 'frame', 'sound'].forEach(k => { const c = $('#' + k); c.checked = P[k]; c.onchange = () => { P[k] = c.checked; save(); push(); }; });
 $('#stay').value = P.stay; $('#stay').onchange = () => { P.stay = num('#stay', 3, 30, 9); save(); push(); };
@@ -334,11 +421,11 @@ function demoTick() {
 const remember = v => { try { PRACTICE && sessionStorage.setItem('core4demo', v); } catch (_) {} };
 $('#demo').onclick = () => {
   remember(dt ? '' : '1');
-  if (dt) { clearInterval(dt); dt = null; P.seats = realSeats; realSeats = null; queue = []; scene = null; star = null; used.clear(); bc.postMessage({ t: 'wipe' }); $('#demo').textContent = 'Start pretend team'; }
+  if (dt) { clearInterval(dt); dt = null; P.seats = realSeats; realSeats = null; queue = []; scene = null; star = null; used.clear(); ranSteps.clear(); nowStep = -1; ptN = 0; drawRun(); bc.postMessage({ t: 'wipe' }); $('#demo').textContent = 'Start pretend team'; }
   else { realSeats = P.seats; P.seats = TEAM.map(x => ({ name: x, cam: false })); used.clear(); dt = setInterval(demoTick, 700); $('#demo').textContent = 'Stop pretend team'; }
   drawQ(); roster(); push();
 };
-roster(); push(); if (P.sess) connect();
+drawTabs(); roster(); push(); if (P.sess) connect();
 try { if (PRACTICE && sessionStorage.getItem('core4demo')) $('#demo').click(); } catch (_) {} /* a refresh keeps the pretend team going */
 </script>
 </body>

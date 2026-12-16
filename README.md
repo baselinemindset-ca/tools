@@ -10,4 +10,4 @@ Web tools for baselinemindset.ca, hosted on GitHub Pages and maintained with Cla
 - `core4/` · Core 4 sales page (coachkrismpm7.systeme.io/core4). Systeme holds only a one-line script that loads `core4/loader.js`, which pulls in `core4.html`.
 
 ## show/
-Core 4 Show: the interactive screen for online sessions (OBS). `show/` = practice page, `screen.html` = OBS browser source, `control.html` = OBS dock.
+Baseline HQ: the interactive screen for online sessions (OBS). `show/` = practice page, `screen.html` = OBS browser source, `control.html` = OBS dock.
