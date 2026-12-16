@@ -25,6 +25,14 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 .seat.in{border-color:var(--gold)}
 .seat.g{border-color:var(--g)}.seat.y{border-color:var(--y)}.seat.r{border-color:var(--r)}
 .seat.star{border-color:var(--gold);transform:scale(1.08);z-index:5}
+#me{position:absolute;z-index:20;border-radius:50%;border:7px solid var(--gold);display:none}
+#me.on{display:block}
+#me .ph,#mid .ph{font-weight:700;color:#fff}
+#me .ph{position:absolute;inset:0;display:none;place-items:center;text-align:center;font-size:30px;padding:40px;background:#41597F;border-radius:50%}
+#me b{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--gold);color:var(--navy);font:700 26px Oswald,Impact,sans-serif;border-radius:20px;padding:4px 24px;white-space:nowrap}
+#mid{position:absolute;left:300px;top:48px;width:1320px;height:742px;display:none;place-items:center;text-align:center;align-content:center;gap:20px}
+#mid .ph{font-size:46px}#mid p{font-size:34px;font-weight:700;background:var(--navy);border-radius:16px;padding:14px 30px}
+.practice #mid{display:grid}.practice #me .ph{display:grid}
 /* thought bubbles */
 .bub{position:absolute;z-index:30;max-width:470px;min-width:150px;background:var(--cream);color:var(--navy);border-radius:30px;padding:16px 26px 18px;font-size:29px;line-height:1.22;font-weight:700;overflow-wrap:anywhere;animation:pop .45s cubic-bezier(.3,1.5,.6,1) both}
 .bub b{display:block;font-size:20px;color:#7A5F14;margin-bottom:2px}
@@ -124,14 +132,16 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 </style>
 </head>
 <body>
-<div id="root"><svg id="frame" viewBox="0 0 1920 1080"></svg><div id="seats"></div><div id="stage"></div><div id="fx"></div></div>
-<script src="common.js?v=2"></script>
+<div id="root"><svg id="frame" viewBox="0 0 1920 1080"></svg><div id="mid"><div class="ph">Your slides go here</div><p id="tip"></p></div><div id="seats"></div><div id="stage"></div><div id="me"><div class="ph">Your camera goes here</div><b>Coach Kris</b></div><div id="fx"></div></div>
+<script src="common.js?v=3"></script>
 <script>
 const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $('#root').style.transform = `scale(${k})`; }
 addEventListener('resize', fit); fit();
 
+if (PRACTICE) document.body.classList.add('practice');
+Object.assign($('#me').style, { left: ME.x + 'px', top: ME.y + 'px', width: ME.d + 'px', height: ME.d + 'px' });
 let S = null, mounted = null, timers = [], upd = null;
 const later = (f, ms) => timers.push(setTimeout(f, ms));
 const bc = new BroadcastChannel(CH);
@@ -164,8 +174,11 @@ function render() {
   if (S.frame) {
     let d = 'M0,0H1920V1080H0z' + rr(CENTER.x, CENTER.y, CENTER.w, CENTER.h, 24);
     seats.forEach((s, i) => { if (s.cam) d += rr(map[i].x + 2, map[i].y + 2, map[i].w - 4, map[i].h - 4, 12); });
+    if (S.me) { const r = ME.d / 2 - 3; d += `M${ME.x + 3},${ME.y + ME.d / 2}a${r},${r} 0 1 0 ${2 * r},0a${r},${r} 0 1 0 ${-2 * r},0z`; }
     f.innerHTML = `<path fill="#0A1F3D" fill-rule="evenodd" d="${d}"/><path fill="none" stroke="#C9A84C" stroke-width="5" d="${rr(CENTER.x, CENTER.y, CENTER.w, CENTER.h, 24)}"/>`;
   } else f.innerHTML = '';
+  $('#me').classList.toggle('on', !!S.me);
+  $('#tip').textContent = S.seats.length ? 'Start anything from the list on the right' : 'Nothing is running yet. Press Start pretend team.';
   const box = $('#seats');
   while (box.children.length > seats.length) box.lastChild.remove();
   seats.forEach((s, i) => {
@@ -173,7 +186,7 @@ function render() {
     if (!e) { e = el('div', 'seat'); const fc = el('div', 'face'); fc.append(el('span')); e.append(fc, el('div', 'nm'), el('div', 'tick', '✓')); box.append(e); }
     const p = map[i];
     e.style.cssText = `left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px`;
-    e.querySelector('span').textContent = initials(s.name);
+    const av = e.querySelector('span'), sz = Math.min(82, p.h - 50); av.style.width = av.style.height = sz + 'px'; av.style.fontSize = sz * .42 + 'px'; av.textContent = initials(s.name);
     e.querySelector('.nm').textContent = s.name;
     const light = S.scene && S.scene.seatLights && S.scene.seatLights[s.name];
     e.className = 'seat' + (s.cam ? ' cam' : '') + (S.scene && (S.scene.answered || []).includes(s.name) ? ' in' : '') + (light ? ' ' + light : '') + (S.star === s.name ? ' star' : '');
@@ -333,7 +346,7 @@ function bubble(name, text) {
   const H = b.offsetHeight, W = b.offsetWidth;
   if (!p) {
     const used = [...$('#fx').querySelectorAll('.bub.F')].filter(x => x !== b).map(x => +x.dataset.s); let s = 0; while (used.includes(s)) s++;
-    b.dataset.s = s; b.style.left = (320 + (s % 2) * 500) + 'px'; b.style.top = (1080 - 60 - (Math.floor((s % 8) / 2) + 1) * 170) + 'px';
+    b.dataset.s = s; b.style.left = (320 + (s % 2) * 500) + 'px'; b.style.top = (1080 - 120 - (Math.floor((s % 8) / 2) + 1) * 170) + 'px';
   } else if (p.side !== 'B' && p.y > 850) { /* bottom corners: sit above, so no neighbour is covered */
     b.className = 'bub ' + (p.side === 'L' ? 'B' : 'BR'); b.style.left = (p.side === 'L' ? p.x + p.w - 10 : p.x + 10 - W) + 'px'; b.style.top = p.y - H - 34 + 'px';
   } else if (p.side === 'L') { b.style.left = p.x + p.w + 34 + 'px'; b.style.top = Math.min(p.y, 1060 - H) + 'px'; b.style.transformOrigin = '0 40px'; }

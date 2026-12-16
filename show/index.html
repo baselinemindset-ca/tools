@@ -15,7 +15,11 @@ body{background:#0A1F3D;height:100dvh;display:grid;grid-template-columns:1fr 400
 </style>
 </head>
 <body>
-<div id="v"><iframe id="s" src="screen.html" title="What athletes see"></iframe></div>
-<iframe id="c" src="control.html" title="Your controls"></iframe>
+<div id="v"><iframe id="s" title="What athletes see"></iframe></div>
+<iframe id="c" title="Your controls"></iframe>
+<script>
+const q = '?practice=' + Math.random().toString(36).slice(2) + '&v=3';
+document.getElementById('s').src = 'screen.html' + q; document.getElementById('c').src = 'control.html' + q;
+</script>
 </body>
 </html>

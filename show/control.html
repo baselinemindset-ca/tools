@@ -114,6 +114,7 @@ small{color:var(--dim);display:block;margin:4px 0}
 
 <details><summary>Athletes and seats</summary>
   <label><input type="checkbox" id="showSeats"> Show seats around the screen</label><br>
+  <label><input type="checkbox" id="me"> Show my circle, bottom left</label><br>
   <label><input type="checkbox" id="frame"> Show the navy frame</label><br>
   <label><input type="checkbox" id="auto"> Give a seat to anyone who types</label>
   <label class="b" for="ros">Names, one per line, the same as their Zoom name</label><textarea id="ros"></textarea>
@@ -130,7 +131,7 @@ small{color:var(--dim);display:block;margin:4px 0}
   <br><label><input type="checkbox" id="sound"> Sounds</label>
 </details>
 
-<script src="common.js?v=2"></script>
+<script src="common.js?v=3"></script>
 <script>
 const $ = s => document.querySelector(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -163,14 +164,14 @@ const BOARD = [
 const BAD = /\b(f+u+c+k\w*|s+h+i+t\w*|b+i+t+c+h\w*|c+u+n+t\w*|d+i+c+k\w*|a+s+s+h+o+l+e\w*|p+u+s+s+y|f+a+g\w*|n+i+g+\w*|r+e+t+a+r+d\w*|c+o+c+k|wh+o+r+e|s+l+u+t|porn|kys)\b/i;
 
 /* ---------- saved settings ---------- */
-const DEF = { seats: [], showSeats: true, frame: true, size: 'big', hold: true, auto: true, stay: 9, sound: false, sess: '', ign: 'Core 4 Chat' };
+const DEF = { seats: [], showSeats: true, me: true, frame: true, size: 'big', hold: true, auto: true, stay: 9, sound: false, sess: '', ign: 'Core 4 Chat' };
 let P = DEF; try { P = { ...DEF, ...JSON.parse(localStorage.getItem('core4show') || '{}') }; } catch (_) {}
 const save = () => { try { localStorage.setItem('core4show', JSON.stringify(realSeats ? { ...P, seats: realSeats } : P)); } catch (_) {} };
 let scene = null, votes = new Map(), star = null, queue = [], used = new Set(), realSeats = null, n = Date.now();
 const bc = new BroadcastChannel(CH);
 bc.onmessage = e => { if (e.data.t === 'hello') push(); };
 function push() {
-  bc.postMessage({ t: 'state', S: { seats: P.seats, showSeats: P.showSeats, frame: P.frame, size: P.size, stay: P.stay, sound: P.sound, star, scene } });
+  bc.postMessage({ t: 'state', S: { seats: P.seats, showSeats: P.showSeats, frame: P.frame, me: P.me, size: P.size, stay: P.stay, sound: P.sound, star, scene } });
   $('#live').textContent = scene ? ({ poll: 'Poll', lights: 'Signal lights', wheel: 'Spinner wheel', breath: 'Breath Ladder', five: 'Win the 5 seconds', words: 'Word wall', board: 'Board time', fast: 'First to type it', ask: 'Big question', sort: 'Sort it', weight: 'The weight' }[scene.kind]) : 'nothing';
   $('#size').textContent = 'Card: ' + P.size;
 }
@@ -282,7 +283,7 @@ function roster() {
 }
 $('#rsave').onclick = () => { const old = P.seats; P.seats = [...new Set(lines('#ros'))].slice(0, 20).map(x => old.find(o => o.name === x) || { name: x.slice(0, 40), cam: false }); save(); roster(); push(); };
 $('#rclear').onclick = () => { P.seats = []; save(); roster(); push(); };
-['hold', 'auto', 'showSeats', 'frame', 'sound'].forEach(k => { const c = $('#' + k); c.checked = P[k]; c.onchange = () => { P[k] = c.checked; save(); push(); }; });
+['hold', 'auto', 'showSeats', 'me', 'frame', 'sound'].forEach(k => { const c = $('#' + k); c.checked = P[k]; c.onchange = () => { P[k] = c.checked; save(); push(); }; });
 $('#stay').value = P.stay; $('#stay').onchange = () => { P.stay = num('#stay', 3, 30, 9); save(); push(); };
 $('#ign').value = P.ign; $('#ign').onchange = () => { P.ign = $('#ign').value; save(); };
 $('#lseat').onchange = () => { tally(); push(); };
@@ -330,12 +331,15 @@ function demoTick() {
   else if (s && s.kind === 'fast' && s.live && s.places.length < 3) heard(who, $('#fw').value);
   else if (Math.random() < .35) heard(who, any(SAY));
 }
+const remember = v => { try { PRACTICE && sessionStorage.setItem('core4demo', v); } catch (_) {} };
 $('#demo').onclick = () => {
+  remember(dt ? '' : '1');
   if (dt) { clearInterval(dt); dt = null; P.seats = realSeats; realSeats = null; queue = []; scene = null; star = null; used.clear(); bc.postMessage({ t: 'wipe' }); $('#demo').textContent = 'Start pretend team'; }
   else { realSeats = P.seats; P.seats = TEAM.map(x => ({ name: x, cam: false })); used.clear(); dt = setInterval(demoTick, 700); $('#demo').textContent = 'Stop pretend team'; }
   drawQ(); roster(); push();
 };
 roster(); push(); if (P.sess) connect();
+try { if (PRACTICE && sessionStorage.getItem('core4demo')) $('#demo').click(); } catch (_) {} /* a refresh keeps the pretend team going */
 </script>
 </body>
 </html>

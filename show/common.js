@@ -1,5 +1,8 @@
 /* Core 4 Show: shared by screen.html (what athletes see) and control.html (Kris's buttons) */
-const CH = 'core4-show';
+const QS = new URLSearchParams(location.search);
+const PRACTICE = QS.has('practice');
+/* each practice tab gets its own channel, so two open tabs can't fight over the screen */
+const CH = 'core4-show' + (QS.get('practice') || '');
 const RUNGS = {
   calming:     { name: 'Calming',     p: [6, 2, 8] },
   stabilizing: { name: 'Stabilizing', p: [4, 2, 4] },
@@ -9,20 +12,23 @@ const RUNGS = {
 /* The middle window: slides or Kris's camera sit behind this hole in OBS */
 const CENTER = { x: 300, y: 48, w: 1320, h: 742 };
 
-/* Seats keep their place when someone new joins, so cameras lined up in OBS stay lined up. */
+/* Kris's own camera: circle, bottom left, bigger than the seats. In OBS the camera goes at X 22, Y 728, 330 x 330. */
+const ME = { x: 22, y: 728, d: 330 };
+
+/* Seats keep their place when someone new joins, so cameras lined up in OBS stay lined up.
+   Left column stops above Kris's circle; the bottom row starts to the right of it. */
 function seatMap(n) {
-  const big = n <= 17;
-  const w = big ? 256 : 220, h = big ? 144 : 124;
-  const rows = big ? 6 : 7, gapY = big ? 24 : 20, x0 = 22, y0 = big ? 48 : 46;
-  const xr = 1920 - x0 - w, out = [];
-  for (let r = 0; r < rows; r++) {
-    const y = y0 + r * (h + gapY);
-    out.push({ x: x0, y, w, h, side: 'L' }, { x: xr, y, w, h, side: 'R' });
+  const z = n <= 14 ? { w: 256, h: 144, p: 168, y: 48, l: 4, r: 6, b: 4, g: 24 }
+    : n <= 17 ? { w: 220, h: 124, p: 136, y: 46, l: 5, r: 7, b: 5, g: 30 }
+    : { w: 190, h: 107, p: 115, y: 44, l: 6, r: 8, b: 6, g: 18 };
+  const out = [], xr = 1898 - z.w, by = 1056 - z.h;
+  for (let i = 0; i < z.r; i++) {
+    const y = z.y + i * z.p;
+    if (i < z.l) out.push({ x: 22, y, w: z.w, h: z.h, side: 'L' });
+    out.push({ x: xr, y, w: z.w, h: z.h, side: 'R' });
   }
-  const k = big ? 5 : 6, g = big ? 10 : 12;
-  const bx = (1920 - (k * w + (k - 1) * g)) / 2;
-  const by = y0 + (rows - 1) * (h + gapY);
-  for (let i = 0; i < k; i++) out.push({ x: Math.round(bx + i * (w + g)), y: by, w, h, side: 'B' });
+  const bx = 376 + (1244 - (z.b * z.w + (z.b - 1) * z.g)) / 2;
+  for (let i = 0; i < z.b; i++) out.push({ x: Math.round(bx + i * (z.w + z.g)), y: by, w: z.w, h: z.h, side: 'B' });
   return out;
 }
 function initials(n) {
