@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Core 4 Show · Practice</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0A1F3D;height:100dvh;display:grid;grid-template-columns:1fr 400px;font-family:'Segoe UI',system-ui,Arial,sans-serif}
+#v{display:flex;align-items:center;justify-content:center;padding:12px;min-width:0}
+#s{width:100%;aspect-ratio:16/9;border:0;background:#5B6B86}
+#c{width:100%;height:100%;border:0;border-left:2px solid #C9A84C}
+@media(max-width:860px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}#v{padding:0}#c{border-left:0}}
+</style>
+</head>
+<body>
+<div id="v"><iframe id="s" src="screen.html" title="What athletes see"></iframe></div>
+<iframe id="c" src="control.html" title="Your controls"></iframe>
+</body>
+</html>
