@@ -59,6 +59,19 @@ small{color:var(--dim);display:block;margin:4px 0}
   <div class="r"><button class="go" data-go="poll">Start poll</button></div>
 </details>
 
+<details><summary>Sort it (Can or Can't, Past / Now / Future)</summary>
+  <label class="b" for="sk">Which game</label><select id="sk"></select>
+  <label class="b" for="sl">Items, one per line. The number after the bar is the right answer.</label><textarea id="sl"></textarea>
+  <label><input type="checkbox" id="smix" checked> Mix up the order</label>
+  <div class="r"><button class="go" data-go="sort">Start</button><button class="go" id="snext">Lock it in</button></div>
+</details>
+
+<details><summary>The weight</summary>
+  <label class="b" for="tq">Question</label><input type="text" id="tq" value="What are you carrying into the game?">
+  <small>Each answer drops on as a 5-pound plate. No name on screen, but teammates can still see who typed it in Zoom chat. Longer answers wait under Comments.</small>
+  <div class="r"><button class="go" data-go="weight">Start</button><button id="toff">Drop the weight</button></div><div class="r" id="tl"></div>
+</details>
+
 <details><summary>Spinner wheel</summary>
   <label class="b" for="wk">What's on the wheel</label>
   <select id="wk"><option value="team">Athletes</option><option value="moments">Pressure moments</option><option value="skills">Core 4 skills</option><option value="breaths">Breath Ladder</option><option value="custom">My own list</option></select>
@@ -117,7 +130,7 @@ small{color:var(--dim);display:block;margin:4px 0}
   <br><label><input type="checkbox" id="sound"> Sounds</label>
 </details>
 
-<script src="common.js?v=1"></script>
+<script src="common.js?v=2"></script>
 <script>
 const $ = s => document.querySelector(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -127,6 +140,12 @@ const POLLS = [
   ['You went 0-for-5. Rate your day.', ['1', '2', '3', '4', '5']],
   ['Can you control it: what my parents say in the car?', ['I can control it', "I can't control it"]],
   ['Did you win the 5 seconds this week?', ['Yes', 'Sometimes', 'Not yet']]
+];
+const SORTS = [
+  ['Can you control it?', ['I can', "I can't"], ['My body language|1', "The umpire's call|2", 'How I respond to an error|1', 'What my parents say in the car|2', 'My breath|1', 'Playing time|2', 'What I say to myself after a strikeout|1', 'Whether I get a hit|2', 'My preparation|1', 'What others think of me|2']],
+  ['Past, now or future?', ['Past', 'Now', 'Future'], ["I can't believe I booted that ball|1", 'What if coach takes me out?|3', 'Glove down, see it into the glove|2', 'I always strike out against this guy|1', 'If I mess up, we lose|3', 'See it early|2']],
+  ['Survival or Free?', ['Survival', 'Free'], ['Tight shoulders|1', 'Loose hands|2', "Don't mess up|1", 'Next pitch|2', 'Head down after an error|1', 'Wanting the ball hit to me|2']],
+  ['Rehearsing weakness or a challenge?', ['Weakness', 'Challenge'], ['Seeing myself strike out again|1', 'Down 0-2, I battle back|2', 'Booting the ball in front of everyone|1', 'I make an error, then want the next one|2']]
 ];
 const WORDS = ['In Survival, my body feels…', 'In Survival, my mind says…', 'In Free, my body feels…', 'In Free, my mind says…', 'At my best, my body language is…', 'What brought me back this week?', 'One thing I can control'];
 const LISTS = {
@@ -152,7 +171,7 @@ const bc = new BroadcastChannel(CH);
 bc.onmessage = e => { if (e.data.t === 'hello') push(); };
 function push() {
   bc.postMessage({ t: 'state', S: { seats: P.seats, showSeats: P.showSeats, frame: P.frame, size: P.size, stay: P.stay, sound: P.sound, star, scene } });
-  $('#live').textContent = scene ? ({ poll: 'Poll', lights: 'Signal lights', wheel: 'Spinner wheel', breath: 'Breath Ladder', five: 'Win the 5 seconds', words: 'Word wall', board: 'Board time', fast: 'First to type it', ask: 'Big question' }[scene.kind]) : 'nothing';
+  $('#live').textContent = scene ? ({ poll: 'Poll', lights: 'Signal lights', wheel: 'Spinner wheel', breath: 'Breath Ladder', five: 'Win the 5 seconds', words: 'Word wall', board: 'Board time', fast: 'First to type it', ask: 'Big question', sort: 'Sort it', weight: 'The weight' }[scene.kind]) : 'nothing';
   $('#size').textContent = 'Card: ' + P.size;
 }
 function start(s) { votes = new Map(); star = null; scene = { id: ++n, answered: [], ...s }; tally(); push(); }
@@ -175,8 +194,26 @@ const GO = {
   words() { start({ kind: 'words', q: $('#wq').value, words: {} }); },
   board() { const b = BOARD[$('#bk').value]; start({ kind: 'board', title: b[0], week: b[1], color: b[2], fields: b[3], end: Date.now() + 1000 * num('#bs', 10, 600, 90) }); },
   fast() { start({ kind: 'fast', q: $('#fq').value, word: '', live: false, places: [] }); },
+  sort() {
+    const g = SORTS[$('#sk').value], a = lines('#sl').map(x => { const p = x.split('|'), v = +p[1]; return { t: p[0].trim(), a: v >= 1 && v <= g[1].length ? v - 1 : -1 }; }).filter(x => x.t).slice(0, 14);
+    if (!a.length) return alertLine('Add some items first');
+    if ($('#smix').checked) for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    keys = a.map(x => x.a); start({ kind: 'sort', q: g[0], bins: g[1], items: a.map(x => x.t), i: 0, locked: -1, placed: [], counts: [] }); nextLab();
+  },
+  weight() { start({ kind: 'weight', q: $('#tq').value, load: [], off: false }); drawT(); },
   ask() { start({ kind: 'ask', q: $('#aq').value }); }
 };
+let keys = [];
+function nextLab() { $('#snext').textContent = scene && scene.kind === 'sort' && scene.locked >= 0 ? 'Next one' : 'Lock it in'; }
+$('#snext').onclick = () => {
+  const s = scene; if (!s || s.kind !== 'sort' || s.i >= s.items.length) return;
+  if (s.locked < 0) { /* right answer if there is one, otherwise what the team picked */
+    s.locked = keys[s.i] >= 0 ? keys[s.i] : s.counts.indexOf(Math.max(...s.counts)); s.placed.push({ t: s.items[s.i], b: s.locked });
+  } else { s.i++; s.locked = -1; votes = new Map(); tally(); }
+  push(); nextLab();
+};
+$('#toff').onclick = () => { if (scene && scene.kind === 'weight') { scene.off = true; push(); } };
+function drawT() { $('#tl').replaceChildren(...(scene && scene.load ? scene.load.map(p => { const b = el('button', 'sm', p.t + ' ✕'); b.title = 'Take this off'; b.onclick = () => { scene.load = scene.load.filter(x => x !== p); push(); drawT(); }; return b; }) : [])); }
 function alertLine(t) { $('#live').textContent = t; }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => GO[b.dataset.go]());
 $('#fgo').onclick = () => { if (!scene || scene.kind !== 'fast') GO.fast(); scene.live = true; scene.word = $('#fs').checked ? $('#fw').value : 'Go!'; push(); };
@@ -189,6 +226,7 @@ for (const k in RUNGS) { const b = el('button', 'go', `${RUNGS[k].name} ${RUNGS[
 /* ---------- ready-made lists ---------- */
 POLLS.forEach((p, i) => $('#ppre').append(new Option(p[0], i)));
 $('#ppre').onchange = () => { const p = POLLS[$('#ppre').value]; $('#pq').value = p[0]; $('#po').value = p[1].join('\n'); $('#pc').value = ''; }; $('#ppre').onchange();
+SORTS.forEach((g, i) => $('#sk').append(new Option(g[0], i))); $('#sk').onchange = () => { $('#sl').value = SORTS[$('#sk').value][2].join('\n'); }; $('#sk').onchange();
 WORDS.forEach(w => $('#wpre').append(new Option(w, w))); $('#wpre').onchange = () => { $('#wq').value = $('#wpre').value; }; $('#wpre').onchange();
 BOARD.forEach((b, i) => $('#bk').append(new Option(`${b[1]} · ${b[0]}`, i)));
 $('#wk').onchange = () => { used.clear(); const l = LISTS[$('#wk').value]; $('#wc').value = l ? l.join('\n') : ''; $('#wc').disabled = $('#wk').value === 'team'; }; $('#wk').onchange();
@@ -205,6 +243,7 @@ function seatName(raw) {
 function tally() {
   const s = scene; if (!s) return; s.answered = [...votes.keys()];
   if (s.kind === 'poll') { s.counts = s.opts.map((_, i) => [...votes.values()].filter(v => v === i).length); }
+  if (s.kind === 'sort') s.counts = s.bins.map((_, i) => [...votes.values()].filter(v => v === i).length);
   if (s.kind === 'lights') { s.counts = { g: 0, y: 0, r: 0 }; votes.forEach(v => s.counts[v]++); s.seatLights = $('#lseat').checked ? Object.fromEntries(votes) : null; }
 }
 function heard(rawName, rawText) {
@@ -214,17 +253,20 @@ function heard(rawName, rawText) {
   const name = seatName(raw), t = norm(text), s = scene;
   if (s) {
     if (s.kind === 'poll') { let i = /^\d$/.test(t) ? +t - 1 : s.opts.findIndex(o => norm(o) === t); if (i >= 0 && i < s.opts.length) { votes.set(name, i); tally(); return push(); } }
+    if (s.kind === 'sort' && s.locked < 0 && s.i < s.items.length) { const i = /^\d$/.test(t) ? +t - 1 : s.bins.findIndex(o => norm(o) === t || norm(o) === 'i ' + t); if (i >= 0 && i < s.bins.length) { votes.set(name, i); tally(); return push(); } }
+    if (s.kind === 'sort' && /^\d$/.test(t)) return; /* late number, already locked */
     if (s.kind === 'lights') { const m = { green: 'g', g: 'g', free: 'g', yellow: 'y', y: 'y', overlap: 'y', 'the overlap': 'y', red: 'r', r: 'r', survival: 'r' }[t] || (/🟢/.test(text) ? 'g' : /🟡/.test(text) ? 'y' : /🔴/.test(text) ? 'r' : 0); if (m) { votes.set(name, m); tally(); return push(); } }
     if (s.kind === 'board' && /^(done|finished|d)$/.test(t)) { votes.set(name, 1); tally(); return push(); }
     if (s.kind === 'fast' && s.live) { const a = norm($('#fw').value); if (a && (t === a || t === a.replace(/^the /, '')) && !s.places.includes(name) && s.places.length < 3) { s.places.push(name); votes.set(name, 1); tally(); if (s.places.length === 1) { star = name; } return push(); } }
   }
   if (!t && /\p{Extended_Pictographic}/u.test(text)) return bc.postMessage({ t: 'emoji', text });
   const item = { name, text, flag: BAD.test(text) };
-  const quick = s && s.kind === 'words' && text.split(' ').length <= 4; /* short word-wall answers go straight up */
+  const quick = s && ((s.kind === 'words') || (s.kind === 'weight' && !s.off)) && text.split(' ').length <= 4; /* short word-wall answers go straight up */
   if ((P.hold && !quick) || item.flag) { queue.unshift(item); queue = queue.slice(0, 40); drawQ(); } else showItem(item);
 }
 function showItem(i) {
   if (scene && scene.kind === 'words') { const w = i.text.slice(0, 28).toLowerCase(); scene.words[w] = (scene.words[w] || 0) + 1; votes.set(i.name, 1); tally(); push(); drawW(); }
+  else if (scene && scene.kind === 'weight' && !scene.off) { if (scene.load.length < 28) { scene.load.push({ id: ++n, t: i.text.slice(0, 34) }); push(); drawT(); } }
   else bc.postMessage({ t: 'bubble', name: i.name, text: i.text });
 }
 function drawQ() {
@@ -275,12 +317,15 @@ $('#sess').value = P.sess; $('#connect').onclick = connect; $('#disc').onclick =
 const TEAM = ['Marcus', 'Eli R', 'Jaden', 'Owen', 'Theo', 'Dev', 'Luca', 'Mateo', 'Sam K', 'Noah', 'Andre', 'Cole', 'Ravi', 'Ben'];
 const SAY = ['my shoulders get so tight', 'I just think about the last error', 'the breath actually helped', 'what if coach is yelling?', 'next pitch', '🔥🔥', 'I go quiet', 'loose hands', '💪'];
 const FEEL = ['tight', 'heavy', 'fast heart', "don't mess up", 'tight', 'loose', 'shaky', 'frozen', 'tight', 'heavy'];
+const LOAD = ['my stats', 'scouts', 'the car ride', 'last game', 'letting the team down', 'playing time', 'school', 'my dad watching', 'the error'];
 let dt = null; const any = a => a[Math.floor(Math.random() * a.length)];
 function demoTick() {
   const s = scene, free = TEAM.filter(x => !votes.has(x)), who = s && free.length && Math.random() < .85 ? any(free) : any(TEAM);
   if (s && s.kind === 'poll' && !votes.has(who)) heard(who, String(1 + Math.floor(Math.random() * s.opts.length)));
   else if (s && s.kind === 'lights' && !votes.has(who)) heard(who, any(['green', 'yellow', 'yellow', 'red']));
   else if (s && s.kind === 'words') { if (!votes.has(who)) heard(who, any(FEEL)); }
+  else if (s && s.kind === 'sort' && s.locked < 0 && !votes.has(who)) heard(who, String(1 + Math.floor(Math.random() * s.bins.length)));
+  else if (s && s.kind === 'weight' && !s.off && s.load.length < 16) heard(who, any(LOAD));
   else if (s && s.kind === 'board' && !votes.has(who)) { if (Math.random() < .5) heard(who, 'done'); }
   else if (s && s.kind === 'fast' && s.live && s.places.length < 3) heard(who, $('#fw').value);
   else if (Math.random() < .35) heard(who, any(SAY));
