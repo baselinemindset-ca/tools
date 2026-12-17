@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The 168 · Baseline Mindset</title>
+<!-- Baseline Mindset · The 168 · v3.0 (holiday break + January to March, example week) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#F5F2EE}
+#t168{--navy:#0A1F3D;--gold:#C9A84C;--cream:#F5F2EE;--ink:#1d2a40;--mute:#6b7486;
+  font-family:'Inter',Arial,sans-serif;background:var(--cream);color:var(--ink);max-width:560px;margin:0 auto;
+  min-height:100vh;box-sizing:border-box;-webkit-tap-highlight-color:transparent;padding-bottom:40px}
+#t168 *{box-sizing:border-box}
+#t168 .hd{background:var(--navy);color:#fff;padding:16px 16px 14px;text-align:center}
+#t168 .wm{display:inline-flex;flex-direction:column;align-items:center}
+#t168 .wm b{font-weight:800;letter-spacing:.22em;font-size:13px;padding-left:.22em}
+#t168 .wm i{display:block;width:100%;height:3px;background:linear-gradient(var(--gold) 50%,#fff 50%);margin:4px 0}
+#t168 .wm b.g{color:var(--gold)}
+#t168 .ttl{font-weight:900;font-size:20px;margin-top:8px}
+#t168 .sub{font-size:12.5px;color:rgba(245,242,238,.75);margin-top:2px}
+#t168 .pad{padding:18px 16px}
+#t168 h2{font-size:20px;font-weight:800;margin:4px 0 6px;color:var(--navy)}
+#t168 p{font-size:15px;line-height:1.5;margin:0 0 12px}
+#t168 .muted{color:var(--mute);font-size:13.5px}
+#t168 .btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font:800 16px Inter,Arial,sans-serif;
+  background:var(--navy);color:#fff;margin:10px 0;cursor:pointer;text-align:center;text-decoration:none}
+#t168 .btn.gold{background:var(--gold);color:var(--navy)}
+#t168 .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid #d9dde4}
+#t168 .btn:disabled{opacity:.4}
+#t168 .card{background:#fff;border:1.5px solid #e1e4ea;border-radius:14px;padding:14px;margin:10px 0}
+#t168 .names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#t168 .names button,#t168 .chip{border:1.5px solid #d9dde4;background:#fff;border-radius:10px;padding:12px 8px;font:700 15px Inter,Arial,sans-serif;color:var(--navy);cursor:pointer}
+#t168 .names button.on,#t168 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#t168 input[type=text]{width:100%;padding:13px;border:1.5px solid #d9dde4;border-radius:10px;font:600 16px Inter,Arial,sans-serif}
+#t168 .per{display:grid;gap:10px}
+#t168 .per button{text-align:left;border:2px solid #d9dde4;background:#fff;border-radius:12px;padding:14px;cursor:pointer;font-family:inherit}
+#t168 .per button b{display:block;font-size:17px;color:var(--navy)}
+#t168 .per button span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+#t168 .per button em{display:block;font-style:normal;font-size:12px;font-weight:700;color:#8a6d1f;margin-top:4px}
+#t168 .per button.on{border-color:var(--gold);background:#fffaf0}
+#t168 .stick{position:sticky;top:0;z-index:15;background:var(--cream);box-shadow:0 2px 6px rgba(10,31,61,.08)}
+#t168 .days{display:flex;gap:4px;padding:10px 10px 0}
+#t168 .days button{flex:1;border:0;border-radius:8px;padding:8px 0;font:800 13px Inter,Arial,sans-serif;background:#e4e7ee;color:var(--navy);cursor:pointer;position:relative}
+#t168 .days button.on{background:var(--navy);color:#fff}
+#t168 .days button.done::after{content:"✓";position:absolute;top:-6px;right:-2px;background:var(--gold);color:var(--navy);border-radius:50%;width:16px;height:16px;font-size:10px;line-height:16px}
+#t168 .pal{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#t168 .pal::-webkit-scrollbar{display:none}
+#t168 .pal button{border:2px solid transparent;border-radius:20px;padding:6px 10px;font:700 12.5px Inter,Arial,sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px;background:#fff;color:var(--ink);white-space:nowrap;flex:none}
+#t168 .pal button .dot{width:12px;height:12px;border-radius:50%;flex:none}
+#t168 .pal button.on{border-color:var(--navy);box-shadow:0 2px 6px rgba(10,31,61,.25)}
+#t168 .grid{display:grid;grid-template-columns:56px 1fr 56px;margin:8px 10px 0;user-select:none;-webkit-user-select:none}
+#t168 .tl{font-size:11.5px;font-weight:700;color:var(--mute);text-align:right;padding-right:7px;height:52px;border-top:1px solid #d9dde4;padding-top:3px;background:#ebeef3;touch-action:pan-y}
+#t168 .tl.r{text-align:left;padding-left:7px;padding-right:0}
+#t168 .pal .add{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+#t168 .pal .x{margin-left:4px;font-size:15px;line-height:1;color:#b3261e;padding:0 2px}
+#t168 .addbox{gap:8px;padding:0 10px 10px;align-items:center}
+#t168 .addbox input{flex:1}
+#t168 .addbox .btn{width:auto;margin:0;padding:12px 18px}
+#t168 .hr{height:52px;border-top:1px solid #d9dde4;display:flex;flex-direction:column}
+#t168 .c{flex:1;border-left:1px solid #e1e4ea;border-right:1px solid #e1e4ea;touch-action:none;cursor:pointer;font-size:11px;font-weight:700;padding-left:8px;display:flex;align-items:center;color:#fff;background:#fff}
+#t168 .demo .c{touch-action:pan-y;cursor:default}
+#t168 .c+.c{border-top:1px dashed #e8eaf0}
+#t168 .c.lk{background:repeating-linear-gradient(45deg,var(--navy),var(--navy) 8px,#13294A 8px,#13294A 16px)!important;color:var(--gold);cursor:not-allowed}
+#t168 .bar{display:flex;gap:8px;padding:12px 10px}
+#t168 .bar .btn{margin:0;padding:12px 6px;font-size:14px}
+#t168 .prog{font-size:12.5px;color:var(--mute);text-align:center;padding:4px 10px 0}
+#t168 .legend div{display:flex;align-items:center;gap:8px;font-size:14px;padding:5px 0;border-bottom:1px solid #f0f1f4}
+#t168 .legend .dot{width:14px;height:14px;border-radius:4px;flex:none}
+#t168 .legend .n{flex:1}
+#t168 .legend .h{font-weight:800;width:64px;text-align:right}
+#t168 .legend .p{width:48px;text-align:right;color:var(--mute)}
+#t168 .bars div.r{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}
+#t168 .bars .lb{width:92px;font-weight:700;flex:none}
+#t168 .bars .tr{flex:1;background:#eef0f4;border-radius:6px;height:18px;overflow:hidden}
+#t168 .bars .fl{height:100%;border-radius:6px}
+#t168 .bars .v{width:44px;text-align:right;font-weight:800}
+#t168 .big{font-size:34px;font-weight:900;color:var(--navy);line-height:1}
+#t168 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#t168 .stats .card{margin:0;text-align:center}
+#t168 .stats small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+#t168 .hint{background:#fffaf0;border:1px solid #f0e2bb;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.45;margin:10px}
+#t168 .ex{background:var(--gold);color:var(--navy);font-weight:800;font-size:13.5px;text-align:center;padding:8px 10px}
+#t168 .dates{margin:0;padding:0;list-style:none}
+#t168 .dates li{font-size:14px;padding:7px 0;border-bottom:1px solid #f0f1f4;line-height:1.4}
+#t168 .dates li:last-child{border-bottom:0}
+#t168 .dates b{color:var(--navy)}
+#t168 .warn{color:#b3261e;font-weight:700;font-size:13.5px}
+#t168 .ok{color:#2f6b3a;font-weight:800}
+#t168 .foot{text-align:center;font-size:12px;color:var(--mute);margin-top:18px;font-style:italic}
+#t168 .lnk{background:none;border:0;color:#8a6d1f;font:800 14px Inter,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:8px 0;display:block;margin:0 auto}
+</style>
+
+</head><body>
+<div id="t168"></div>
+
+<script>
+(function(){
+var ROSTER = [];
+var COACH_EMAIL = "coachkrismpm7@gmail.com";
+
+var CATS = [
+ {k:"sleep",n:"Sleep",c:"#6A3FA0"},
+ {k:"school",n:"School",c:"#E6C229"},
+ {k:"homework",n:"Homework",c:"#F2994A"},
+ {k:"work",n:"Work",c:"#8D5524"},
+ {k:"team",n:"Team",c:"#0A1F3D"},
+ {k:"gym",n:"Workout / Gym",c:"#1E88E5"},
+ {k:"arm",n:"Arm care",c:"#00897B"},
+ {k:"hit",n:"Hitting",c:"#43A047"},
+ {k:"eat",n:"Eating",c:"#E53935"},
+ {k:"family",n:"Family",c:"#C2185B"},
+ {k:"friends",n:"Friends",c:"#FF7043"},
+ {k:"chores",n:"Chores",c:"#757575"},
+ {k:"screen",n:"Screen / Downtime",c:"#F48FB1"},
+ {k:"recovery",n:"Recovery",c:"#80CBC4"},
+ {k:"travel",n:"Travel",c:"#90A4AE"},
+ {k:"church",n:"Church / Temple",c:"#5E35B1"}
+];
+var EXTRA=["#7CB342","#FFB300","#26C6DA","#D81B60","#6D4C41","#F4511E","#C0CA33","#00ACC1","#AB47BC","#3949AB","#558B2F","#1565C0"];
+var DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var DAYF = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+var START = 5; /* each day runs 5 am to 5 am */
+
+var JAN_DATES = [
+  "<b>Practices start Wed Jan 6.</b> Every week: Wednesday 6 to 10 pm and Thursday 8 to 10 pm.",
+  "<b>Family Day:</b> Monday, February 15 (no school)",
+  "<b>March Break:</b> Monday, March 15 to Friday, March 19",
+  "<b>Good Friday:</b> Friday, March 26",
+  "<b>Easter Monday:</b> Monday, March 29",
+  "<b>April:</b> you'll build a new 168 with the spring schedule."
+];
+/* locks: [day index, start hour (24h, .5 allowed), end hour, label] */
+var PERIODS = {
+ hol:{name:"Christmas / holiday break",when:"Mon Dec 21 to Sun Jan 3",
+   note:"No team workouts. You plan your own: at least 3 workouts a week, at home or at the gym.",
+   goal:3, locks:[],
+   dates:["<b>Two weeks:</b> Monday, December 21 to Sunday, January 3",
+     "<b>Your job:</b> at least <b>3 workouts a week</b>, at home or at your local gym",
+     "<b>Christmas Day:</b> Friday, December 25",
+     "<b>New Year's Day:</b> Friday, January 1",
+     "<b>Back to school:</b> Monday, January 4",
+     "<b>First practice:</b> Wednesday, January 6, 6 to 10 pm"]},
+ jan:{name:"January to March",when:"Jan 4 to Mar 31",
+   note:"Practice Wednesday 6 to 10 pm and Thursday 8 to 10 pm.",
+   locks:[[2,18,22,"Practice"],[3,20,22,"Practice"]], dates:JAN_DATES},
+ jann:{name:"January to March · new players",when:"Jan 4 to Mar 31",
+   note:"Practice Wed 6 to 10 pm and Thu 8 to 10 pm, plus online mental performance Sundays 7 to 8 pm.",
+   locks:[[2,18,22,"Practice"],[3,20,22,"Practice"],[6,19,20,"Mental performance (online)"]],
+   dates:["<b>New players: online mental performance</b>, Sundays 7 to 8 pm: Jan 10, 17, 24, 31 and Feb 7 (5 sessions)"].concat(JAN_DATES)}
+};
+
+/* ===================== EXAMPLE PLAYER (read-only) ===================== */
+var EX_NAME = "Marcus, 16";
+var EX_CATS = [{k:"xhockey",n:"Hockey",c:"#26C6DA"}];
+function exDay(spans){ var a=[]; spans.forEach(function(s){ for(var h=s[0];h<s[1];h+=0.5){ var i=Math.round((h-START)*2); if(i>=0&&i<48) a[i]=s[2]; } }); return a; }
+var SCHOOL_AM=[[5,6.5,"sleep"],[6.5,7,"eat"],[7,7.5,"travel"],[7.5,14.5,"school"],[14.5,15,"travel"]];
+var EX = {
+ hol:{gymName:"Home basement + local gym",gymDays:[0,2,5],days:[
+  exDay([[5,10,"sleep"],[10,10.5,"eat"],[10.5,11.5,"screen"],[11.5,12,"travel"],[12,13.5,"gym"],[13.5,14,"arm"],[14,14.5,"travel"],[14.5,15,"eat"],[15,18,"friends"],[18,19,"eat"],[19,20,"family"],[20,24,"screen"],[24,29,"sleep"]]),
+  exDay([[5,9.5,"sleep"],[9.5,10,"eat"],[10,11,"chores"],[11,11.5,"screen"],[11.5,12,"travel"],[12,18,"work"],[18,18.5,"travel"],[18.5,19,"eat"],[19,20.5,"xhockey"],[20.5,21,"travel"],[21,24,"screen"],[24,29,"sleep"]]),
+  exDay([[5,10,"sleep"],[10,10.5,"eat"],[10.5,11,"travel"],[11,12,"hit"],[12,13,"gym"],[13,13.5,"arm"],[13.5,14,"travel"],[14,15,"eat"],[15,19,"friends"],[19,20,"eat"],[20,24.5,"screen"],[24.5,29,"sleep"]]),
+  exDay([[5,10,"sleep"],[10,11,"eat"],[11,13,"chores"],[13,18,"family"],[18,20,"eat"],[20,22,"family"],[22,23.5,"church"],[23.5,24,"travel"],[24,29,"sleep"]]),
+  exDay([[5,9,"sleep"],[9,12,"family"],[12,13,"eat"],[13,16,"family"],[16,16.5,"travel"],[16.5,18,"family"],[18,20,"eat"],[20,22,"family"],[22,22.5,"travel"],[22.5,24,"screen"],[24,29,"sleep"]]),
+  exDay([[5,10,"sleep"],[10,10.5,"eat"],[10.5,11,"travel"],[11,12.5,"gym"],[12.5,13,"arm"],[13,14,"recovery"],[14,20,"friends"],[20,21,"eat"],[21,25,"screen"],[25,29,"sleep"]]),
+  exDay([[5,9,"sleep"],[9,9.5,"eat"],[9.5,10,"travel"],[10,11.5,"church"],[11.5,12,"travel"],[12,15,"family"],[15,16,"recovery"],[16,18,"screen"],[18,19,"eat"],[19,21,"family"],[21,23,"screen"],[23,29,"sleep"]])
+ ]},
+ jan:{gymName:"Local gym",gymDays:[1,3,6],days:[
+  exDay(SCHOOL_AM.concat([[15,16,"screen"],[16,17.5,"homework"],[17.5,18.5,"eat"],[18.5,19.5,"family"],[19.5,20,"travel"],[20,21.5,"xhockey"],[21.5,22,"travel"],[22,23,"screen"],[23,29,"sleep"]])),
+  exDay(SCHOOL_AM.concat([[15,15.5,"travel"],[15.5,17,"gym"],[17,17.5,"arm"],[17.5,18,"travel"],[18,19,"eat"],[19,20.5,"homework"],[20.5,22.5,"screen"],[22.5,29,"sleep"]])),
+  exDay(SCHOOL_AM.concat([[15,16.5,"homework"],[16.5,17.5,"eat"],[17.5,18,"travel"],[22,22.5,"travel"],[22.5,23,"eat"],[23,29,"sleep"]])),
+  exDay(SCHOOL_AM.concat([[15,15.5,"travel"],[15.5,17,"gym"],[17,17.5,"travel"],[17.5,19,"homework"],[19,19.5,"eat"],[19.5,20,"travel"],[22,22.5,"travel"],[22.5,23,"recovery"],[23,29,"sleep"]])),
+  exDay(SCHOOL_AM.concat([[15,17,"screen"],[17,18,"eat"],[18,18.5,"chores"],[18.5,23,"friends"],[23,24,"screen"],[24,29,"sleep"]])),
+  exDay([[5,8,"sleep"],[8,8.5,"eat"],[8.5,9,"travel"],[9,15,"work"],[15,15.5,"travel"],[15.5,16,"eat"],[16,17,"hit"],[17,18,"chores"],[18,19,"eat"],[19,23,"friends"],[23,24,"screen"],[24,29,"sleep"]]),
+  exDay([[5,9,"sleep"],[9,9.5,"eat"],[9.5,10,"travel"],[10,11.5,"church"],[11.5,12,"travel"],[12,14,"family"],[14,15.5,"gym"],[15.5,16,"arm"],[16,18,"homework"],[18,19,"eat"],[19,19.5,"chores"],[19.5,22,"screen"],[22,29,"sleep"]])
+ ]}
+};
+EX.jann = EX.jan;
+/* ===================================================================== */
+
+var CM = {};
+var KEY = "bm168_v3";
+var S = load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var DEMO = null; /* period key while viewing the example */
+var back = null; /* where to return after the example */
+function per(){ return DEMO || S.period; }
+function customs(){ if(DEMO) return EX_CATS; S.custom=S.custom||{}; return S.custom[S.name]||(S.custom[S.name]=[]); }
+function allCats(){ return CATS.concat((S.name||DEMO)?customs():[]); }
+function rebuild(){ CM={}; allCats().forEach(function(c){CM[c.k]=c;}); }
+
+var root = document.getElementById("t168");
+var view = S.view || "name";
+if(!S.name) view="name"; else if(!PERIODS[S.period] && view!=="name") view="period";
+var day = S.day || 0;
+var brush = "sleep";
+
+function rec(){ if(DEMO) return EX[DEMO]; var id=S.name+"|"+S.period; S.recs=S.recs||{}; if(!S.recs[id]) S.recs[id]={days:[[],[],[],[],[],[],[]],gymName:"",gymDays:[]}; return S.recs[id]; }
+function slotHour(i){ return START + i/2; }
+function lockAt(d,i){ var P=PERIODS[per()]; if(!P) return null; var h=slotHour(i); var real=h>=24?h-24:h; var dd=h>=24?(d+1)%7:d;
+  for(var k=0;k<P.locks.length;k++){var L=P.locks[k]; if(L[0]===dd && real>=L[1] && real<L[2]) return L[3];} return null; }
+function fmt(h){ h=h%24; var hh=Math.floor(h), m=h%1?"30":"00"; var ap=hh<12?"am":"pm"; var x=hh%12||12; return x+(m==="30"?":30":"")+" "+ap; }
+function cell(d,i){ var L=lockAt(d,i); if(L) return "team"; var k=rec().days[d][i]||null; return (k&&CM[k])?k:null; }
+function filled(d){ var n=0; for(var i=0;i<48;i++) if(cell(d,i)) n++; return n; }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function who(){ return DEMO ? "Example · "+EX_NAME : esc(S.name); }
+
+function header(sub){ return '<div class="hd"><div class="wm"><b>BASELINE</b><i></i><b class="g">MINDSET</b></div>'+
+  '<div class="ttl">The 168</div><div class="sub">'+(sub||"Where does your week really go?")+'</div></div>'+
+  (DEMO?'<div class="ex">EXAMPLE WEEK · Marcus, 16 · look only, nothing saves</div>':''); }
+
+var palX=0, lastTap={i:-1,t:0}, erasing=false;
+function render(){
+  rebuild();
+  var pl=root.querySelector('.pal'); if(pl) palX=pl.scrollLeft;
+  if(!DEMO){ S.view=view; S.day=day; save(); }
+  if(view==="name") return vName();
+  if(view==="period") return vPeriod();
+  if(view==="exmenu") return vExMenu();
+  if(view==="day") return vDay();
+  if(view==="gym") return vGym();
+  if(view==="report") return vReport();
+}
+function top(){ window.scrollTo(0,0); }
+
+function vName(){
+  var h=header()+'<div class="pad"><h2>Who are you?</h2>';
+  if(ROSTER.length){ h+='<div class="names">'+ROSTER.map(function(n){return '<button data-n="'+esc(n)+'"'+(S.name===n?' class="on"':'')+'>'+esc(n)+'</button>';}).join('')+'</div>'+
+    '<p class="muted" style="margin-top:12px">Not on the list? Type your name:</p>'; }
+  h+='<input type="text" id="nm" placeholder="First and last name" value="'+esc(ROSTER.indexOf(S.name)<0&&S.name?S.name:"")+'"><button class="btn" id="go">Next</button>';
+  h+='<p class="muted">Everything saves on this phone as you go. No sign-in.</p>';
+  h+='<button class="lnk" id="exl">First time? See an example week ›</button></div>';
+  root.innerHTML=h;
+  root.querySelectorAll(".names button").forEach(function(b){b.onclick=function(){S.name=b.dataset.n;view="period";render();};});
+  root.querySelector("#go").onclick=function(){var v=root.querySelector("#nm").value.trim(); if(!v&&!S.name) return; if(v) S.name=v; view="period"; render();};
+  root.querySelector("#exl").onclick=function(){ back="name"; view="exmenu"; render(); top(); };
+}
+
+function vPeriod(){
+  var h=header("Hi "+esc(S.name.split(" ")[0])+". Pick your 168.")+'<div class="pad"><h2>Which schedule?</h2><div class="per">';
+  Object.keys(PERIODS).forEach(function(k){var P=PERIODS[k]; h+='<button data-k="'+k+'"'+(S.period===k?' class="on"':'')+'><b>'+P.name+'</b><span>'+P.note+'</span><em>'+P.when+'</em></button>';});
+  h+='</div><p class="muted" style="margin-top:10px">New this season? Pick <b>new players</b>. It adds your Sunday mental performance sessions.</p>'+
+     '<div class="card"><p style="margin:0"><b>How it works:</b> fill in one normal week, one day at a time. Pick a colour, then tap or slide down the hours. Each hour has two halves, so you can stop at the half hour. Team time is already filled in. Made a mistake? Double-tap to clear. Double-tap and slide to clear more.</p></div>'+
+     '<button class="btn gold" id="exb">See an example week first</button>'+
+     '<button class="btn ghost" id="bk">Change name</button></div>';
+  root.innerHTML=h;
+  root.querySelectorAll(".per button").forEach(function(b){b.onclick=function(){S.period=b.dataset.k; day=0; view="day"; render(); top();};});
+  root.querySelector("#exb").onclick=function(){ back="period"; view="exmenu"; render(); top(); };
+  root.querySelector("#bk").onclick=function(){view="name";render();};
+}
+
+function vExMenu(){
+  var h=header("Meet Marcus. He's 16 and plays baseball.")+'<div class="pad"><h2>See an example</h2>'+
+    '<p>Marcus is a made-up player. He goes to school, works Saturdays, goes to church on Sundays and plays house-league hockey. Here\'s his 168, filled in.</p><div class="per">'+
+    '<button data-k="hol"><b>His Christmas / holiday break week</b><span>No team workouts, so he plans 3 of his own.</span></button>'+
+    '<button data-k="jan"><b>His January to March week</b><span>School, practice Wednesday and Thursday, and everything else.</span></button></div>'+
+    '<button class="btn ghost" id="bk">‹ Back</button></div>';
+  root.innerHTML=h;
+  root.querySelectorAll(".per button").forEach(function(b){b.onclick=function(){ DEMO=b.dataset.k; day=0; view="day"; render(); top(); };});
+  root.querySelector("#bk").onclick=function(){ view=back||"period"; render(); };
+}
+function exitDemo(){ DEMO=null; day=S.day||0; view=back||"period"; if(view!=="name"&&!S.name) view="name"; render(); top(); }
+
+function vDay(){
+  var r=rec(), P=PERIODS[per()];
+  var h=header(who()+' · '+P.name);
+  h+='<div class="stick"><div class="days">'+DAYS.map(function(d,i){return '<button data-d="'+i+'" class="'+(i===day?'on ':'')+(filled(i)===48?'done':'')+'">'+d+'</button>';}).join('')+'</div>';
+  if(!DEMO){
+    h+='<div class="pal">'+allCats().map(function(c){return '<button data-b="'+c.k+'"'+(brush===c.k?' class="on"':'')+'><span class="dot" style="background:'+c.c+'"></span>'+esc(c.n)+(c.mine?'<span class="x" data-x="'+c.k+'">×</span>':'')+'</button>';}).join('')+'<button id="addc" class="add">+ Add your own</button>'+
+     '<button data-b="erase"'+(brush==="erase"?' class="on"':'')+'><span class="dot" style="background:#fff;border:1.5px solid #999"></span>Erase</button></div>';
+  }
+  h+='</div>';
+  if(!DEMO) h+='<div class="addbox" id="addbox" style="display:none"><input type="text" id="newc" maxlength="22" placeholder="e.g. Hockey, Youth group, Piano"><button class="btn" id="savec">Add</button></div>';
+  h+='<div class="prog"><b>'+DAYF[day]+'</b> · 5 am to 5 am '+DAYF[(day+1)%7]+' · '+(filled(day)/2)+' of 24 hours filled</div>';
+  if(DEMO&&day===0) h+='<div class="hint">This is what a finished day looks like. Tap the days across the top, or scroll to the bottom and tap Next. At the end you\'ll see Marcus\'s full 168 with the pie chart.</div>';
+  if(!DEMO&&day===0&&filled(0)<4) h+='<div class="hint">Tip: start with Sleep. Pick Sleep, then slide your finger down the night hours. To scroll, swipe on the grey time strips on the left or right side. Swipe the colours sideways to see more, or tap + Add your own. Double-tap to clear. Double-tap and slide to clear more.</div>';
+  if(!DEMO&&P.goal&&day===0&&filled(0)<4) h+='<div class="hint"><b>Holiday break goal:</b> at least '+P.goal+' workouts this week. Colour them Workout / Gym.</div>';
+  h+='<div class="grid'+(DEMO?' demo':'')+'" id="g">';
+  for(var hr=0;hr<24;hr++){
+    h+='<div class="tl">'+fmt(START+hr)+'</div><div class="hr">';
+    for(var half=0;half<2;half++){ var i=hr*2+half, k=cell(day,i), L=lockAt(day,i), lbl="";
+      var prev=i>0?cell(day,i-1):null, prevL=i>0?lockAt(day,i-1):null; if(k&&(k!==prev||L!==prevL)) lbl=L?L:CM[k].n;
+      h+='<div class="c'+(L?' lk':'')+'" data-i="'+i+'" style="'+(k&&!L?'background:'+CM[k].c+';border-color:'+CM[k].c:'')+'">'+esc(lbl)+'</div>'; }
+    h+='</div><div class="tl r">'+fmt(START+hr)+'</div>';
+  }
+  h+='</div>';
+  if(!DEMO) h+='<div class="bar"><button class="btn ghost" id="cp"'+(day===0?' disabled':'')+'>Copy '+(day>0?DAYS[day-1]:'')+'</button><button class="btn ghost" id="clr">Clear day</button></div>';
+  h+='<div class="pad" style="padding-top:'+(DEMO?'14px':'0')+'">'+(day<6?'<button class="btn" id="nx">Next: '+DAYF[day+1]+' ›</button>':'<button class="btn" id="nx">Next: '+(DEMO?'his':'your')+' gym ›</button>')+
+     (DEMO?'<button class="btn ghost" id="xx">Close the example</button>':'<button class="btn ghost" id="pr">Change schedule</button>')+'</div>';
+  root.innerHTML=h;
+  root.querySelectorAll(".days button").forEach(function(b){b.onclick=function(){day=+b.dataset.d;render();top();};});
+  root.querySelector("#nx").onclick=function(){ if(day<6){day++;render();top();} else {view="gym";render();top();} };
+  if(DEMO){ root.querySelector("#xx").onclick=exitDemo; return; }
+  root.querySelectorAll(".pal button[data-b]").forEach(function(b){b.onclick=function(e){ var x=e.target.closest('.x'); if(x){ removeCustom(x.dataset.x); return; } brush=b.dataset.b;root.querySelectorAll(".pal button").forEach(function(y){y.classList.toggle("on",y===b);});};});
+  root.querySelector('#addc').onclick=function(){ var bx=root.querySelector('#addbox'); bx.style.display=bx.style.display==='none'?'flex':'none'; if(bx.style.display==='flex') root.querySelector('#newc').focus(); };
+  root.querySelector('#savec').onclick=function(){ var v=root.querySelector('#newc').value.trim(); if(!v) return; var list=customs(); var used=allCats().map(function(c){return c.c;}); var col=EXTRA.filter(function(c){return used.indexOf(c)<0;})[0]||('hsl('+(list.length*67%360)+',55%,45%)'); var k='u'+Date.now(); list.push({k:k,n:v,c:col,mine:true}); brush=k; save(); render(); };
+  root.querySelector("#cp").onclick=function(){ if(day===0) return; for(var i=0;i<48;i++){ if(!lockAt(day,i)) r.days[day][i]=r.days[day-1][i]||null; } save(); render(); };
+  root.querySelector("#clr").onclick=function(){ if(!confirmIt("Clear all of "+DAYF[day]+"?")) return; r.days[day]=[]; save(); render(); };
+  root.querySelector("#pr").onclick=function(){view="period";render();};
+  var pl2=root.querySelector('.pal'); if(pl2) pl2.scrollLeft=palX;
+  wirePaint();
+}
+function removeCustom(k){ var list=customs(), c=list.filter(function(x){return x.k===k;})[0]; if(!c) return; if(!confirmIt('Remove "'+c.n+'"? Hours coloured with it will be cleared.')) return;
+  S.custom[S.name]=list.filter(function(x){return x.k!==k;});
+  Object.keys(S.recs||{}).forEach(function(id){ if(id.indexOf(S.name+'|')!==0) return; S.recs[id].days.forEach(function(d){ for(var i=0;i<48;i++) if(d[i]===k) d[i]=null; }); });
+  if(brush===k) brush='sleep'; save(); render(); }
+function confirmIt(m){ try{ return window.confirm(m); }catch(e){ return true; } }
+
+function wirePaint(){
+  var g=root.querySelector("#g"), painting=false, last=-1;
+  function paint(el){ if(!el||!el.dataset||el.dataset.i==null) return; var i=+el.dataset.i; if(i===last) return; last=i;
+    if(lockAt(day,i)) return; var r=rec();
+    var b=erasing?"erase":brush;
+    r.days[day][i]= b==="erase"?null:b;
+    el.style.background= b==="erase"?"#fff":CM[b].c; el.style.borderColor= b==="erase"?"":CM[b].c; }
+  g.addEventListener("pointerdown",function(e){ var el=e.target.closest(".c"); if(!el) return; e.preventDefault();
+    var i=+el.dataset.i, now=Date.now();
+    if(lastTap.i===i && now-lastTap.t<400){ lastTap={i:-1,t:0}; erasing=true; painting=true; last=-1; paint(el); return; }
+    lastTap={i:i,t:now}; erasing=false; painting=true; last=-1; paint(el); });
+  g.addEventListener("pointermove",function(e){ if(!painting) return; if(e.clientY>window.innerHeight-50) window.scrollBy(0,14); else if(e.clientY<150) window.scrollBy(0,-14); var el=document.elementFromPoint(e.clientX,e.clientY); if(el) paint(el.closest(".c")); });
+  function end(){ if(painting){ painting=false; erasing=false; save(); render(); } }
+  window.onpointerup=end; window.onpointercancel=end;
+}
+
+function workoutDays(){ var n=0; for(var d=0;d<7;d++){ for(var i=0;i<48;i++){ if(cell(d,i)==="gym"){ n++; break; } } } return n; }
+
+function vGym(){
+  var r=rec(), P=PERIODS[per()];
+  var h=header(who()+' · '+P.name)+'<div class="pad"><h2>'+(DEMO?'His':'Your')+' gym</h2>';
+  if(DEMO){
+    h+='<div class="card"><b>Gym:</b> '+esc(r.gymName)+'<br><b>Gym days:</b> '+r.gymDays.map(function(d){return DAYS[d];}).join(", ")+'</div>'+
+       '<p class="muted">Players type their gym and tap the days they go.</p>';
+  } else {
+    h+='<p>Where do you work out on your own, and which days?</p>'+
+    '<input type="text" id="gn" placeholder="Gym name (or Home)" value="'+esc(r.gymName)+'">'+
+    '<p class="muted" style="margin:14px 0 6px">Gym days:</p><div style="display:flex;flex-wrap:wrap;gap:6px">'+
+    DAYS.map(function(d,i){return '<button class="chip'+(r.gymDays.indexOf(i)>=0?' on':'')+'" data-d="'+i+'" style="flex:1;min-width:60px">'+d+'</button>';}).join('')+'</div>';
+    var missing=[]; for(var d=0;d<7;d++) if(filled(d)<48) missing.push(DAYS[d]);
+    if(missing.length) h+='<p class="warn" style="margin-top:14px">Still blank: '+missing.join(", ")+'. Blank hours show as "Not tracked" in your report.</p>';
+  }
+  h+='<button class="btn gold" id="rp" style="margin-top:16px">See '+(DEMO?'his':'my')+' 168 ›</button><button class="btn ghost" id="bk">Back to Sunday</button></div>';
+  root.innerHTML=h;
+  if(!DEMO){
+    root.querySelector("#gn").oninput=function(e){r.gymName=e.target.value;save();};
+    root.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){var d=+b.dataset.d, ix=r.gymDays.indexOf(d); if(ix>=0) r.gymDays.splice(ix,1); else r.gymDays.push(d); r.gymDays.sort(); save(); b.classList.toggle("on");};});
+  }
+  root.querySelector("#rp").onclick=function(){view="report";render();top();};
+  root.querySelector("#bk").onclick=function(){day=6;view="day";render();};
+}
+
+function totals(){ var t={}, nt=0; for(var d=0;d<7;d++) for(var i=0;i<48;i++){ var k=cell(d,i); if(k) t[k]=(t[k]||0)+0.5; else nt+=0.5; }
+  var list=allCats().filter(function(c){return t[c.k];}).map(function(c){return {k:c.k,n:c.n,c:c.c,h:t[c.k]};}).sort(function(a,b){return b.h-a.h;});
+  if(nt) list.push({k:"nt",n:"Not tracked",c:"#D9DDE4",h:nt}); return {list:list,t:t,nt:nt}; }
+function pct(h){ return Math.round(h/168*100); }
+function hrs(h){ return (h%1?h.toFixed(1):h)+" h"; }
+
+function pie(list){ var R=80, cx=90, cy=90, a=-Math.PI/2, s='<svg viewBox="0 0 180 180" width="180" height="180" style="display:block;margin:6px auto">';
+  list.forEach(function(x){ var f=x.h/168; if(f>=0.9999){ s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="'+x.c+'"/>'; return; }
+    var b=a+f*2*Math.PI, x1=cx+R*Math.cos(a), y1=cy+R*Math.sin(a), x2=cx+R*Math.cos(b), y2=cy+R*Math.sin(b);
+    s+='<path d="M'+cx+' '+cy+' L'+x1.toFixed(2)+' '+y1.toFixed(2)+' A'+R+' '+R+' 0 '+(f>0.5?1:0)+' 1 '+x2.toFixed(2)+' '+y2.toFixed(2)+' Z" fill="'+x.c+'" stroke="#fff" stroke-width="1"/>'; a=b; });
+  return s+'<circle cx="'+cx+'" cy="'+cy+'" r="38" fill="#fff"/><text x="90" y="88" text-anchor="middle" font-size="22" font-weight="900" fill="#0A1F3D" font-family="Inter,Arial">168</text><text x="90" y="104" text-anchor="middle" font-size="10" fill="#6b7486" font-family="Inter,Arial">hours</text></svg>'; }
+
+function vReport(){
+  var r=rec(), T=totals(), t=T.t, P=PERIODS[per()];
+  var train=(t.team||0)+(t.gym||0)+(t.arm||0)+(t.hit||0);
+  var down=(t.screen||0), wd=workoutDays();
+  var max=T.list.length?T.list[0].h:1;
+  var h=header(who()+' · '+P.name)+'<div class="pad"><h2>'+(DEMO?'Marcus\'s':'Your')+' 168</h2>'+
+   '<div class="stats"><div class="card"><div class="big">'+hrs(train)+'</div><small>Training (team, gym, arm care, hitting)</small></div>'+
+   '<div class="card"><div class="big">'+hrs(down)+'</div><small>Screen / downtime</small></div></div>';
+  if(P.goal) h+='<div class="card" style="text-align:center"><div class="big">'+wd+'</div><small style="display:block;font-size:13px;color:#6b7486;margin-top:4px">workout days · goal: at least '+P.goal+'</small>'+(wd>=P.goal?'<div class="ok" style="margin-top:6px">Goal met ✓</div>':'<div class="warn" style="margin-top:6px">'+(P.goal-wd)+' more to reach the goal</div>')+'</div>';
+  else h+='<div class="card" style="text-align:center"><div class="big">'+wd+'</div><small style="display:block;font-size:13px;color:#6b7486;margin-top:4px">days with a workout on '+(DEMO?'his':'your')+' own, on top of practice</small></div>';
+  h+='<div class="card">'+pie(T.list)+'<div class="legend">'+T.list.map(function(x){return '<div><span class="dot" style="background:'+x.c+'"></span><span class="n">'+x.n+'</span><span class="h">'+hrs(x.h)+'</span><span class="p">'+pct(x.h)+'%</span></div>';}).join('')+'</div></div>'+
+   '<div class="card bars"><b style="display:block;margin-bottom:4px">Hours by category</b>'+T.list.map(function(x){return '<div class="r"><span class="lb">'+x.n+'</span><span class="tr"><span class="fl" style="display:block;width:'+(x.h/max*100)+'%;background:'+x.c+'"></span></span><span class="v">'+hrs(x.h)+'</span></div>';}).join('')+'</div>'+
+   '<div class="card"><b>Gym:</b> '+(r.gymName?esc(r.gymName):'not added')+'<br><b>Gym days:</b> '+(r.gymDays.length?r.gymDays.map(function(d){return DAYS[d];}).join(", "):'none yet')+'</div>';
+  if(down>0) h+='<div class="hint" style="margin:10px 0">'+(DEMO?'Marcus has':'You have')+' <b>'+hrs(down)+'</b> of screen and downtime this week. The time to train is already in '+(DEMO?'his':'your')+' week. It just has to be scheduled.</div>';
+  h+='<div class="card"><b style="display:block;margin-bottom:4px;color:#0A1F3D">Key dates · '+P.name+'</b><ul class="dates">'+P.dates.map(function(d){return '<li>'+d+'</li>';}).join('')+'</ul></div>';
+  if(DEMO) h+='<button class="btn gold" id="xx">Now build mine ›</button><button class="btn ghost" id="ed">Look at his days again</button>';
+  else h+='<button class="btn gold" id="send">Send to Coach Kris</button><button class="btn ghost" id="ed">Edit my days</button><button class="btn ghost" id="new">Start a new 168</button>';
+  h+='<p class="foot">Everything we do is done with intention.</p></div>';
+  root.innerHTML=h;
+  root.querySelector("#ed").onclick=function(){day=0;view="day";render();top();};
+  if(DEMO){ root.querySelector("#xx").onclick=exitDemo; return; }
+  root.querySelector("#send").onclick=function(){ location.href=mailLink(T,r,train,down,wd); };
+  root.querySelector("#new").onclick=function(){ if(!confirmIt("Start over? This clears your "+P.name+" 168 on this phone.")) return; delete S.recs[S.name+"|"+S.period]; day=0; view="day"; render(); top(); };
+}
+
+function mailLink(T,r,train,down,wd){
+  var P=PERIODS[S.period];
+  var lines=["168 for "+S.name+" ("+P.name+")","","Training: "+hrs(train),"Screen / downtime: "+hrs(down),"Workout days: "+wd+(P.goal?" (goal "+P.goal+"+)":""),""];
+  T.list.forEach(function(x){lines.push(x.n+": "+hrs(x.h)+" ("+pct(x.h)+"%)");});
+  lines.push("","Gym: "+(r.gymName||"not added"),"Gym days: "+(r.gymDays.length?r.gymDays.map(function(d){return DAYS[d];}).join(", "):"none"),"","Day by day:");
+  for(var d=0;d<7;d++){ var t={}; for(var i=0;i<48;i++){var k=cell(d,i); if(k) t[k]=(t[k]||0)+0.5;}
+    lines.push(DAYS[d]+": "+Object.keys(t).sort(function(a,b){return t[b]-t[a];}).map(function(k){return CM[k].n+" "+t[k];}).join(", ")); }
+  return "mailto:"+COACH_EMAIL+"?subject="+encodeURIComponent("My 168 - "+S.name+" - "+P.name)+"&body="+encodeURIComponent(lines.join("\n"));
+}
+
+render();
+})();
+</script>
+</body></html>
