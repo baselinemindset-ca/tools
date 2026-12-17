@@ -25,12 +25,12 @@ small{color:var(--dim);display:block;margin:4px 0}
 .q span{flex:1;overflow-wrap:anywhere}.q.flag{outline:2px solid #E5B53A}
 #dot{width:12px;height:12px;border-radius:50%;background:#8D9AB2;display:inline-block}#dot.ok{background:#3FA45B}
 #live{font-weight:700;color:var(--gold)}
-#views{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}#views button{padding:8px 4px}
+#views{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}#views button{padding:8px 4px}
 [aria-pressed=true]{background:var(--cream)!important;color:var(--navy)!important;border-color:var(--cream)!important}
 #tabs{display:grid;grid-template-columns:repeat(7,auto);gap:5px;margin-top:10px}#tabs button{padding:8px 4px}
 #run{margin-top:8px;display:grid;gap:6px}#run button{text-align:left;display:flex;gap:10px;align-items:center;min-height:46px;font-size:15px}
 #run button.did{color:var(--dim)}#run button.did::after{content:'✓';margin-left:auto}#run button.now{background:var(--gold);color:var(--navy)}#run button.now::after{content:'on now'}
-#help{min-height:0}#run .row{display:flex;gap:5px}#run .row>button:first-child{flex:1}#run .sm{min-height:46px;padding:4px 10px}#run button.game::before{content:'Game';font-size:12px;background:var(--navy);color:var(--cream);border-radius:6px;padding:2px 7px;flex:none}
+#help{min-height:0}#run .row{display:flex;gap:5px}#run .row>button:first-child{flex:1}#run .sm{min-height:46px;padding:4px 10px}#run button.v::before{content:'Video'!important}#run button.game::before{content:'Game';font-size:12px;background:var(--navy);color:var(--cream);border-radius:6px;padding:2px 7px;flex:none}
 .ed{background:var(--p);border:2px solid var(--gold);border-radius:10px;padding:8px 12px 10px}.ed img{display:block;max-width:100%;max-height:150px;border-radius:8px;margin:6px 0}
 [hidden]{display:none!important}
 </style>
@@ -38,18 +38,20 @@ small{color:var(--dim);display:block;margin:4px 0}
 <body>
 <div id="top">
   <div class="r"><span id="dot"></span><span id="conn" role="status">Chat not connected</span></div>
-  <div id="views"><button data-v="left">← Me left</button><button data-v="games">↑ Games</button><button data-v="solo">↓ Just me</button><button data-v="right">Me right →</button></div>
+  <div id="views"><button data-v="left">← Left</button><button data-v="games">↑ Games</button><button data-v="team">↓ Team</button><button data-v="solo">Just me</button><button data-v="right">Right →</button></div>
   <div class="r"><button id="back">Back</button><button class="go" id="next" style="flex:1">Next</button><button id="act" hidden></button></div>
-  <div class="r"><button class="stop" id="clear">Clear screen</button><button id="reveal">Show / hide results</button><button id="size">Card: big</button><button id="conf">Confetti</button></div>
+  <div class="r" id="vids" hidden><button class="go" id="vplay">Pause</button><button id="vre">From the start</button><button id="vfull">Full screen</button></div>
+  <div class="r"><button class="stop" id="clear">Clear screen</button><button id="reveal">Show / hide results</button><button id="size">Card: big</button><button data-p="confetti">Confetti</button><button data-p="fireworks">Fireworks</button><button data-p="play" id="pplay">Home run</button></div>
   <div>On screen: <span id="live">nothing</span></div>
 </div>
 
 <div id="tabs" role="group" aria-label="Session"></div>
 
 <div id="deckbar">
+  <div class="r"><label>Look <select id="look"></select></label><label>Sport <select id="sport"></select></label></div>
   <div class="r"><button id="edit">Edit this session</button><button id="undo" hidden>Undo</button></div>
   <div id="edtools" hidden>
-    <div class="r"><button class="go" id="addS">Add a slide</button><select id="addG" aria-label="Add a game"></select></div>
+    <div class="r"><button class="go" id="addS">Add a slide</button><button class="go" id="addV">Add a video</button><select id="addG" aria-label="Add a game"></select></div>
     <div class="r"><button class="sm" id="orig">Start over with the original</button></div>
   </div>
 </div>
@@ -159,10 +161,10 @@ small{color:var(--dim);display:block;margin:4px 0}
   <label class="b" for="ign">Ignore messages from (names, separated by commas)</label><input type="text" id="ign">
   <div class="r"><button class="go" id="connect">Connect</button><button id="disc">Disconnect</button></div>
   <label class="b" for="stay">Seconds a comment stays up</label><input type="number" id="stay" min="3" max="30">
-  <br><label><input type="checkbox" id="sound"> Sounds</label>
+  <br><label><input type="checkbox" id="cheer"> Celebration sounds</label><br><label><input type="checkbox" id="party1"> Confetti when everyone finishes board time</label><br><label><input type="checkbox" id="sound"> Small beeps in games</label>
 </details>
 
-<script src="common.js?v=5"></script>
+<script src="common.js?v=6"></script>
 <script>
 const $ = s => document.querySelector(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -204,45 +206,47 @@ const A = {
   wheel: (k, l) => ['Spinner: ' + l, () => { if ($('#wk').value !== k) set('#wk', k, 1); GO.wheel(); }],
   breath: (r, n) => [`Breath: ${RUNGS[r].name} ${RUNGS[r].p.join('-')}`, () => start({ kind: 'breath', rung: r, rounds: n })],
   five: () => ['Win the 5 seconds', () => GO.five()],
+  party: w => ['Celebrate: ' + (w === 'play' ? 'big play' : w), () => party(w)],
   weight: () => ['The weight', () => { set('#tq', 'What are you carrying into the game?'); GO.weight(); }]
 };
 const RATE = ['1', '2', '3', '4', '5'];
 const NAMES = { 1: 'The Identity Engine', 2: 'Focus & Awareness', 3: 'Steady Under Pressure', 4: 'Mental Rehearsal', 5: 'Process Over Outcome' };
 /* S = slide: where Kris is, heading, points. G = game: which one, and its settings. */
-const S = (v, t, ...p) => ({ k: 's', v, t, p }), G = (f, ...a) => ({ k: 'g', f, a });
+const S = (v, t, ...p) => ({ k: 's', v, t, p }), G = (f, ...a) => ({ k: 'g', f, a }), V = (t, u, s = 0, e = 0) => ({ k: 'v', t, u, s, e, full: false });
+function party(what) { bc.postMessage({ t: 'party', what }); }
 const WHERE = ['lights', 'Where am I right now?'];
 const ORIGINAL = {
-  1: [S('solo', 'The Identity Engine'), G(...WHERE), G('weight'),
+  1: [S('team', 'The Identity Engine'), G(...WHERE), G('weight'),
     S('left', 'Survival', 'Wiring, not weakness', 'It happens to every athlete'), G('words', 'In Survival, my body feels…'), G('words', 'In Survival, my mind says…'), G('board', 0),
     S('right', 'Free', 'Where your best lives', 'Body loose, mind on the next play'), G('words', 'In Free, my body feels…'), G('words', 'In Free, my mind says…'), G('board', 1), G('sort', 2),
     S('left', 'The Overlap', 'Where we win the battle', 'The Shift is the skill'), S('right', 'The Shift', 'Feel it.', 'Breathe.', 'Release.'), G('five'), G(...WHERE)],
-  2: [S('solo', 'Focus & Awareness'), G('words', 'What brought me back this week?'),
+  2: [S('team', 'Focus & Awareness'), V('The Monkey Business Illusion', 'IGQmdoK_ZfY'), G('words', 'What brought me back this week?'),
     S('left', 'Come back to now', 'You can only play the pitch in front of you', 'Your breath only happens right now', 'Being present takes practice'), G('sort', 1),
     S('right', 'The Breath Ladder', 'More time, longer breath'), G('breath', 'calming', 3), G('breath', 'releasing', 3),
     S('left', 'At My Best / At My Worst', 'Body language', 'Focus', 'Self-talk'), G('words', 'At my best, my body language is…'), G('board', 2), G('board', 3), G(...WHERE)],
-  3: [S('solo', 'Steady Under Pressure'), G('poll', ...POLLS[4]),
+  3: [S('team', 'Steady Under Pressure'), G('poll', ...POLLS[4]),
     S('left', 'My release routine', 'Recognize', 'Physical release', 'Refocus', 'Next pitch'), S('right', 'Refocus', 'Releasing Breath 2-1-2', 'Focal point', 'Self-talk'),
     G('wheel', 'moments', 'pressure moment'), G('five'), G('poll', ...POLLS[1]), G('breath', 'releasing', 3), G('board', 4, 120), G('wheel', 'team', 'who shows us their release?')],
-  4: [S('solo', 'Mental Rehearsal'), G('poll', 'Did you replay the bad or rehearse the good?', ['Replayed the bad', 'Rehearsed the good']),
+  4: [S('team', 'Mental Rehearsal'), G('poll', 'Did you replay the bad or rehearse the good?', ['Replayed the bad', 'Rehearsed the good']),
     S('left', 'Everything happens twice', 'First in our mind', 'Then in reality'), G('sort', 3),
     S('right', 'BALL', 'Breath', 'Affirmation', 'Look Back', 'Look Forward'), G('breath', 'stabilizing', 3), G('words', 'Look Back: my best moment'), G('words', 'Look Forward: what I see'), G('board', 5, 150), G('ask', 'When is an at-bat over?')],
-  5: [S('solo', 'Process Over Outcome'), G('poll', 'You went 0-for-5. Rate your day.', RATE), G('poll', '0-for-5, but three hard lineouts. Rate it now.', RATE),
+  5: [S('team', 'Process Over Outcome'), G('poll', 'You went 0-for-5. Rate your day.', RATE), G('poll', '0-for-5, but three hard lineouts. Rate it now.', RATE),
     S('left', 'We compete to a standard, not a scoreboard'), G('sort', 0), G('words', 'One thing I can control'),
     S('right', 'W.I.N.', "What's Important Now?"), G('board', 6, 120), S('left', 'After every game', 'Well', 'Better', 'How'), G('ask', 'When is the game over?')]
 };
-const FRESH = [G('lights', 'Where am I right now?'), G('words', 'Type your question'), G('poll', 'Type your question', ['Yes', 'No']), G('ask', 'Type your question'), ...SORTS.map((_, i) => G('sort', i)), G('weight'), G('five'),
+const FRESH = [G('lights', 'Where am I right now?'), G('words', 'Type your question'), G('poll', 'Type your question', ['Yes', 'No']), G('ask', 'Type your question'), ...SORTS.map((_, i) => G('sort', i)), G('weight'), G('five'), G('party', 'play'), G('party', 'confetti'), G('party', 'fireworks'),
   G('wheel', 'team', 'athletes'), G('wheel', 'moments', 'pressure moment'), ...Object.keys(RUNGS).map(r => G('breath', r, 3)), ...BOARD.map((_, i) => G('board', i, 90))];
 const BAD = /\b(f+u+c+k\w*|s+h+i+t\w*|b+i+t+c+h\w*|c+u+n+t\w*|d+i+c+k\w*|a+s+s+h+o+l+e\w*|p+u+s+s+y|f+a+g\w*|n+i+g+\w*|r+e+t+a+r+d\w*|c+o+c+k|wh+o+r+e|s+l+u+t|porn|kys)\b/i;
 
 /* ---------- saved settings ---------- */
-const DEF = { seats: [], showSeats: true, me: true, frame: true, size: 'big', hold: true, auto: true, stay: 9, sound: false, sess: '', ign: 'Core 4 Chat', tab: '1', pts: {}, decks: {} };
+const DEF = { seats: [], showSeats: true, me: true, frame: true, size: 'big', hold: true, auto: true, stay: 9, sound: false, sess: '', ign: 'Core 4 Chat', tab: '1', pts: {}, decks: {}, looks: { 1: 'navy', 2: 'cream', 3: 'blue', 4: 'purple', 5: 'night' }, sport: 'baseball', cheer: true, party1: true };
 let view = 'games', ptN = 0, pos = -1, slide = null, done = new Set(), editing = false, open = -1, undo = null;
-const imgs = {};
+const imgs = {}; let lastS = '1', vplaying = false, vmsg = '';
 let P = DEF; try { P = { ...DEF, ...JSON.parse(localStorage.getItem('core4show') || '{}') }; } catch (_) {}
 const save = () => { try { localStorage.setItem('core4show', JSON.stringify(realSeats ? { ...P, seats: realSeats } : P)); } catch (_) {} };
 let scene = null, votes = new Map(), star = null, queue = [], used = new Set(), realSeats = null, n = Date.now();
 const bc = new BroadcastChannel(CH);
-bc.onmessage = e => { const m = e.data; if (m.t === 'hello') push(); if (m.t === 'key') key(m.k); if (m.t === 'need' && imgs[m.id]) sendImg(m.id); if (m.t === 'view') goView(m.v); };
+bc.onmessage = e => { const m = e.data; if (m.t === 'hello') push(); if (m.t === 'key') key(m.k); if (m.t === 'vstat') { vplaying = m.playing; if (m.err) vmsg = m.err; labels(); if (m.err) alertLine(m.err); } if (m.t === 'need' && imgs[m.id]) sendImg(m.id); if (m.t === 'view') goView(m.v); };
 /* ---------- views, sessions, Next ---------- */
 const copy = x => JSON.parse(JSON.stringify(x));
 function deck() {
@@ -250,11 +254,13 @@ function deck() {
   if (!P.decks[t]) { const d = copy(ORIGINAL[t]), old = P.pts[t]; if (old && old.title) d[0].t = old.title; P.decks = { ...P.decks, [t]: d }; }
   return P.decks[t];
 }
-const label = it => it.k === 's' ? it.t || (it.p[0] || 'Picture') : A[it.f](...it.a)[0];
+const label = it => it.k === 'v' ? 'Video: ' + (it.t || 'paste a link') : it.k === 's' ? it.t || (it.p[0] || 'Picture') : A[it.f](...it.a)[0];
 function goView(v) { view = v; push(); }
 function goTo(i, all) {
   const it = deck()[i]; if (!it) return; pos = i; done.add(i);
-  if (it.k === 's') { slide = it; ptN = all ? it.p.length : 0; view = it.v; push(); } else A[it.f](...it.a)[1]();
+  if (it.k === 's') { slide = it; ptN = all ? it.p.length : 0; view = it.v; push(); }
+  else if (it.k === 'v') { if (it.u) start({ kind: 'video', u: it.u, s: it.s, e: it.e, full: !!it.full }); else { scene = null; view = 'games'; push(); alertLine('This video needs a YouTube link. Press Edit.'); } }
+  else A[it.f](...it.a)[1]();
   drawRun();
 }
 function next() {
@@ -263,11 +269,11 @@ function next() {
   goTo(pos + 1);
 }
 function back() { const it = deck()[pos]; if (!NAMES[P.tab]) return; if (it && it.k === 's' && ptN > 0) { ptN--; return push(); } goTo(pos - 1, true); }
-function key(x) { if (KEYS[x]) goView(KEYS[x]); else if (x === 'n' || x === 'PageDown') next(); else if (x === 'b' || x === 'PageUp') back(); }
+function key(x) { if (KEYS[x]) goView(KEYS[x]); else if (x === 'n' || x === 'PageDown') next(); else if (x === 'b' || x === 'PageUp') back(); else if ('cfh'.includes(x)) party({ c: 'confetti', f: 'fireworks', h: 'play' }[x]); }
 function rewind() { pos = -1; ptN = 0; slide = null; done.clear(); open = -1; }
 function drawTabs() {
   $('#tabs').replaceChildren(...['1', '2', '3', '4', '5', 'All', 'Setup'].map(t => { const b = el('button', '', t); if (+t) b.setAttribute('aria-label', 'Session ' + t); b.setAttribute('aria-pressed', P.tab === t); b.onclick = () => { if (P.tab !== t) { rewind(); undo = null; } P.tab = t; save(); drawTabs(); push(); }; return b; }));
-  const s = !!NAMES[P.tab];
+  const s = !!NAMES[P.tab]; if (s) lastS = P.tab;
   document.querySelectorAll('.game:not(button)').forEach(d => { d.hidden = P.tab !== 'All'; }); document.querySelectorAll('.setup').forEach(d => { d.hidden = P.tab !== 'Setup'; });
   document.querySelector('.demo').hidden = !PRACTICE && P.tab !== 'Setup'; $('#deckbar').hidden = !s;
   drawRun();
@@ -277,7 +283,7 @@ function drawRun() {
   if (!NAMES[P.tab]) return $('#run').replaceChildren();
   const out = [el('b', '', `Session ${P.tab} · ${NAMES[P.tab]}`)];
   deck().forEach((it, i) => {
-    const row = el('div', 'row'), b = el('button', (it.k === 'g' ? 'game ' : '') + (i === pos ? 'now' : done.has(i) ? 'did' : ''), `${i + 1}. ${label(it)}`); b.onclick = () => goTo(i); row.append(b);
+    const row = el('div', 'row'), b = el('button', (it.k === 'g' ? 'game ' : it.k === 'v' ? 'game v ' : '') + (i === pos ? 'now' : done.has(i) ? 'did' : ''), `${i + 1}. ${label(it)}`); b.onclick = () => goTo(i); row.append(b);
     if (editing) [['Edit', 'Edit', () => { open = open === i ? -1 : i; goTo(i, true); }], ['↑', 'Move up', () => move(i, -1)], ['↓', 'Move down', () => move(i, 1)], ['✕', 'Delete', () => change(d => { d.splice(i, 1); open = -1; if (pos >= i) pos--; })]].forEach(([t, a, f]) => { const x = el('button', 'sm', t); x.setAttribute('aria-label', a); x.onclick = f; row.append(x); });
     out.push(row); if (editing && open === i) out.push(editor(it));
   });
@@ -288,10 +294,17 @@ function move(i, by) { const j = i + by; if (j < 0 || j >= deck().length) return
 function editor(it) {
   const d = el('div', 'ed'), field = (name, val, big, f) => { const l = el('label', 'b', name), x = el(big ? 'textarea' : 'input'); if (!big) x.type = 'text'; x.value = val; x.oninput = () => { f(x.value); save(); const r = $('#run').querySelectorAll('.row')[deck().indexOf(it)]; r.firstChild.textContent = `${deck().indexOf(it) + 1}. ${label(it)}`; push(); }; l.append(x); d.append(l); };
   const ls = v => v.split('\n').map(x => x.trim()).filter(Boolean);
-  if (it.k === 's') {
-    const r = el('div', 'r'); [['left', 'Me left'], ['right', 'Me right'], ['solo', 'Just me'], ['pic', 'Big picture']].forEach(([v, t]) => { const b = el('button', 'sm', t); b.setAttribute('aria-pressed', it.v === v); b.onclick = () => { it.v = view = v; save(); drawRun(); push(); }; r.append(b); }); d.append(r);
+  if (it.k === 'v') {
+    const t2 = x => x ? `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, '0')}` : '', st = el('small'), chk = () => { st.textContent = it.u ? 'Got the link. Press Play it to check the clip.' : 'Paste the link from YouTube.'; };
+    field('YouTube link', it.u ? 'https://youtu.be/' + it.u : '', 0, v => { it.u = ytId(v); const m = v.match(/[?&]t=(\d+)/); if (m && !it.s) it.s = +m[1]; chk(); });
+    d.append(st); chk(); field('Name (only you see this)', it.t, 0, v => { it.t = v; });
+    field('Start at, like 1:05', t2(it.s), 0, v => { it.s = secs(v); }); field('Stop at (leave empty for the whole video)', t2(it.e), 0, v => { it.e = secs(v); });
+    const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = it.full; c.onchange = () => { it.full = c.checked; save(); }; l.append(c, 'Full screen (off keeps me and the team around it)'); d.append(l);
+    const b = el('button', 'sm go', 'Play it'), r = el('div', 'r'); b.onclick = () => goTo(deck().indexOf(it)); r.append(b); d.append(r);
+  } else if (it.k === 's') {
+    const r = el('div', 'r'); [['left', 'Me left'], ['right', 'Me right'], ['team', 'Me + team'], ['solo', 'Just me'], ['pic', 'Big picture']].forEach(([v, t]) => { const b = el('button', 'sm', t); b.setAttribute('aria-pressed', it.v === v); b.onclick = () => { it.v = view = v; save(); drawRun(); push(); }; r.append(b); }); d.append(r);
     field('Heading', it.t, 0, v => { it.t = v; });
-    if (it.v !== 'solo') {
+    if (it.v !== 'solo' && it.v !== 'team') {
       field('Points, one per line. Each one is a click.', it.p.join('\n'), 1, v => { it.p = ls(v).slice(0, 7); ptN = it.p.length; });
       const q = el('div', 'r'), a = el('button', 'sm go', it.img ? 'Change picture' : 'Add a picture'); a.onclick = () => { picking = it; $('#pick').click(); }; q.append(a);
       if (it.img) { const x = el('button', 'sm', 'Remove picture'); x.onclick = () => { delete it.img; save(); drawRun(); push(); }; q.append(x); }
@@ -321,13 +334,16 @@ function labels() {
   document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
   const s = NAMES[P.tab], it = s && deck()[pos], nx = s && deck()[pos + 1], pt = it && it.k === 's' && ptN < it.p.length;
   $('#next').textContent = pt ? `Next point: ${it.p[ptN]}` : nx ? `Next: ${label(nx)}` : 'Last one'; $('#next').disabled = !pt && !nx; $('#next').hidden = $('#back').hidden = !s; $('#back').disabled = pos <= 0 && !(it && it.k === 's' && ptN > 0);
+  const vv = !!scene && scene.kind === 'video' && view === 'games'; $('#vids').hidden = !vv; $('#vplay').textContent = vplaying ? 'Pause' : 'Play'; if (vv) $('#vfull').textContent = scene.full ? 'Shrink it' : 'Full screen';
+  $('#reveal').hidden = !(scene && 'reveal' in scene && view === 'games'); $('#size').hidden = !scene || vv || view !== 'games';
+  $('#pplay').textContent = SPORTS[P.sport]; $('#look').value = P.looks[P.tab] || 'navy'; $('#sport').value = P.sport;
   const a = scene && view === 'games' && (scene.kind === 'sort' ? (scene.i >= scene.items.length ? '' : scene.locked >= 0 ? 'Next one' : 'Lock it in') : scene.kind === 'weight' && !scene.off ? 'Drop the weight' : '');
   $('#act').hidden = !a; $('#act').textContent = a || '';
 }
 function push() {
-  bc.postMessage({ t: 'state', S: { seats: P.seats, showSeats: P.showSeats, frame: P.frame, me: P.me, size: P.size, stay: P.stay, sound: P.sound, star, scene, view, teach: slide ? { id: deck().indexOf(slide), title: slide.t, pts: slide.p, n: ptN, img: slide.img || '' } : { id: -1, title: '', pts: [], n: 0, img: '' } } });
+  bc.postMessage({ t: 'state', S: { seats: P.seats, showSeats: P.showSeats, frame: P.frame, me: P.me, size: P.size, stay: P.stay, sound: P.sound, cheer: P.cheer, sport: P.sport, look: P.looks[NAMES[P.tab] ? P.tab : lastS] || 'navy', star, scene, view, teach: slide ? { id: deck().indexOf(slide), title: slide.t, pts: slide.p, n: ptN, img: slide.img || '' } : { id: -1, title: '', pts: [], n: 0, img: '' } } });
   labels();
-  $('#live').textContent = scene ? ({ poll: 'Poll', lights: 'Signal lights', wheel: 'Spinner wheel', breath: 'Breath Ladder', five: 'Win the 5 seconds', words: 'Word wall', board: 'Board time', fast: 'First to type it', ask: 'Big question', sort: 'Sort it', weight: 'The weight' }[scene.kind]) : 'nothing';
+  $('#live').textContent = scene ? ({ poll: 'Poll', lights: 'Signal lights', wheel: 'Spinner wheel', breath: 'Breath Ladder', five: 'Win the 5 seconds', words: 'Word wall', board: 'Board time', fast: 'First to type it', ask: 'Big question', sort: 'Sort it', weight: 'The weight', video: 'Video' }[scene.kind]) : 'nothing';
   if (view !== 'games') $('#live').textContent = slide && slide.t ? 'Slide: ' + slide.t : 'you';
   $('#size').textContent = 'Card: ' + P.size;
 }
@@ -372,26 +388,28 @@ $('#snext').onclick = () => {
 $('#act').onclick = () => $(scene.kind === 'sort' ? '#snext' : '#toff').click();
 $('#next').onclick = next;
 document.querySelectorAll('#views button').forEach(b => b.onclick = () => goView(b.dataset.v));
-addEventListener('keydown', e => { if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches('textarea,select,input:not([type=checkbox])')) return; if (KEYS[e.key] || /^(n|b|PageDown|PageUp)$/.test(e.key)) { e.preventDefault(); key(e.key); } });
+addEventListener('keydown', e => { if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches('textarea,select,input:not([type=checkbox])')) return; if (KEYS[e.key] || /^(n|b|c|f|h|PageDown|PageUp)$/.test(e.key)) { e.preventDefault(); key(e.key); } });
 $('#back').onclick = back;
 $('#edit').onclick = () => { editing = !editing; open = -1; drawRun(); };
 $('#undo').onclick = () => { const was = undo; undo = null; P.decks = { ...P.decks, [P.tab]: was }; rewind(); save(); drawRun(); push(); };
 $('#addS').onclick = () => change(d => { const i = pos + 1; d.splice(i, 0, { k: 's', v: 'left', t: 'New slide', p: [] }); open = pos = i; slide = d[i]; ptN = 0; view = 'left'; });
-$('#addG').append(new Option('Add a game…', '')); FRESH.forEach((g, i) => $('#addG').append(new Option(label(g), i)));
+$('#addV').onclick = () => change(d => { const i = pos + 1; d.splice(i, 0, V('', '')); open = pos = i; scene = null; view = 'games'; });
+$('#addG').append(new Option('Add a game or celebration…', '')); FRESH.forEach((g, i) => $('#addG').append(new Option(label(g), i)));
 $('#addG').onchange = () => { const v = $('#addG').value; $('#addG').value = ''; if (v !== '') change(d => { d.splice(pos + 1, 0, copy(FRESH[v])); open = pos + 1; }); };
 $('#orig').onclick = () => { undo = copy(deck()); P.decks = { ...P.decks, [P.tab]: copy(ORIGINAL[P.tab]) }; rewind(); save(); drawRun(); push(); };
 $('#pick').onchange = () => { addPic($('#pick').files[0], picking); $('#pick').value = ''; };
 addEventListener('paste', e => { const it = editing && deck()[open], f = [...(e.clipboardData ? e.clipboardData.files : [])].find(x => x.type.startsWith('image/')); if (it && it.k === 's' && f) { e.preventDefault(); addPic(f, it); } });
 $('#exp').onclick = () => {
   const use = {}; Object.values(P.decks).flat().forEach(i => { if (i.img && imgs[i.img]) use[i.img] = imgs[i.img]; });
-  const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ baselineHQ: 1, decks: P.decks, imgs: use })], { type: 'application/json' })); a.download = 'Baseline-HQ-Sessions.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ baselineHQ: 1, looks: P.looks, sport: P.sport, decks: P.decks, imgs: use })], { type: 'application/json' })); a.download = 'Baseline-HQ-Sessions.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
 $('#impb').onclick = () => $('#imp').click();
 $('#imp').onchange = async () => {
   try {
     const d = JSON.parse(await $('#imp').files[0].text()); if (!d.baselineHQ) throw 0; const good = {};
-    for (const t in NAMES) if (Array.isArray(d.decks[t])) good[t] = d.decks[t].filter(i => i && (i.k === 's' ? typeof i.t === 'string' && Array.isArray(i.p) && VIEW[i.v] : i.k === 'g' && Object.hasOwn(A, i.f) && Array.isArray(i.a)));
+    for (const t in NAMES) if (Array.isArray(d.decks[t])) good[t] = d.decks[t].filter(i => i && (i.k === 'v' ? /^([\w-]{11})?$/.test(i.u) && typeof i.t === 'string' : i.k === 's' ? typeof i.t === 'string' && Array.isArray(i.p) && VIEW[i.v] : i.k === 'g' && Object.hasOwn(A, i.f) && Array.isArray(i.a)));
     for (const id in d.imgs || {}) if (/^data:image\/(jpeg|png|webp);/.test(d.imgs[id])) await putImg(id, d.imgs[id]);
+    for (const t in d.looks || {}) if (NAMES[t] && LOOKS[d.looks[t]]) P.looks = { ...P.looks, [t]: d.looks[t] }; if (Object.hasOwn(SPORTS, d.sport || '')) P.sport = d.sport;
     P.decks = { ...P.decks, ...good }; rewind(); undo = null; save(); push(); $('#impmsg').textContent = `Loaded sessions ${Object.keys(good).join(', ')}.`;
   } catch (_) { $('#impmsg').textContent = "That file isn't a Baseline HQ sessions file."; }
   $('#imp').value = '';
@@ -404,7 +422,10 @@ $('#fgo').onclick = () => { if (!scene || scene.kind !== 'fast') GO.fast(); scen
 $('#clear').onclick = () => { scene = null; star = null; bc.postMessage({ t: 'wipe' }); push(); drawRun(); };
 $('#reveal').onclick = () => { if (scene && 'reveal' in scene) { scene.reveal = !scene.reveal; push(); } };
 $('#size').onclick = () => { P.size = P.size === 'big' ? 'side' : 'big'; save(); push(); };
-$('#conf').onclick = () => bc.postMessage({ t: 'confetti' });
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => party(b.dataset.p));
+$('#vplay').onclick = () => bc.postMessage({ t: 'vid', c: 'toggle' }); $('#vre').onclick = () => bc.postMessage({ t: 'vid', c: 'restart' }); $('#vfull').onclick = () => { scene.full = !scene.full; push(); };
+for (const x in LOOKS) $('#look').append(new Option(LOOKS[x], x)); for (const x in SPORTS) $('#sport').append(new Option(x[0].toUpperCase() + x.slice(1), x));
+$('#look').onchange = () => { P.looks = { ...P.looks, [P.tab]: $('#look').value }; save(); push(); }; $('#sport').onchange = () => { P.sport = $('#sport').value; save(); push(); };
 for (const k in RUNGS) { const b = el('button', 'go', `${RUNGS[k].name} ${RUNGS[k].p.join('-')}`); b.onclick = () => start({ kind: 'breath', rung: k, rounds: num('#brn', 1, 10, 3) }); $('#brs').append(b); }
 
 /* ---------- ready-made lists ---------- */
@@ -441,7 +462,7 @@ function heard(rawName, rawText) {
     if (s.kind === 'sort' && s.locked < 0 && s.i < s.items.length) { const i = /^\d$/.test(t) ? +t - 1 : s.bins.findIndex(o => norm(o) === t || norm(o) === 'i ' + t); if (i >= 0 && i < s.bins.length) { votes.set(name, i); tally(); return push(); } }
     if (s.kind === 'sort' && /^\d$/.test(t)) return; /* late number, already locked */
     if (s.kind === 'lights') { const m = { green: 'g', g: 'g', free: 'g', yellow: 'y', y: 'y', overlap: 'y', 'the overlap': 'y', red: 'r', r: 'r', survival: 'r' }[t] || (/🟢/.test(text) ? 'g' : /🟡/.test(text) ? 'y' : /🔴/.test(text) ? 'r' : 0); if (m) { votes.set(name, m); tally(); return push(); } }
-    if (s.kind === 'board' && /^(done|finished|d)$/.test(t)) { votes.set(name, 1); tally(); return push(); }
+    if (s.kind === 'board' && /^(done|finished|d)$/.test(t)) { const had = votes.size; votes.set(name, 1); tally(); push(); if (P.party1 && votes.size > had && votes.size === P.seats.filter(x => !x.off).length) setTimeout(() => party('confetti'), 500); return; }
     if (s.kind === 'fast' && s.live) { const a = norm($('#fw').value); if (a && (t === a || t === a.replace(/^the /, '')) && !s.places.includes(name) && s.places.length < 3) { s.places.push(name); votes.set(name, 1); tally(); if (s.places.length === 1) { star = name; } return push(); } }
   }
   if (!t && /\p{Extended_Pictographic}/u.test(text)) return bc.postMessage({ t: 'emoji', text });
@@ -462,16 +483,16 @@ $('#qclear').onclick = () => { queue = []; drawQ(); };
 
 /* ---------- athletes ---------- */
 function roster() {
-  $('#ros').value = P.seats.map(s => s.name).join('\n'); const m = seatMap(P.seats.length);
+  $('#ros').value = P.seats.map(s => s.name).join('\n'); const m = seatMap(P.seats.length), tm = teamMap(P.seats.length);
   $('#cams').replaceChildren(...P.seats.map((s, i) => {
     const d = el('div', 'r'), box = (t, on, f) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = on; c.onchange = () => { f(c.checked); save(); push(); }; l.append(c, t); return l; };
-    d.append(box('Here', !s.off, v => { s.off = !v; }), box('cam', s.cam, v => { s.cam = v; }), el('b', '', s.name), el('small', '', m[i] ? `X ${m[i].x}, Y ${m[i].y}, ${m[i].w} × ${m[i].h}` : 'no seat on screen')); return d;
+    d.append(box('Here', !s.off, v => { s.off = !v; }), box('cam', s.cam, v => { s.cam = v; }), el('b', '', s.name), el('small', '', m[i] ? `Games: X ${m[i].x}, Y ${m[i].y}, ${m[i].w} × ${m[i].h} · Team: X ${tm[i].x}, Y ${tm[i].y}, ${tm[i].w} × ${tm[i].h}` : 'no seat on screen')); return d;
   }));
 }
 $('#rsave').onclick = () => { const old = P.seats; P.seats = [...new Set(lines('#ros'))].slice(0, 20).map(x => old.find(o => o.name === x) || { name: x.slice(0, 40), cam: false }); save(); roster(); push(); };
 [['#alloff', true], ['#allon', false]].forEach(([id, v]) => { $(id).onclick = () => { P.seats.forEach(s => { s.off = v; }); save(); roster(); push(); }; });
 $('#rclear').onclick = () => { P.seats = []; save(); roster(); push(); };
-['hold', 'auto', 'showSeats', 'me', 'frame', 'sound'].forEach(k => { const c = $('#' + k); c.checked = P[k]; c.onchange = () => { P[k] = c.checked; save(); push(); }; });
+['hold', 'auto', 'showSeats', 'me', 'frame', 'sound', 'cheer', 'party1'].forEach(k => { const c = $('#' + k); c.checked = P[k]; c.onchange = () => { P[k] = c.checked; save(); push(); }; });
 $('#stay').value = P.stay; $('#stay').onchange = () => { P.stay = num('#stay', 3, 30, 9); save(); push(); };
 $('#ign').value = P.ign; $('#ign').onchange = () => { P.ign = $('#ign').value; save(); };
 $('#lseat').onchange = () => { tally(); push(); };

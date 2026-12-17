@@ -8,6 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0A1F3D;--navy2:#163056;--line:#2A4470;--gold:#C9A84C;--cream:#F5F2EE;--dim:#A9B4C8;--g:#3FA45B;--y:#E5B53A;--r:#D2473A}
+#root{--navy:#0A1F3D;--navy2:#163056;--line:#2A4470;--gold:#C9A84C;--cream:#F5F2EE;--dim:#A9B4C8;--bar:#3A5685;--bubn:#7A5F14;color:var(--cream)}
+#root.cream{--navy:#F5F2EE;--navy2:#E4DCCB;--line:#B9AB8B;--gold:#8A6914;--cream:#0A1F3D;--dim:#4A566C;--bar:#CDB676;--bubn:#E3C877}
+#root.blue{--navy:#14325A;--navy2:#204A78;--line:#4673A6;--gold:#E2C264;--dim:#BDD0E6;--bar:#3F74AD}
+#root.teal{--navy:#123F3A;--navy2:#1D5750;--line:#3F8077;--gold:#E2C264;--dim:#BAD5D0;--bar:#3D7A72}
+#root.purple{--navy:#2A2250;--navy2:#3D3470;--line:#6A5FA3;--gold:#E2C264;--dim:#CBC4E6;--bar:#5E4F8E}
+#root.night{--navy:#0B0B0E;--navy2:#1D1D23;--line:#44444F;--gold:#D0AE50;--dim:#B8B8C0;--bar:#5A4A1E}
+#frame .bg{fill:var(--navy)}#frame .ln{stroke:var(--gold)}
+#party{position:absolute;inset:0;width:1920px;height:1080px;z-index:45;pointer-events:none}
 *{box-sizing:border-box;margin:0}
 html,body{background:transparent;overflow:hidden;height:100%}
 body{font-family:'Public Sans',Arial,sans-serif;color:var(--cream)}
@@ -33,7 +41,13 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 #me button{margin-top:14px;font:700 26px 'Public Sans',Arial,sans-serif;background:var(--gold);color:var(--navy);border:0;border-radius:14px;padding:12px 22px;cursor:pointer}
 #me .ph{border-radius:inherit!important;align-content:center}
 .v-left #me b,.v-right #me b,.v-solo #me b{font-size:38px;padding:8px 34px;bottom:22px}
-#root:not(.v-games) #stage,#root:not(.v-games) #seats,#root:not(.v-games) #mid{visibility:hidden}
+#root:not(.v-games) #stage,#root:not(.v-games):not(.v-team) #seats,#root:not(.v-games) #mid{visibility:hidden}
+.v-team #seats{position:absolute;inset:0;z-index:22}.v-team .seat{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.v-team #me b{font-size:34px;padding:6px 30px;bottom:212px;left:86%}
+.v-team #teach{display:block;z-index:21;top:auto;bottom:250px;left:70px;width:1780px;height:auto}
+.v-team #teach h1{display:inline-block;font-size:72px;margin:0;background:var(--navy);border-radius:22px;padding:12px 36px 16px}
+.v-team #teach .pt,.v-team #teach img{display:none!important}
+.bub.T i:nth-of-type(1){left:60px;top:-18px}.bub.T i:nth-of-type(2){left:52px;top:-36px}
 /* teaching points beside Kris */
 #teach{position:absolute;top:60px;width:940px;height:960px;display:none;flex-direction:column;justify-content:center;gap:24px}
 .v-left #teach{display:flex;left:940px}.v-right #teach{display:flex;left:40px}
@@ -60,14 +74,14 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 .seat.off .logo{display:flex}.seat.off .nm,.seat.off .face,.seat.off .tick{display:none}
 .seat.wake{animation:wake .7s cubic-bezier(.3,1.5,.5,1)}@keyframes wake{0%{transform:rotateY(90deg)}100%{transform:none}}
 #me .ph,#mid .ph{font-weight:700;color:#fff}
-#me .ph{position:absolute;inset:0;display:none;place-items:center;text-align:center;font-size:30px;padding:40px;background:#41597F;border-radius:50%}
+#me .ph{position:absolute;inset:0;display:none;place-items:center;text-align:center;font-size:30px;padding:40px;background:#41597F;color:#fff;border-radius:50%}
 #me b{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--gold);color:var(--navy);font:700 26px Oswald,Impact,sans-serif;border-radius:20px;padding:4px 24px;white-space:nowrap}
 #mid{position:absolute;left:300px;top:48px;width:1320px;height:800px;display:none;place-items:center;text-align:center;align-content:center;gap:20px}
-#mid .ph{font-size:46px}#mid p{font-size:34px;font-weight:700;background:var(--navy);border-radius:16px;padding:14px 30px}
+#mid .ph{font-size:46px}#mid p{color:var(--cream);font-size:34px;font-weight:700;background:var(--navy);border-radius:16px;padding:14px 30px}
 .practice #mid{display:grid}.practice #me .ph{display:grid}
 /* thought bubbles */
 .bub{position:absolute;z-index:30;max-width:470px;min-width:150px;background:var(--cream);color:var(--navy);border-radius:30px;padding:16px 26px 18px;font-size:29px;line-height:1.22;font-weight:700;overflow-wrap:anywhere;animation:pop .45s cubic-bezier(.3,1.5,.6,1) both}
-.bub b{display:block;font-size:20px;color:#7A5F14;margin-bottom:2px}
+.bub b{display:block;font-size:20px;color:var(--bubn);margin-bottom:2px}
 .bub i{position:absolute;background:var(--cream);border-radius:50%}
 .bub i:nth-of-type(1){width:26px;height:26px}.bub i:nth-of-type(2){width:14px;height:14px}
 .bub.L i:nth-of-type(1){left:-20px;top:34px}.bub.L i:nth-of-type(2){left:-38px;top:56px}
@@ -81,6 +95,10 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 /* the card in the middle */
 #stage{position:absolute;left:300px;top:48px;width:1320px;height:800px;transform-origin:100% 100%;transition:transform .45s cubic-bezier(.3,1,.4,1);z-index:10}
 #stage.side{transform:scale(.56)}
+#stage.vid{transform:none}#stage.vid.full{left:0;top:0;width:1920px;height:1080px;z-index:24}
+.vid #card{padding:0;background:#000;overflow:hidden;animation:fadein .4s both}.vid.full #card{border:0;border-radius:0}
+#card .yt{position:absolute;inset:0}#card .yt iframe{width:100%;height:100%;border:0}
+#card .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:80px;font-size:44px;font-weight:700;color:#fff;background:#000}
 #card{position:absolute;inset:0;background:var(--navy);border:5px solid var(--gold);border-radius:26px;padding:38px 52px;display:flex;flex-direction:column;animation:rise .45s cubic-bezier(.3,1.2,.5,1) both}
 @keyframes rise{from{transform:translateY(60px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 #card h1{font-size:60px;text-wrap:balance}
@@ -89,7 +107,7 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 /* poll */
 .rows{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:16px 0}
 .row{position:relative;flex:1;max-height:104px;border-radius:16px;background:var(--navy2);overflow:hidden;display:flex;align-items:center;gap:24px;padding:0 28px 0 18px;font-size:36px;font-weight:700}
-.row .bar{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:#3A5685;transition:transform .6s cubic-bezier(.3,1,.4,1)}
+.row .bar{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:var(--bar);transition:transform .6s cubic-bezier(.3,1,.4,1)}
 .row .k{position:relative;flex:none;width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font:700 36px Oswald,Impact,sans-serif}
 .row .t{position:relative;flex:1}.row .n{position:relative;font:700 46px Oswald,Impact,sans-serif}
 .row.win{outline:5px solid var(--gold);outline-offset:-5px}
@@ -122,14 +140,14 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 .five{flex:1;display:flex;align-items:center;justify-content:space-around}
 .five .num{font:700 420px/1 Oswald,Impact,sans-serif;color:var(--gold);width:440px;text-align:center}
 .steps{display:flex;flex-direction:column;gap:24px;width:560px}
-.steps div{font:700 70px Oswald,Impact,sans-serif;background:var(--navy2);color:#8D9AB2;border-radius:18px;padding:18px 34px;transition:background .25s,color .25s}
+.steps div{font:700 70px Oswald,Impact,sans-serif;background:var(--navy2);color:var(--dim);border-radius:18px;padding:18px 34px;transition:background .25s,color .25s}
 .steps div.on{background:var(--gold);color:var(--navy)}
 /* words */
 .cloud{flex:1;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:10px 34px;overflow:hidden}
 .cloud span{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.1;animation:pop .45s cubic-bezier(.3,1.5,.6,1) both}
 /* board time */
 .bd{flex:1;display:flex;gap:44px;align-items:center}
-.panel{flex:1;background:#FBFAF7;color:var(--navy);border-radius:22px;overflow:hidden}
+.panel{flex:1;background:#FBFAF7;color:#0A1F3D;border-radius:22px;overflow:hidden}
 .panel .top{color:#fff;font:700 46px Oswald,Impact,sans-serif;padding:16px 30px;display:flex;justify-content:space-between;align-items:center}
 .panel .top small{font-size:24px;letter-spacing:1px}
 .panel .f{padding:14px 30px 18px;font-size:34px;font-weight:800}
@@ -146,7 +164,7 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 /* the weight */
 .load{flex:1;display:flex;gap:44px;min-height:0;padding-top:18px}
 .stack{flex:1;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:10px;overflow:hidden;border-bottom:10px solid var(--gold)}
-.plate{height:62px;display:grid;place-items:center;background:#31486F;border:3px solid #7D90B3;border-radius:14px;padding:0 26px;font-weight:800;font-size:28px;animation:drop .5s cubic-bezier(.5,0,.8,.6) both}
+.plate{height:62px;display:grid;place-items:center;background:var(--bar);border:3px solid var(--dim);border-radius:14px;padding:0 26px;font-weight:800;font-size:28px;animation:drop .5s cubic-bezier(.5,0,.8,.6) both}
 .plate.off{animation:off 1s ease-in both}
 @keyframes drop{from{transform:translateY(-560px)}80%{transform:translateY(6px)}to{transform:none}}
 @keyframes off{to{transform:translate(var(--dx),700px) rotate(var(--rot));opacity:0}}
@@ -159,13 +177,12 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 .ask{flex:1;display:grid;place-items:center;text-align:center}.ask .hd{font-size:104px;text-wrap:balance}
 .emo{position:absolute;bottom:-90px;font-size:78px;z-index:40;animation:fly 4s linear both}
 @keyframes fly{to{transform:translateY(-1250px) rotate(25deg);opacity:.2}}
-.conf{position:absolute;top:-30px;width:18px;height:28px;z-index:40;animation:fall 3.2s linear both}
-@keyframes fall{to{transform:translateY(1150px) rotate(900deg)}}
 </style>
 </head>
 <body>
 <div id="root"><svg id="frame" viewBox="0 0 1920 1080"></svg><div id="mid"><div class="ph">Your slides go here</div><p id="tip"></p></div><div id="seats"></div><div id="stage"></div><div id="me"><div class="ph">Your camera goes here<button id="trycam">Try my camera</button></div><b>Coach Kris</b></div><div id="teach"></div><div id="fx"></div></div>
-<script src="common.js?v=5"></script>
+<script src="common.js?v=6"></script>
+<script src="party.js?v=6"></script>
 <script>
 const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -186,11 +203,12 @@ bc.onmessage = e => {
   if (m.t === 'img') { pics[m.id] = m.data; if (S) teach(); }
   if (m.t === 'bubble') bubble(m.name, m.text);
   if (m.t === 'emoji') emoji(m.text);
-  if (m.t === 'confetti') confetti();
-  if (m.t === 'wipe') $('#fx').replaceChildren();
+  if (m.t === 'party') Party.run(m.what, S && S.sport, !S || S.cheer !== false);
+  if (m.t === 'vid') vidCmd(m.c);
+  if (m.t === 'wipe') { $('#fx').replaceChildren(); Party.stop(); }
 };
 bc.postMessage({ t: 'hello' });
-addEventListener('keydown', e => { if (KEYS[e.key] || /^(n|b|PageDown|PageUp)$/.test(e.key)) { e.preventDefault(); bc.postMessage({ t: 'key', k: e.key }); } });
+addEventListener('keydown', e => { if (KEYS[e.key] || /^(n|b|c|f|h|PageDown|PageUp)$/.test(e.key)) { e.preventDefault(); bc.postMessage({ t: 'key', k: e.key }); } });
 /* inside OBS: our buttons change the OBS scene, and OBS hotkeys change our view */
 let view = null;
 function sceneTo(v) { if (view && VIEW[v].scene !== VIEW[view].scene && window.obsstudio && obsstudio.setCurrentScene) obsstudio.setCurrentScene(VIEW[v].scene); view = v; }
@@ -211,10 +229,11 @@ function beep(f, d = .12, v = .12) {
 /* ---------- frame + seats ---------- */
 const rr = (x, y, w, h, r) => `M${x + r},${y}h${w - 2 * r}a${r},${r} 0 0 1 ${r},${r}v${h - 2 * r}a${r},${r} 0 0 1 ${-r},${r}h${-(w - 2 * r)}a${r},${r} 0 0 1 ${-r},${-r}v${-(h - 2 * r)}a${r},${r} 0 0 1 ${r},${-r}z`;
 function render() {
-  const map = seatMap(S.seats.length), seats = S.showSeats ? S.seats.slice(0, map.length) : [];
+  const map = placeSeats(S.view, S.seats.length), seats = S.showSeats ? S.seats.slice(0, map.length) : [];
   const f = $('#frame'), V = VIEW[S.view] || VIEW.games, g = V === VIEW.games;
-  sceneTo(S.view); $('#root').className = 'v-' + S.view;
-  if (!f.children.length) f.innerHTML = '<path fill="#0A1F3D" fill-rule="evenodd"/><path fill="none" stroke="#C9A84C" stroke-width="5"/>';
+  if (view && view !== S.view) $('#fx').querySelectorAll('.bub').forEach(x => x.remove());
+  sceneTo(S.view); $('#root').className = 'v-' + S.view + ' ' + (S.look || 'navy');
+  if (!f.children.length) f.innerHTML = '<path class="bg" fill-rule="evenodd"/><path class="ln" fill="none" stroke-width="5"/>';
   const mid = g ? rr(CENTER.x, CENTER.y, CENTER.w, CENTER.h, 24) : rr(960, 420, 0, 0, 0), on = S.me || !g;
   let d = 'M0,0H1920V1080H0z' + mid + (on ? rr(V.x + 3, V.y + 3, V.w - 6, V.h - 6, V.r - 3) : rr(V.x, V.y, 0, 0, 0));
   seats.forEach((s, i) => { if (s.cam) d += g && !s.off ? rr(map[i].x + 2, map[i].y + 2, map[i].w - 4, map[i].h - 4, 12) : rr(map[i].x, map[i].y, 0, 0, 0); });
@@ -238,8 +257,9 @@ function render() {
     if (woke) setTimeout(() => e.classList.remove('wake'), 800);
     e.className = 'seat' + (woke || e.classList.contains('wake') ? ' wake' : '') + (s.off ? ' off' : '') + (s.cam ? ' cam' : '') + (S.scene && (S.scene.answered || []).includes(s.name) ? ' in' : '') + (light ? ' ' + light : '') + (S.star === s.name ? ' star' : '');
   });
-  $('#stage').className = S.size === 'side' ? 'side' : '';
+  $('#stage').className = S.scene && S.scene.kind === 'video' ? 'vid' + (S.scene.full ? ' full' : '') : S.size === 'side' ? 'side' : '';
   const sc = S.scene;
+  if (yt && (!sc || sc.id !== mounted || S.view !== 'games')) { if (sc && sc.id === mounted) { try { yt.pauseVideo(); } catch (_) {} } else { try { yt.destroy(); } catch (_) {} yt = null; } }
   if (!sc) { if (mounted) { timers.forEach(clearTimeout); timers = []; upd = null; mounted = null; $('#stage').replaceChildren(); } return; }
   if (mounted !== sc.id) {
     timers.forEach(clearTimeout); timers = []; mounted = sc.id;
@@ -266,7 +286,24 @@ function teach() {
 const inCount = sc => sc.answered.length ? `${sc.answered.length}${here() >= sc.answered.length ? ' of ' + here() : ''} in` : 'Waiting for the first one…';
 
 /* ---------- what can appear in the middle ---------- */
+let yt = null, ytApi = null;
+const tellVid = (x, err) => bc.postMessage({ t: 'vstat', playing: x, err });
+function loadYt() { return ytApi || (ytApi = new Promise((ok, no) => { if (window.YT && YT.Player) return ok(); window.onYouTubeIframeAPIReady = ok; const j = el('script'); j.src = 'https://www.youtube.com/iframe_api'; j.onerror = () => { ytApi = null; no(); }; document.head.append(j); })); }
+function vidCmd(c) { if (!yt || !yt.getPlayerState) return; const s = S.scene || {}; if (c === 'toggle') { if (yt.getPlayerState() === 1) yt.pauseVideo(); else { if (s.e && yt.getCurrentTime() >= s.e - .3) yt.seekTo(s.s || 0, true); yt.playVideo(); } } if (c === 'restart') { yt.seekTo(s.s || 0, true); yt.playVideo(); } }
 const VIEWS = {
+  video(c, sc) {
+    const id = sc.id, fail = t => { c.append(el('div', 'msg', t)); tellVid(false, t); }; c.append(el('div', 'yt'));
+    loadYt().then(() => {
+      if (mounted !== id) return; const h = el('div'); c.firstChild.append(h);
+      yt = new YT.Player(h, { videoId: sc.u, playerVars: { autoplay: 1, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0, start: Math.floor(sc.s || 0) }, events: {
+        onReady: e => { e.target.setVolume(100); e.target.playVideo(); },
+        onStateChange: e => { if (mounted === id) tellVid(e.data === 1 || e.data === 3); },
+        onAutoplayBlocked: () => tellVid(false, 'The browser is holding the video. Press Play.'),
+        onError: e => fail(e.data === 101 || e.data === 150 ? "The owner doesn't let this video play outside YouTube. Try another copy of it." : e.data === 100 ? 'This video was removed or is private.' : "This video won't play. Check the link.") } });
+      const iv = setInterval(() => { if (mounted !== id) return clearInterval(iv); /* freeze on the last moment, so no YouTube suggestions show */
+        try { const t = yt.getCurrentTime(), end = sc.e || (yt.getDuration() ? yt.getDuration() - .5 : 0); if (end && t >= end - .15 && yt.getPlayerState() === 1) yt.pauseVideo(); } catch (_) {} }, 120);
+    }).catch(() => fail("Can't reach YouTube. Check the internet."));
+  },
   poll(c, sc) {
     c.append(el('h1', '', sc.q), el('div', 'how', 'Type the number in the chat'));
     const rows = el('div', 'rows');
@@ -298,18 +335,18 @@ const VIEWS = {
   },
   wheel(c, sc) {
     const wrap = el('div', 'wheelwrap'), box = el('div', 'wheelbox'), res = el('div', 'res');
-    const N = sc.items.length, a = 360 / N, cols = ['#163056', '#C9A84C', '#2A4F86', '#F5F2EE'];
+    const N = sc.items.length, a = 360 / N, css = getComputedStyle($('#root')), cv = x => css.getPropertyValue(x).trim(), cols = [cv('--navy2'), cv('--gold'), cv('--bar'), cv('--cream')], bgc = cv('--navy'), txc = cv('--cream');
     let g = '';
     const pt = (deg, r) => [320 + r * Math.cos(deg * Math.PI / 180), 320 + r * Math.sin(deg * Math.PI / 180)].map(v => v.toFixed(1)).join(',');
     sc.items.forEach((t, i) => {
       let ci = i % 4; if (i === N - 1 && ci === 0 && N > 1) ci = 2;
       const dark = ci === 1 || ci === 3, fs = Math.max(17, Math.min(32, 330 / N + 10));
       const max = Math.floor(215 / (fs * .5)), lab = t.length > max ? t.slice(0, max - 1) + '…' : t;
-      const path = N === 1 ? '<circle cx="320" cy="320" r="308" fill="#163056"/>' : `<path d="M320,320L${pt(i * a - a / 2, 308)}A308,308 0 ${a > 180 ? 1 : 0} 1 ${pt(i * a + a / 2, 308)}Z" fill="${cols[ci]}"/>`;
+      const path = N === 1 ? `<circle cx="320" cy="320" r="308" fill="${cols[0]}"/>` : `<path d="M320,320L${pt(i * a - a / 2, 308)}A308,308 0 ${a > 180 ? 1 : 0} 1 ${pt(i * a + a / 2, 308)}Z" fill="${cols[ci]}"/>`;
       const safe = lab.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
-      g += path + `<text x="612" y="320" text-anchor="end" dominant-baseline="central" transform="rotate(${i * a} 320 320)" font-size="${fs}" font-weight="700" font-family="Oswald,Impact,sans-serif" fill="${dark && N > 1 ? '#0A1F3D' : '#F5F2EE'}">${safe}</text>`;
+      g += path + `<text x="612" y="320" text-anchor="end" dominant-baseline="central" transform="rotate(${i * a} 320 320)" font-size="${fs}" font-weight="700" font-family="Oswald,Impact,sans-serif" fill="${dark && N > 1 ? bgc : txc}">${safe}</text>`;
     });
-    box.innerHTML = `<svg viewBox="0 0 640 640"><g id="w" style="transform-origin:320px 320px">${g}</g><circle cx="320" cy="320" r="312" fill="none" stroke="#C9A84C" stroke-width="10"/><circle cx="320" cy="320" r="46" fill="#0A1F3D" stroke="#C9A84C" stroke-width="8"/></svg>`;
+    box.innerHTML = `<svg viewBox="0 0 640 640"><g id="w" style="transform-origin:320px 320px">${g}</g><circle cx="320" cy="320" r="312" fill="none" stroke="${cols[1]}" stroke-width="10"/><circle cx="320" cy="320" r="46" fill="${bgc}" stroke="${cols[1]}" stroke-width="8"/></svg>`;
     box.append(el('div', 'ptr')); wrap.append(box, res); c.style.padding = '30px 44px'; c.append(wrap);
     res.append(el('div', 'lab', sc.label));
     const wob = (sc.wob - .5) * a * .7, end = 360 * 6 - sc.win * a + wob, w = box.querySelector('#w');
@@ -369,7 +406,7 @@ const VIEWS = {
   words(c, sc) {
     c.append(el('h1', '', sc.q), el('div', 'how', 'Type your answer in the chat'));
     const w = el('div', 'cloud'), n = el('div', 'count'), m = {}; c.append(w, n);
-    const cols = ['#F5F2EE', '#C9A84C', '#9DB8E6', '#E8D08C'];
+    const cols = ['var(--cream)', 'var(--gold)', 'var(--dim)', 'var(--gold)'];
     return s => {
       const list = Object.entries(s.words), L = list.length, base = L > 30 ? 30 : L > 18 ? 38 : L > 9 ? 48 : 62;
       for (const k in m) if (!s.words[k]) { m[k].remove(); delete m[k]; }
@@ -401,7 +438,7 @@ const VIEWS = {
 
 /* ---------- things that fly in ---------- */
 function bubble(name, text) {
-  const map = seatMap(S ? S.seats.length : 0), i = S && S.showSeats && S.view === 'games' ? S.seats.findIndex(s => s.name === name) : -1, p = map[i];
+  const map = placeSeats(S ? S.view : 'games', S ? S.seats.length : 0), i = S && S.showSeats && (S.view === 'games' || S.view === 'team') ? S.seats.findIndex(s => s.name === name) : -1, p = map[i];
   const b = el('div', 'bub ' + (p ? p.side : 'F')); b.append(el('b', '', name), document.createTextNode(text), el('i'), el('i'));
   $('#fx').querySelectorAll('.bub').forEach(x => { if (x.dataset.n === name) x.remove(); }); b.dataset.n = name;
   $('#fx').append(b);
@@ -409,11 +446,12 @@ function bubble(name, text) {
   if (!p) {
     const used = [...$('#fx').querySelectorAll('.bub.F')].filter(x => x !== b).map(x => +x.dataset.s); let s = 0; while (used.includes(s)) s++;
     b.dataset.s = s; const bx = S && S.view !== 'games' ? (S.view === 'right' ? 60 : 960) : 320; b.style.left = (bx + (s % 2) * 480) + 'px'; b.style.top = ((S && S.view !== 'games' ? 1060 : 960) - (Math.floor((s % 8) / 2) + 1) * 170) + 'px';
+  } else if (p.side === 'T') { b.style.left = Math.min(p.x, 1880 - W) + 'px'; b.style.top = p.y + p.h + 34 + 'px'; b.style.transformOrigin = '60px 0';
   } else if (p.side !== 'B' && p.y > 850) { /* bottom corners: sit above, so no neighbour is covered */
     b.className = 'bub ' + (p.side === 'L' ? 'B' : 'BR'); b.style.left = (p.side === 'L' ? p.x + p.w - 10 : p.x + 10 - W) + 'px'; b.style.top = p.y - H - 34 + 'px';
   } else if (p.side === 'L') { b.style.left = p.x + p.w + 34 + 'px'; b.style.top = Math.min(p.y, 1060 - H) + 'px'; b.style.transformOrigin = '0 40px'; }
   else if (p.side === 'R') { b.style.left = p.x - 34 - W + 'px'; b.style.top = Math.min(p.y, 1060 - H) + 'px'; b.style.transformOrigin = '100% 40px'; }
-  else { b.style.left = Math.min(p.x, 1610 - W) + 'px'; b.style.top = p.y - H - 34 + 'px'; b.style.transformOrigin = '60px 100%'; }
+  else { b.style.left = Math.min(p.x, (S.view === 'team' ? 1880 : 1610) - W) + 'px'; b.style.top = p.y - H - 34 + 'px'; b.style.transformOrigin = '60px 100%'; }
   beep(660, .1, .08);
   const stay = 1000 * ((S && S.stay) || 9);
   setTimeout(() => b.classList.add('out'), stay); setTimeout(() => b.remove(), stay + 400);
@@ -421,10 +459,7 @@ function bubble(name, text) {
 function emoji(t) {
   [...t.matchAll(/\p{Extended_Pictographic}/gu)].slice(0, 5).forEach((m, i) => { if ($('#fx').childElementCount > 60) return; const e = el('div', 'emo', m[0]); e.style.left = 320 + Math.random() * 1200 + 'px'; e.style.animationDelay = i * .15 + 's'; $('#fx').append(e); setTimeout(() => e.remove(), 4800); });
 }
-function confetti() {
-  for (let i = 0; i < 60; i++) { const e = el('div', 'conf'); e.style.cssText = `left:${Math.random() * 1900}px;background:${['#C9A84C', '#F5F2EE', '#3FA45B', '#5C86C9'][i % 4]};animation-delay:${Math.random() * .9}s`; $('#fx').append(e); setTimeout(() => e.remove(), 4300); }
-  [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f, .3), i * 130));
-}
+$('#root').append(Party.el);
 </script>
 </body>
 </html>

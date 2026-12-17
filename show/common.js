@@ -24,7 +24,9 @@ const VIEW = {
 };
 /* big picture: fills the screen, Kris stays in the circle, same OBS scene as games */
 VIEW.pic = { ...VIEW.games };
-const KEYS = { ArrowUp: 'games', ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'solo' };
+/* Kris full screen with the team across the top and bottom */
+VIEW.team = { ...VIEW.solo, scene: 'HQ Team' };
+const KEYS = { ArrowUp: 'games', ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'team', '0': 'solo' };
 
 /* Seats keep their place when someone new joins, so cameras lined up in OBS stay lined up.
    Left column stops above Kris's circle; the bottom row starts to the right of it. */
@@ -43,6 +45,19 @@ function seatMap(n) {
   for (let i = 0; i < z.b; i++) out.push({ x: 376 + i * (bw + g), y: 1056 - bh, w: bw, h: bh, side: 'B' });
   return out;
 }
+function teamMap(n) {
+  const top = Math.ceil(n / 2), w = Math.min(232, Math.floor((1840 - (top - 1) * 10) / Math.max(1, top))), h = Math.round(w * 9 / 16), out = [];
+  for (let i = 0; i < n; i++) { /* same left-right order as the games view: evens on top */
+    const t = i % 2 === 0, k = t ? top : n - top, j = i >> 1, x0 = (1920 - (k * w + (k - 1) * 10)) / 2;
+    out.push({ x: Math.round(x0 + j * (w + 10)), y: t ? 38 : 1042 - h, w, h, side: t ? 'T' : 'B' });
+  }
+  return out;
+}
+const placeSeats = (v, n) => v === 'team' ? teamMap(n) : seatMap(n);
+const LOOKS = { navy: 'Navy and gold', cream: 'Cream and gold', blue: 'Deep blue', teal: 'Teal', purple: 'Purple', night: 'Black and gold' };
+const SPORTS = { baseball: 'Home run', basketball: 'Swish', soccer: 'Goal', hockey: 'Goal and horn' };
+function ytId(u) { const m = String(u).trim().match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/|^)([\w-]{11})(?![\w-])/); return m ? m[1] : ''; }
+function secs(t) { t = String(t == null ? '' : t).trim(); if (!t) return 0; return t.split(':').reduce((a, b) => a * 60 + (parseFloat(b) || 0), 0); }
 function initials(n) {
   const p = String(n).trim().split(/\s+/);
   return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
