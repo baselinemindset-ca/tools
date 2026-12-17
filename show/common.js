@@ -54,7 +54,10 @@ function teamMap(n) {
   return out;
 }
 const placeSeats = (v, n) => v === 'team' ? teamMap(n) : seatMap(n);
-const LOOKS = { navy: 'Navy and gold', cream: 'Cream and gold', blue: 'Deep blue', teal: 'Teal', purple: 'Purple', night: 'Black and gold' };
+const LOOKS = { navy: 'Navy (Week 1)', teal: 'Board teal (Week 2)', blue: 'Board blue (Week 3)', purple: 'Board purple (Week 4)', gold: 'Board gold (Week 5)', night: 'Black and gold', cream: 'Cream and gold' };
+const HQKEY = /^(n|b|c|f|h|a|PageDown|PageUp)$/;
+/* what the next click brings up on the Identity Engine */
+const ENGINE = ['Free', 'In sports, they come together', 'The Overlap', 'Feel it', 'Breathe', 'Release', 'The whole engine'];
 const SPORTS = { baseball: 'Home run', basketball: 'Swish', soccer: 'Goal', hockey: 'Goal and horn' };
 function ytId(u) { const m = String(u).trim().match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/|^)([\w-]{11})(?![\w-])/); return m ? m[1] : ''; }
 function secs(t) { t = String(t == null ? '' : t).trim(); if (!t) return 0; return t.split(':').reduce((a, b) => a * 60 + (parseFloat(b) || 0), 0); }

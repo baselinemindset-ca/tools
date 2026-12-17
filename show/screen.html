@@ -10,9 +10,10 @@
 :root{--navy:#0A1F3D;--navy2:#163056;--line:#2A4470;--gold:#C9A84C;--cream:#F5F2EE;--dim:#A9B4C8;--g:#3FA45B;--y:#E5B53A;--r:#D2473A}
 #root{--navy:#0A1F3D;--navy2:#163056;--line:#2A4470;--gold:#C9A84C;--cream:#F5F2EE;--dim:#A9B4C8;--bar:#3A5685;--bubn:#7A5F14;color:var(--cream)}
 #root.cream{--navy:#F5F2EE;--navy2:#E4DCCB;--line:#B9AB8B;--gold:#8A6914;--cream:#0A1F3D;--dim:#4A566C;--bar:#CDB676;--bubn:#E3C877}
-#root.blue{--navy:#14325A;--navy2:#204A78;--line:#4673A6;--gold:#E2C264;--dim:#BDD0E6;--bar:#3F74AD}
-#root.teal{--navy:#123F3A;--navy2:#1D5750;--line:#3F8077;--gold:#E2C264;--dim:#BAD5D0;--bar:#3D7A72}
-#root.purple{--navy:#2A2250;--navy2:#3D3470;--line:#6A5FA3;--gold:#E2C264;--dim:#CBC4E6;--bar:#5E4F8E}
+#root.teal{--navy:#21453F;--navy2:#3D7A72;--line:#6DA79F;--gold:#F0CF73;--dim:#CFE2DE;--bar:#5C9C93}
+#root.blue{--navy:#1B3756;--navy2:#34618F;--line:#6C97C4;--gold:#F0CF73;--dim:#CCDCED;--bar:#5384B7}
+#root.purple{--navy:#352C54;--navy2:#5E4F8E;--line:#9385C4;--gold:#F0CF73;--dim:#DAD3EE;--bar:#7E6DB5}
+#root.gold{--navy:#463608;--navy2:#8A6914;--line:#BF9A3E;--gold:#F3D377;--dim:#EADFC2;--bar:#AE8A2E}
 #root.night{--navy:#0B0B0E;--navy2:#1D1D23;--line:#44444F;--gold:#D0AE50;--dim:#B8B8C0;--bar:#5A4A1E}
 #frame .bg{fill:var(--navy)}#frame .ln{stroke:var(--gold)}
 #party{position:absolute;inset:0;width:1920px;height:1080px;z-index:45;pointer-events:none}
@@ -136,6 +137,13 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 .ball .c{position:absolute;inset:0;border-radius:50%;background:var(--navy2);border:12px solid var(--gold);transform:scale(.42)}
 .ball .s{position:relative;font:700 120px Oswald,Impact,sans-serif}
 .brc .rd{font-size:28px;font-weight:700;color:var(--dim);margin-top:8px}
+/* identity engine */
+#card.paper{background:#FBFAF7;padding:0}
+#eng{width:100%;height:100%;font-family:'Public Sans',Arial,sans-serif}#eng .o{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;letter-spacing:1px}
+#eng .mv{transition:transform 1.7s cubic-bezier(.5,0,.2,1),opacity .7s}#eng .in{transition:transform 1.7s cubic-bezier(.5,0,.2,1)}
+#eng #eS{transform:translateX(-180px)}#eng #eF{transform:translateX(180px);opacity:0}#eng.two #eF{opacity:1}
+#eng.together .mv{transform:none!important}#eng.together #eS .in{transform:translateX(-78px)}#eng.together #eF .in{transform:translateX(78px)}
+#eng .s3,#eng .s4,#eng .s5,#eng .s6,#eng .s7,#eng .fill{opacity:0;transition:opacity .7s}#eng .on{opacity:1!important}
 /* five seconds */
 .five{flex:1;display:flex;align-items:center;justify-content:space-around}
 .five .num{font:700 420px/1 Oswald,Impact,sans-serif;color:var(--gold);width:440px;text-align:center}
@@ -181,8 +189,8 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 </head>
 <body>
 <div id="root"><svg id="frame" viewBox="0 0 1920 1080"></svg><div id="mid"><div class="ph">Your slides go here</div><p id="tip"></p></div><div id="seats"></div><div id="stage"></div><div id="me"><div class="ph">Your camera goes here<button id="trycam">Try my camera</button></div><b>Coach Kris</b></div><div id="teach"></div><div id="fx"></div></div>
-<script src="common.js?v=6"></script>
-<script src="party.js?v=6"></script>
+<script src="common.js?v=7"></script>
+<script src="party.js?v=7"></script>
 <script>
 const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -208,11 +216,12 @@ bc.onmessage = e => {
   if (m.t === 'wipe') { $('#fx').replaceChildren(); Party.stop(); }
 };
 bc.postMessage({ t: 'hello' });
-addEventListener('keydown', e => { if (KEYS[e.key] || /^(n|b|c|f|h|PageDown|PageUp)$/.test(e.key)) { e.preventDefault(); bc.postMessage({ t: 'key', k: e.key }); } });
+addEventListener('keydown', e => { if (KEYS[e.key] || HQKEY.test(e.key)) { e.preventDefault(); bc.postMessage({ t: 'key', k: e.key }); } });
 /* inside OBS: our buttons change the OBS scene, and OBS hotkeys change our view */
 let view = null;
 function sceneTo(v) { if (view && VIEW[v].scene !== VIEW[view].scene && window.obsstudio && obsstudio.setCurrentScene) obsstudio.setCurrentScene(VIEW[v].scene); view = v; }
 addEventListener('obsSceneChanged', e => { const v = Object.keys(VIEW).find(k => VIEW[k].scene === e.detail.name); if (v && view && VIEW[view].scene === e.detail.name) return; if (v && v !== view) { view = v; bc.postMessage({ t: 'view', v }); } });
+addEventListener('hqkey', e => bc.postMessage({ t: 'key', k: e.detail && e.detail.k })); /* from HQ-Buttons.lua in OBS */
 const here = () => S.seats.filter(x => !x.off).length;
 
 /* ---------- sound (only heard if OBS audio is routed) ---------- */
@@ -269,19 +278,33 @@ function render() {
   if (upd) upd(sc);
 }
 const pics = {}; let last = {};
+document.fonts && document.fonts.ready.then(() => { last = {}; if (S) teach(); });
 function teach() {
-  const T = S.teach, t = $('#teach'), base = JSON.stringify([S.view, T.id, T.title, T.pts, T.img, !!pics[T.img]]);
+  const T = S.teach, t = $('#teach'), base = JSON.stringify([S.view, T.id, T.title, T.pts, T.img, !!pics[T.img]]), fs = JSON.stringify(T.fs || 0);
   if (T.img && !pics[T.img]) bc.postMessage({ t: 'need', id: T.img });
-  if (base === last.base && T.n === last.n) return;
-  const fresh = base !== last.base, up = !fresh && T.n > last.n; last = { base, n: T.n };
+  if (base === last.base && T.n === last.n && fs === last.fs) return;
+  const fresh = base !== last.base, up = !fresh && T.n > last.n, size = fresh || fs !== last.fs; last = { base, n: T.n, fs };
   if (fresh) {
     t.className = (T.img && T.pts.length) || T.pts.length > 5 || T.pts.join('').length > 230 ? 'tight' : '';
     const x = el('div', 'txt'); if (T.title) x.append(el('h1', '', T.title));
     T.pts.forEach(p => x.append(el('div', 'pt', p)));
     t.replaceChildren(); if (T.img && pics[T.img]) { const im = el('img'); im.src = pics[T.img]; im.alt = ''; t.append(im); } t.append(x);
   }
-  t.querySelectorAll('.pt').forEach((p, i) => { p.style.display = i < T.n ? '' : 'none'; p.classList.toggle('new', i === T.n - 1); });
+  if (size) sizeText(t, T);
+  t.querySelectorAll('.pt').forEach((p, i) => { p.style.display = i < T.n ? '' : 'none'; p.classList.toggle('new', i === T.n - 1); p.style.animation = !fresh && !up ? 'none' : ''; });
   if (up) beep(560);
+}
+/* Kris's A- / A+ sizes, then shrink everything together if it would run off the screen */
+function sizeText(t, T) {
+  const f = T.fs || {}, h = t.querySelector('h1'), ps = [...t.querySelectorAll('.pt')], all = [h, ...ps].filter(Boolean); if (!all.length) return;
+  all.forEach(e => { e.style.fontSize = ''; e.style.display = ''; });
+  const b = all.map(e => parseFloat(getComputedStyle(e).fontSize)), want = all.map(e => e === h ? f.t || 1 : (f.p || {})[ps.indexOf(e)] || 1), gap = parseFloat(getComputedStyle(t).rowGap) || 14;
+  const room = S.view === 'left' || S.view === 'right' ? 960 - (T.img ? 260 + gap : 0) : S.view === 'pic' ? 780 : 400;
+  for (let k = 1; k > .3; k -= .04) {
+    all.forEach((e, i) => { e.style.fontSize = b[i] * want[i] * k + 'px'; });
+    const seen = all.filter(e => e.offsetHeight), tall = seen.reduce((a, e) => a + e.offsetHeight + (parseFloat(getComputedStyle(e).marginBottom) || 0), 0) + gap * (seen.length - 1);
+    if (tall <= room && seen.every(e => e.scrollWidth <= e.clientWidth + 1)) break;
+  }
 }
 const inCount = sc => sc.answered.length ? `${sc.answered.length}${here() >= sc.answered.length ? ' of ' + here() : ''} in` : 'Waiting for the first one…';
 
@@ -355,19 +378,44 @@ const VIEWS = {
     later(() => { res.append(el('div', 'hd', sc.items[sc.win])); beep(880, .4); }, 5100);
   },
   breath(c, sc) {
-    const R = RUNGS[sc.rung], w = el('div', 'br'), lad = el('div', 'ladder');
-    for (const k in RUNGS) { const r = el('div', 'rung' + (k === sc.rung ? ' on' : '')); r.append(el('span', '', RUNGS[k].name), el('span', '', RUNGS[k].p.join('-'))); lad.append(r); }
-    const b = el('div', 'brc'), ph = el('div', 'ph', 'Get set'), ball = el('div', 'ball'), cir = el('div', 'c'), s = el('div', 's'), rd = el('div', 'rd', ' ');
+    const order = Object.keys(RUNGS).reverse(), list = sc.rung === 'climb' ? order : [sc.rung], w = el('div', 'br'), lad = el('div', 'ladder'), row = {};
+    for (const k in RUNGS) { const r = row[k] = el('div', 'rung' + (k === list[0] ? ' on' : '')); r.append(el('span', '', RUNGS[k].name), el('span', '', RUNGS[k].p.join('-'))); lad.append(r); }
+    const b = el('div', 'brc'), ph = el('div', 'ph', 'Get set'), ball = el('div', 'ball'), cir = el('div', 'c'), s = el('div', 's'), rd = el('div', 'rd', '\u00a0');
     ball.append(cir, s); b.append(ph, ball, rd); w.append(lad, b); c.append(el('h1', '', 'The Breath Ladder'), w);
-    let t = 2500; const [i, h, o] = R.p;
-    for (let n = 1; n <= sc.rounds; n++) {
-      [['Breathe in', i, 1], ['Hold', h, 1], ['Breathe out', o, .42]].forEach(([lab, sec, sc2]) => {
-        later(() => { ph.textContent = lab; rd.textContent = `Round ${n} of ${sc.rounds}`; cir.style.transition = `transform ${sec}s ease-in-out`; cir.style.transform = `scale(${sc2})`; beep(lab === 'Hold' ? 440 : lab === 'Breathe in' ? 520 : 340, .25, .06); }, t);
-        for (let k = 0; k < sec; k++) later(() => { s.textContent = k + 1; }, t + k * 1000);
-        t += sec * 1000;
-      });
-    }
+    let t = 2500;
+    list.forEach((key, li) => {
+      const [i, h, o] = RUNGS[key].p;
+      if (li) { later(() => { for (const k in row) row[k].classList.toggle('on', k === key); ph.textContent = RUNGS[key].name; s.textContent = ''; beep(600, .2, .06); }, t + 200); t += 2400; }
+      for (let n = 1; n <= sc.rounds; n++) {
+        [['Breathe in', i, 1], ['Hold', h, 1], ['Breathe out', o, .42]].forEach(([lab, sec, sc2]) => {
+          later(() => { ph.textContent = lab; rd.textContent = sc.rounds > 1 ? `Round ${n} of ${sc.rounds}` : '\u00a0'; cir.style.transition = `transform ${sec}s ease-in-out`; cir.style.transform = `scale(${sc2})`; beep(lab === 'Hold' ? 440 : lab === 'Breathe in' ? 520 : 340, .25, .06); }, t);
+          for (let k = 0; k < sec; k++) later(() => { s.textContent = k + 1; }, t + k * 1000);
+          t += sec * 1000;
+        });
+      }
+    });
     later(() => { const q = el('div', 'ask'); q.append(el('div', 'hd', 'Where am I right now?')); c.replaceChildren(q); }, t + 300);
+  },
+  engine(c, sc) { /* drawn like the middle of the Core 4 Board */
+    c.classList.add('paper');
+    const T = (x, y, z, f, t, o = '') => `<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="middle" ${o}>${t}</text>`, N = '#0A1F3D', G = '#8A6914', H = 'class="o"';
+    const half = (id, x, fill, line, name, tag, col) => `<g class="mv" id="${id}"><circle cx="${x}" cy="400" r="265" fill="${fill}" stroke="${line}" stroke-width="7"/><g class="in">${T(x, 268, 56, col, name, H)}${T(x, 304, 24, '#3B4A63', tag, 'font-style="italic" font-weight="700"')}<g class="fill">${T(x, 352, 27, N, 'Body', 'font-weight="800"')}<g class="b"></g>${T(x, 486, 27, N, 'Mind', 'font-weight="800"')}<g class="m"></g></g></g></g>`;
+    c.innerHTML = `<svg id="eng" viewBox="0 0 1320 800"><rect class="s7" x="150" y="50" width="1020" height="690" rx="345" fill="#fff" stroke="#C9A84C" stroke-width="10"/>
+      ${half('eS', 480, '#EDF0F6', N, 'SURVIVAL', 'Wiring, not weakness.', N)}${half('eF', 840, '#FBF4DF', '#C9A84C', 'FREE', 'Where your best lives.', G)}
+      <g class="s3"><path d="M660,205.500A265,265 0 0 1 660,594.500A265,265 0 0 1 660,205.500Z" fill="${N}" stroke="#C9A84C" stroke-width="5"/>${T(660, 290, 28, '#E2C264', 'THE', H)}${T(660, 322, 28, '#E2C264', 'OVERLAP', H)}</g>
+      <g class="s4">${T(660, 382, 38, '#fff', 'SHIFT', H)}<rect x="612" y="392" width="96" height="5" fill="#C9A84C"/>${T(660, 430, 26, '#E2C264', 'Feel it', 'font-weight="800"')}</g><g class="s5">${T(660, 464, 26, '#E2C264', 'Breathe', 'font-weight="800"')}</g><g class="s6">${T(660, 498, 26, '#E2C264', 'Release', 'font-weight="800"')}</g>
+      <g class="s7"><rect x="440" y="18" width="440" height="62" rx="33" fill="${N}" stroke="#C9A84C" stroke-width="5"/>${T(660, 61, 34, '#fff', 'THE IDENTITY ENGINE', H)}${T(660, 116, 25, N, 'WHERE AM I RIGHT NOW?', H)}${T(660, 713, 30, G, 'WIN THE 5 SECONDS', H)}</g>
+      <g class="cap"><text id="cap" x="660" y="775" font-size="62" fill="${N}" text-anchor="middle" class="o"></text></g></svg>`;
+    const svg = c.querySelector('#eng'), lines = (g, x, y, ws) => { g.replaceChildren(); const NS = 'http://www.w3.org/2000/svg'; if (ws && ws.length) ws.slice(0, 2).forEach((v, i) => { const e = document.createElementNS(NS, 'text'); e.setAttribute('x', x); e.setAttribute('y', y + 34 + i * 34); e.setAttribute('text-anchor', 'middle'); e.setAttribute('font-size', v.length > 16 ? 22 : 29); e.setAttribute('font-weight', 700); e.setAttribute('fill', '#1D4E89'); e.textContent = v; g.append(e); }); else for (let i = 0; i < 2; i++) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', x - 110); r.setAttribute('y', y + 32 + i * 32); r.setAttribute('width', 220); r.setAttribute('height', 2.5); r.setAttribute('fill', '#8C99B0'); g.append(r); } };
+    let was = -1;
+    return s => {
+      const n = s.n, w = s.words || {}; if (n === was) return; if (was >= 0) beep(500 + n * 40); was = n;
+      svg.setAttribute('class', 'n' + n + (n >= 2 ? ' together' : '') + (n >= 1 ? ' two' : ''));
+      for (let i = 3; i <= 7; i++) svg.querySelectorAll('.s' + i).forEach(e => e.classList.toggle('on', n >= i));
+      svg.querySelectorAll('.fill').forEach(e => e.classList.toggle('on', n >= 7));
+      [['#eS', 480, 'sb', 'sm'], ['#eF', 840, 'fb', 'fm']].forEach(([q, x, b, m]) => { lines(svg.querySelector(q + ' .b'), x, 352, w[b]); lines(svg.querySelector(q + ' .m'), x, 486, w[m]); });
+      svg.querySelector('#cap').textContent = n === 1 ? 'In life' : n >= 2 && n < 7 ? 'In sports' : '';
+    };
   },
   sort(c, sc) {
     c.append(el('h1', '', sc.q), el('div', 'how', 'Type the number in the chat'));
