@@ -85,6 +85,9 @@ html,body{margin:0;background:#F5F2EE}
 #t168 .ok{color:#2f6b3a;font-weight:800}
 #t168 .foot{text-align:center;font-size:12px;color:var(--mute);margin-top:18px;font-style:italic}
 #t168 .lnk{background:none;border:0;color:#8a6d1f;font:800 14px Inter,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:8px 0;display:block;margin:0 auto}
+#t168 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#t168 .act .btn{margin:0;padding:14px 8px;font-size:14.5px}
+#t168 .gl a{display:block;padding:9px 0;border-bottom:1px solid #f0f1f4;color:#0A1F3D;font-weight:700;font-size:14px}
 </style>
 
 </head><body>
@@ -94,6 +97,7 @@ html,body{margin:0;background:#F5F2EE}
 (function(){
 var ROSTER = [];
 var COACH_EMAIL = "coachkrismpm7@gmail.com";
+var CHECKIN = "https://tally.so/r/kbAKpR";
 
 var CATS = [
  {k:"sleep",n:"Sleep",c:"#6A3FA0"},
@@ -130,7 +134,7 @@ var JAN_DATES = [
 var PERIODS = {
  hol:{name:"Christmas / holiday break",when:"Mon Dec 21 to Sun Jan 3",
    note:"No team workouts. You plan your own: at least 3 workouts a week, at home or at the gym.",
-   goal:3, locks:[],
+   goal:3, locks:[], from:"2026-12-21", to:"2027-01-03",
    dates:["<b>Two weeks:</b> Monday, December 21 to Sunday, January 3",
      "<b>Your job:</b> at least <b>3 workouts a week</b>, at home or at your local gym",
      "<b>Christmas Day:</b> Friday, December 25",
@@ -139,10 +143,10 @@ var PERIODS = {
      "<b>First practice:</b> Wednesday, January 6, 6 to 10 pm"]},
  jan:{name:"January to March",when:"Jan 4 to Mar 31",
    note:"Practice Wednesday 6 to 10 pm and Thursday 8 to 10 pm.",
-   locks:[[2,18,22,"Practice"],[3,20,22,"Practice"]], dates:JAN_DATES},
+   locks:[[2,18,22,"Practice"],[3,20,22,"Practice"]], from:"2027-01-04", to:"2027-03-31", dates:JAN_DATES},
  jann:{name:"January to March · new players",when:"Jan 4 to Mar 31",
    note:"Practice Wed 6 to 10 pm and Thu 8 to 10 pm, plus online mental performance Sundays 7 to 8 pm.",
-   locks:[[2,18,22,"Practice"],[3,20,22,"Practice"],[6,19,20,"Mental performance (online)"]],
+   locks:[[2,18,22,"Practice"],[3,20,22,"Practice"],[6,19,20,"Mental performance (online)"]], from:"2027-01-04", to:"2027-03-31",
    dates:["<b>New players: online mental performance</b>, Sundays 7 to 8 pm: Jan 10, 17, 24, 31 and Feb 7 (5 sessions)"].concat(JAN_DATES)}
 };
 
@@ -238,6 +242,7 @@ function vPeriod(){
   Object.keys(PERIODS).forEach(function(k){var P=PERIODS[k]; h+='<button data-k="'+k+'"'+(S.period===k?' class="on"':'')+'><b>'+P.name+'</b><span>'+P.note+'</span><em>'+P.when+'</em></button>';});
   h+='</div><p class="muted" style="margin-top:10px">New this season? Pick <b>new players</b>. It adds your Sunday mental performance sessions.</p>'+
      '<div class="card"><p style="margin:0"><b>How it works:</b> fill in one normal week, one day at a time. Pick a colour, then tap or slide down the hours. Each hour has two halves, so you can stop at the half hour. Team time is already filled in. Made a mistake? Double-tap to clear. Double-tap and slide to clear more.</p></div>'+
+     (S.recs&&Object.keys(S.recs).some(function(k){return k.indexOf(S.name+'|')===0;})?'<a class="btn" href="'+CHECKIN+'?player='+encodeURIComponent(S.name)+'" target="_blank" rel="noopener">✓ Log a workout</a>':'')+
      '<button class="btn gold" id="exb">See an example week first</button>'+
      '<button class="btn ghost" id="bk">Change name</button></div>';
   root.innerHTML=h;
@@ -301,6 +306,7 @@ function removeCustom(k){ var list=customs(), c=list.filter(function(x){return x
   S.custom[S.name]=list.filter(function(x){return x.k!==k;});
   Object.keys(S.recs||{}).forEach(function(id){ if(id.indexOf(S.name+'|')!==0) return; S.recs[id].days.forEach(function(d){ for(var i=0;i<48;i++) if(d[i]===k) d[i]=null; }); });
   if(brush===k) brush='sleep'; save(); render(); }
+function alertBox(m){ try{ window.alert(m); }catch(e){} }
 function confirmIt(m){ try{ return window.confirm(m); }catch(e){ return true; } }
 
 function wirePaint(){
@@ -360,6 +366,29 @@ function pie(list){ var R=80, cx=90, cy=90, a=-Math.PI/2, s='<svg viewBox="0 0 1
     s+='<path d="M'+cx+' '+cy+' L'+x1.toFixed(2)+' '+y1.toFixed(2)+' A'+R+' '+R+' 0 '+(f>0.5?1:0)+' 1 '+x2.toFixed(2)+' '+y2.toFixed(2)+' Z" fill="'+x.c+'" stroke="#fff" stroke-width="1"/>'; a=b; });
   return s+'<circle cx="'+cx+'" cy="'+cy+'" r="38" fill="#fff"/><text x="90" y="88" text-anchor="middle" font-size="22" font-weight="900" fill="#0A1F3D" font-family="Inter,Arial">168</text><text x="90" y="104" text-anchor="middle" font-size="10" fill="#6b7486" font-family="Inter,Arial">hours</text></svg>'; }
 
+
+/* ===== workouts → calendar (.ics with alerts 1 hour and 30 minutes before) ===== */
+function workoutBlocks(){ var out=[]; var r=rec(); for(var d=0;d<7;d++){ var i=0; while(i<48){ if(cell(d,i)==="gym"){ var j=i; while(j<48&&cell(d,j)==="gym") j++; out.push({d:d,s:START+i/2,e:START+j/2}); i=j; } else i++; } } return out; }
+function pad(n){return (n<10?'0':'')+n;}
+function ymd(dt){return dt.getFullYear()+pad(dt.getMonth()+1)+pad(dt.getDate());}
+function at(dt,h){ var x=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()); x.setMinutes(Math.round(h*60)); return x; }
+function stamp(x){ return ymd(x)+'T'+pad(x.getHours())+pad(x.getMinutes())+'00'; }
+function firstDate(P,d){ var f=P.from.split('-'), t=new Date(); t.setHours(0,0,0,0); var s=new Date(+f[0],+f[1]-1,+f[2]); if(t>s) s=t; var js=(d+1)%7; while(s.getDay()!==js) s.setDate(s.getDate()+1); return s; }
+function untilStr(P){ return P.to.replace(/-/g,'')+'T235900'; }
+function calICS(){ var P=PERIODS[S.period], r=rec(), L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Baseline Mindset//The 168//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  workoutBlocks().forEach(function(b,n){ var day0=firstDate(P,b.d), a=at(day0,b.s), z=at(day0,b.e);
+    L.push('BEGIN:VEVENT','UID:bm168-'+Date.now()+'-'+n+'@baselinemindset.ca','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(a),'DTEND:'+stamp(z),'RRULE:FREQ=WEEKLY;UNTIL='+untilStr(P),
+      'SUMMARY:Workout'+(r.gymName?' · '+r.gymName.replace(/[,;\\]/g,' '):''),'DESCRIPTION:From your 168. Everything we do is done with intention. Log it after: '+CHECKIN,
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Workout in 1 hour','TRIGGER:-PT60M','END:VALARM',
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Workout in 30 minutes','TRIGGER:-PT30M','END:VALARM','END:VEVENT'); });
+  L.push('END:VCALENDAR'); return L.join('\r\n'); }
+function gLinks(){ var P=PERIODS[S.period], r=rec(); return workoutBlocks().map(function(b){ var day0=firstDate(P,b.d);
+  var u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Workout'+(r.gymName?' · '+r.gymName:''))+
+    '&dates='+stamp(at(day0,b.s))+'/'+stamp(at(day0,b.e))+'&ctz=America/Toronto&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;UNTIL='+P.to.replace(/-/g,'')+'T235900Z')+
+    '&details='+encodeURIComponent('From your 168. Log it after: '+CHECKIN);
+  return {lab:DAYF[b.d]+' '+fmt(b.s)+' to '+fmt(b.e), u:u}; }); }
+function checkinUrl(){ var r=rec(); return CHECKIN+'?player='+encodeURIComponent(S.name||'')+'&gym='+encodeURIComponent(r.gymName||''); }
+
 function vReport(){
   var r=rec(), T=totals(), t=T.t, P=PERIODS[per()];
   var train=(t.team||0)+(t.gym||0)+(t.arm||0)+(t.hit||0);
@@ -375,6 +404,9 @@ function vReport(){
    '<div class="card"><b>Gym:</b> '+(r.gymName?esc(r.gymName):'not added')+'<br><b>Gym days:</b> '+(r.gymDays.length?r.gymDays.map(function(d){return DAYS[d];}).join(", "):'none yet')+'</div>';
   if(down>0) h+='<div class="hint" style="margin:10px 0">'+(DEMO?'Marcus has':'You have')+' <b>'+hrs(down)+'</b> of screen and downtime this week. The time to train is already in '+(DEMO?'his':'your')+' week. It just has to be scheduled.</div>';
   h+='<div class="card"><b style="display:block;margin-bottom:4px;color:#0A1F3D">Key dates · '+P.name+'</b><ul class="dates">'+P.dates.map(function(d){return '<li>'+d+'</li>';}).join('')+'</ul></div>';
+  h+='<div class="card"><b style="display:block;color:#0A1F3D">Stay on track</b><p class="muted" style="margin:4px 0 0">Put your workouts in your phone\'s calendar with reminders 1 hour and 30 minutes before. After every workout, log it.</p>'+
+     '<div class="act"><button class="btn" id="cal"'+(DEMO?' disabled':'')+'>📅 Add my workouts to my calendar</button><a class="btn gold" id="log" href="'+(DEMO?'#':checkinUrl())+'" target="_blank" rel="noopener">✓ Log a workout</a></div>'+
+     (DEMO?'<p class="muted" style="margin:0">These work on your own 168.</p>':'<details><summary class="muted" style="cursor:pointer">Use Google Calendar? Tap each workout instead</summary><div class="gl">'+gLinks().map(function(g){return '<a href="'+g.u+'" target="_blank" rel="noopener">+ '+g.lab+'</a>';}).join('')+'</div></details>')+'</div>';
   if(DEMO) h+='<button class="btn gold" id="xx">Now build mine ›</button><button class="btn ghost" id="ed">Look at his days again</button>';
   else h+='<button class="btn gold" id="send">Send to Coach Kris</button><button class="btn ghost" id="ed">Edit my days</button><button class="btn ghost" id="new">Start a new 168</button>';
   h+='<p class="foot">Everything we do is done with intention.</p></div>';
@@ -382,6 +414,8 @@ function vReport(){
   root.querySelector("#ed").onclick=function(){day=0;view="day";render();top();};
   if(DEMO){ root.querySelector("#xx").onclick=exitDemo; return; }
   root.querySelector("#send").onclick=function(){ location.href=mailLink(T,r,train,down,wd); };
+  root.querySelector("#cal").onclick=function(){ if(!workoutBlocks().length){ alertBox('Colour your workouts as Workout / Gym first, then try again.'); return; }
+    var blob=new Blob([calICS()],{type:'text/calendar;charset=utf-8'}), a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='my-168-workouts.ics'; document.body.appendChild(a); a.click(); setTimeout(function(){a.remove();},1000); };
   root.querySelector("#new").onclick=function(){ if(!confirmIt("Start over? This clears your "+P.name+" 168 on this phone.")) return; delete S.recs[S.name+"|"+S.period]; day=0; view="day"; render(); top(); };
 }
 
