@@ -30,26 +30,38 @@ small{color:var(--dim);display:block;margin:4px 0}
 #tabs{display:grid;grid-template-columns:repeat(7,auto);gap:5px;margin-top:10px}#tabs button{padding:8px 4px}
 #run{margin-top:8px;display:grid;gap:6px}#run button{text-align:left;display:flex;gap:10px;align-items:center;min-height:46px;font-size:15px}
 #run button.did{color:var(--dim)}#run button.did::after{content:'✓';margin-left:auto}#run button.now{background:var(--gold);color:var(--navy)}#run button.now::after{content:'on now'}
-#help{min-height:0}[hidden]{display:none!important}
+#help{min-height:0}#run .row{display:flex;gap:5px}#run .row>button:first-child{flex:1}#run .sm{min-height:46px;padding:4px 10px}#run button.game::before{content:'Game';font-size:12px;background:var(--navy);color:var(--cream);border-radius:6px;padding:2px 7px;flex:none}
+.ed{background:var(--p);border:2px solid var(--gold);border-radius:10px;padding:8px 12px 10px}.ed img{display:block;max-width:100%;max-height:150px;border-radius:8px;margin:6px 0}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div id="top">
   <div class="r"><span id="dot"></span><span id="conn" role="status">Chat not connected</span></div>
   <div id="views"><button data-v="left">← Me left</button><button data-v="games">↑ Games</button><button data-v="solo">↓ Just me</button><button data-v="right">Me right →</button></div>
-  <div class="r"><button class="go" id="next">Next</button><button id="act" hidden></button></div>
+  <div class="r"><button id="back">Back</button><button class="go" id="next" style="flex:1">Next</button><button id="act" hidden></button></div>
   <div class="r"><button class="stop" id="clear">Clear screen</button><button id="reveal">Show / hide results</button><button id="size">Card: big</button><button id="conf">Confetti</button></div>
   <div>On screen: <span id="live">nothing</span></div>
 </div>
 
 <div id="tabs" role="group" aria-label="Session"></div>
+
+<div id="deckbar">
+  <div class="r"><button id="edit">Edit this session</button><button id="undo" hidden>Undo</button></div>
+  <div id="edtools" hidden>
+    <div class="r"><button class="go" id="addS">Add a slide</button><select id="addG" aria-label="Add a game"></select></div>
+    <div class="r"><button class="sm" id="orig">Start over with the original</button></div>
+  </div>
+</div>
+
 <div id="run"></div>
 
-<details id="ptsbox"><summary>My teaching points</summary>
-  <small>These pop up one at a time beside you when you're on the left or right. One per line.</small>
-  <label class="b" for="ptt">Heading</label><input type="text" id="ptt">
-  <label class="b" for="ptl">Points</label><textarea id="ptl"></textarea>
+<details class="setup"><summary>Save and load my sessions</summary>
+  <small>Your slides and pictures live in this browser only. Save them to a file to back them up or move them to OBS.</small>
+  <div class="r"><button class="go" id="exp">Save to a file</button><button id="impb">Load a file</button><input type="file" id="imp" accept=".json,application/json" hidden></div>
+  <small id="impmsg" role="status"></small>
 </details>
+<input type="file" id="pick" accept="image/*" hidden>
 
 <details open class="demo"><summary>Practise with a pretend team</summary>
   <small>Fourteen pretend athletes join and answer whatever you start. No Zoom needed.</small>
@@ -150,7 +162,7 @@ small{color:var(--dim);display:block;margin:4px 0}
   <br><label><input type="checkbox" id="sound"> Sounds</label>
 </details>
 
-<script src="common.js?v=4"></script>
+<script src="common.js?v=5"></script>
 <script>
 const $ = s => document.querySelector(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -195,61 +207,128 @@ const A = {
   weight: () => ['The weight', () => { set('#tq', 'What are you carrying into the game?'); GO.weight(); }]
 };
 const RATE = ['1', '2', '3', '4', '5'];
-const SESSION = {
-  1: { name: 'The Identity Engine', pts: ['Survival: wiring, not weakness', 'Free: where your best lives', 'The Overlap: where we win the battle', 'The Shift: Feel it. Breathe. Release.'],
-    run: [A.lights('Where am I right now?'), A.weight(), A.sort(2), A.words('In Survival, my body feels…'), A.words('In Survival, my mind says…'), A.board(0), A.words('In Free, my body feels…'), A.words('In Free, my mind says…'), A.board(1), A.five(), A.lights('Where am I right now?')] },
-  2: { name: 'Focus & Awareness', pts: ['You can only play the pitch in front of you', 'Your breath only happens right now', 'Being present takes practice', 'More time, longer breath'],
-    run: [A.words('What brought me back this week?'), A.sort(1), A.breath('calming', 3), A.breath('releasing', 3), A.words('At my best, my body language is…'), A.board(2), A.board(3), A.lights('Where am I right now?')] },
-  3: { name: 'Steady Under Pressure', pts: ['Recognize', 'My Physical Release', 'Refocus: breath, focal point, self-talk', 'Next pitch'],
-    run: [A.poll(...POLLS[4]), A.wheel('moments', 'pressure moment'), A.five(), A.poll(...POLLS[1]), A.breath('releasing', 3), A.board(4, 120), A.wheel('team', 'who shows us their release?')] },
-  4: { name: 'Mental Rehearsal', pts: ['Breath', 'Affirmation', 'Look Back: confidence', 'Look Forward: see success'],
-    run: [A.poll('Did you replay the bad or rehearse the good?', ['Replayed the bad', 'Rehearsed the good']), A.sort(3), A.breath('stabilizing', 3), A.words('Look Back: my best moment'), A.words('Look Forward: what I see'), A.board(5, 150), A.ask('When is an at-bat over?')] },
-  5: { name: 'Process Over Outcome', pts: ['We compete to a standard, not a scoreboard', 'My 2 Controllables', "W.I.N. What's Important Now?", 'Well. Better. How.'],
-    run: [A.poll('You went 0-for-5. Rate your day.', RATE), A.poll('0-for-5, but three hard lineouts. Rate it now.', RATE), A.sort(0), A.words('One thing I can control'), A.ask("What's Important Now?"), A.board(6, 120), A.ask('When is the game over?')] }
+const NAMES = { 1: 'The Identity Engine', 2: 'Focus & Awareness', 3: 'Steady Under Pressure', 4: 'Mental Rehearsal', 5: 'Process Over Outcome' };
+/* S = slide: where Kris is, heading, points. G = game: which one, and its settings. */
+const S = (v, t, ...p) => ({ k: 's', v, t, p }), G = (f, ...a) => ({ k: 'g', f, a });
+const WHERE = ['lights', 'Where am I right now?'];
+const ORIGINAL = {
+  1: [S('solo', 'The Identity Engine'), G(...WHERE), G('weight'),
+    S('left', 'Survival', 'Wiring, not weakness', 'It happens to every athlete'), G('words', 'In Survival, my body feels…'), G('words', 'In Survival, my mind says…'), G('board', 0),
+    S('right', 'Free', 'Where your best lives', 'Body loose, mind on the next play'), G('words', 'In Free, my body feels…'), G('words', 'In Free, my mind says…'), G('board', 1), G('sort', 2),
+    S('left', 'The Overlap', 'Where we win the battle', 'The Shift is the skill'), S('right', 'The Shift', 'Feel it.', 'Breathe.', 'Release.'), G('five'), G(...WHERE)],
+  2: [S('solo', 'Focus & Awareness'), G('words', 'What brought me back this week?'),
+    S('left', 'Come back to now', 'You can only play the pitch in front of you', 'Your breath only happens right now', 'Being present takes practice'), G('sort', 1),
+    S('right', 'The Breath Ladder', 'More time, longer breath'), G('breath', 'calming', 3), G('breath', 'releasing', 3),
+    S('left', 'At My Best / At My Worst', 'Body language', 'Focus', 'Self-talk'), G('words', 'At my best, my body language is…'), G('board', 2), G('board', 3), G(...WHERE)],
+  3: [S('solo', 'Steady Under Pressure'), G('poll', ...POLLS[4]),
+    S('left', 'My release routine', 'Recognize', 'Physical release', 'Refocus', 'Next pitch'), S('right', 'Refocus', 'Releasing Breath 2-1-2', 'Focal point', 'Self-talk'),
+    G('wheel', 'moments', 'pressure moment'), G('five'), G('poll', ...POLLS[1]), G('breath', 'releasing', 3), G('board', 4, 120), G('wheel', 'team', 'who shows us their release?')],
+  4: [S('solo', 'Mental Rehearsal'), G('poll', 'Did you replay the bad or rehearse the good?', ['Replayed the bad', 'Rehearsed the good']),
+    S('left', 'Everything happens twice', 'First in our mind', 'Then in reality'), G('sort', 3),
+    S('right', 'BALL', 'Breath', 'Affirmation', 'Look Back', 'Look Forward'), G('breath', 'stabilizing', 3), G('words', 'Look Back: my best moment'), G('words', 'Look Forward: what I see'), G('board', 5, 150), G('ask', 'When is an at-bat over?')],
+  5: [S('solo', 'Process Over Outcome'), G('poll', 'You went 0-for-5. Rate your day.', RATE), G('poll', '0-for-5, but three hard lineouts. Rate it now.', RATE),
+    S('left', 'We compete to a standard, not a scoreboard'), G('sort', 0), G('words', 'One thing I can control'),
+    S('right', 'W.I.N.', "What's Important Now?"), G('board', 6, 120), S('left', 'After every game', 'Well', 'Better', 'How'), G('ask', 'When is the game over?')]
 };
+const FRESH = [G('lights', 'Where am I right now?'), G('words', 'Type your question'), G('poll', 'Type your question', ['Yes', 'No']), G('ask', 'Type your question'), ...SORTS.map((_, i) => G('sort', i)), G('weight'), G('five'),
+  G('wheel', 'team', 'athletes'), G('wheel', 'moments', 'pressure moment'), ...Object.keys(RUNGS).map(r => G('breath', r, 3)), ...BOARD.map((_, i) => G('board', i, 90))];
 const BAD = /\b(f+u+c+k\w*|s+h+i+t\w*|b+i+t+c+h\w*|c+u+n+t\w*|d+i+c+k\w*|a+s+s+h+o+l+e\w*|p+u+s+s+y|f+a+g\w*|n+i+g+\w*|r+e+t+a+r+d\w*|c+o+c+k|wh+o+r+e|s+l+u+t|porn|kys)\b/i;
 
 /* ---------- saved settings ---------- */
-const DEF = { seats: [], showSeats: true, me: true, frame: true, size: 'big', hold: true, auto: true, stay: 9, sound: false, sess: '', ign: 'Core 4 Chat', tab: '1', pts: {} };
-let view = 'games', ptN = 0, ranSteps = new Set(), nowStep = -1;
+const DEF = { seats: [], showSeats: true, me: true, frame: true, size: 'big', hold: true, auto: true, stay: 9, sound: false, sess: '', ign: 'Core 4 Chat', tab: '1', pts: {}, decks: {} };
+let view = 'games', ptN = 0, pos = -1, slide = null, done = new Set(), editing = false, open = -1, undo = null;
+const imgs = {};
 let P = DEF; try { P = { ...DEF, ...JSON.parse(localStorage.getItem('core4show') || '{}') }; } catch (_) {}
 const save = () => { try { localStorage.setItem('core4show', JSON.stringify(realSeats ? { ...P, seats: realSeats } : P)); } catch (_) {} };
 let scene = null, votes = new Map(), star = null, queue = [], used = new Set(), realSeats = null, n = Date.now();
 const bc = new BroadcastChannel(CH);
-bc.onmessage = e => { const m = e.data; if (m.t === 'hello') push(); if (m.t === 'key') key(m.k); if (m.t === 'view') goView(m.v); };
+bc.onmessage = e => { const m = e.data; if (m.t === 'hello') push(); if (m.t === 'key') key(m.k); if (m.t === 'need' && imgs[m.id]) sendImg(m.id); if (m.t === 'view') goView(m.v); };
 /* ---------- views, sessions, Next ---------- */
-const cur = () => SESSION[P.tab] || SESSION[1];
-const pts = () => P.pts[P.tab] || { title: cur().name, pts: cur().pts };
+const copy = x => JSON.parse(JSON.stringify(x));
+function deck() {
+  const t = NAMES[P.tab] ? P.tab : '1';
+  if (!P.decks[t]) { const d = copy(ORIGINAL[t]), old = P.pts[t]; if (old && old.title) d[0].t = old.title; P.decks = { ...P.decks, [t]: d }; }
+  return P.decks[t];
+}
+const label = it => it.k === 's' ? it.t || (it.p[0] || 'Picture') : A[it.f](...it.a)[0];
 function goView(v) { view = v; push(); }
+function goTo(i, all) {
+  const it = deck()[i]; if (!it) return; pos = i; done.add(i);
+  if (it.k === 's') { slide = it; ptN = all ? it.p.length : 0; view = it.v; push(); } else A[it.f](...it.a)[1]();
+  drawRun();
+}
+function next() {
+  const it = deck()[pos]; if (!NAMES[P.tab]) return;
+  if (it && it.k === 's' && ptN < it.p.length) { ptN++; if (view === 'games') view = it.v; return push(); }
+  goTo(pos + 1);
+}
+function back() { const it = deck()[pos]; if (!NAMES[P.tab]) return; if (it && it.k === 's' && ptN > 0) { ptN--; return push(); } goTo(pos - 1, true); }
+function key(x) { if (KEYS[x]) goView(KEYS[x]); else if (x === 'n' || x === 'PageDown') next(); else if (x === 'b' || x === 'PageUp') back(); }
+function rewind() { pos = -1; ptN = 0; slide = null; done.clear(); open = -1; }
 function drawTabs() {
-  $('#tabs').replaceChildren(...['1', '2', '3', '4', '5', 'All', 'Setup'].map(t => { const b = el('button', '', t); if (+t) b.setAttribute('aria-label', 'Session ' + t); b.setAttribute('aria-pressed', P.tab === t); b.onclick = () => { if (P.tab !== t && +t) { ranSteps.clear(); nowStep = -1; ptN = 0; } P.tab = t; save(); drawTabs(); push(); }; return b; }));
-  const s = SESSION[P.tab];
-  document.querySelectorAll('.game').forEach(d => { d.hidden = P.tab !== 'All'; }); document.querySelectorAll('.setup').forEach(d => { d.hidden = P.tab !== 'Setup'; });
-  document.querySelector('.demo').hidden = !PRACTICE && P.tab !== 'Setup'; $('#ptsbox').hidden = !s;
-  if (s) { $('#ptt').value = pts().title; $('#ptl').value = pts().pts.join('\n'); }
+  $('#tabs').replaceChildren(...['1', '2', '3', '4', '5', 'All', 'Setup'].map(t => { const b = el('button', '', t); if (+t) b.setAttribute('aria-label', 'Session ' + t); b.setAttribute('aria-pressed', P.tab === t); b.onclick = () => { if (P.tab !== t) { rewind(); undo = null; } P.tab = t; save(); drawTabs(); push(); }; return b; }));
+  const s = !!NAMES[P.tab];
+  document.querySelectorAll('.game:not(button)').forEach(d => { d.hidden = P.tab !== 'All'; }); document.querySelectorAll('.setup').forEach(d => { d.hidden = P.tab !== 'Setup'; });
+  document.querySelector('.demo').hidden = !PRACTICE && P.tab !== 'Setup'; $('#deckbar').hidden = !s;
   drawRun();
 }
 function drawRun() {
-  const s = SESSION[P.tab];
-  $('#run').replaceChildren(...(s ? [el('b', '', `Session ${P.tab} · ${s.name}`), ...s.run.map(([l], i) => { const b = el('button', i === nowStep && scene ? 'now' : ranSteps.has(i) ? 'did' : '', `${i + 1}. ${l}`); b.onclick = () => runStep(i); return b; })] : []));
+  $('#edit').textContent = editing ? 'Done editing' : 'Edit this session'; $('#edtools').hidden = !editing; $('#undo').hidden = !undo;
+  if (!NAMES[P.tab]) return $('#run').replaceChildren();
+  const out = [el('b', '', `Session ${P.tab} · ${NAMES[P.tab]}`)];
+  deck().forEach((it, i) => {
+    const row = el('div', 'row'), b = el('button', (it.k === 'g' ? 'game ' : '') + (i === pos ? 'now' : done.has(i) ? 'did' : ''), `${i + 1}. ${label(it)}`); b.onclick = () => goTo(i); row.append(b);
+    if (editing) [['Edit', 'Edit', () => { open = open === i ? -1 : i; goTo(i, true); }], ['↑', 'Move up', () => move(i, -1)], ['↓', 'Move down', () => move(i, 1)], ['✕', 'Delete', () => change(d => { d.splice(i, 1); open = -1; if (pos >= i) pos--; })]].forEach(([t, a, f]) => { const x = el('button', 'sm', t); x.setAttribute('aria-label', a); x.onclick = f; row.append(x); });
+    out.push(row); if (editing && open === i) out.push(editor(it));
+  });
+  $('#run').replaceChildren(...out);
 }
-function runStep(i) { const s = SESSION[P.tab]; if (!s || !s.run[i]) return; ranSteps.add(i); nowStep = i; s.run[i][1](); drawRun(); }
-function next() {
-  if (view === 'left' || view === 'right') { if (ptN < pts().pts.length) { ptN++; push(); } return; }
-  if (SESSION[P.tab]) runStep(nowStep + 1);
+function change(f) { undo = copy(deck()); f(deck()); save(); drawRun(); push(); }
+function move(i, by) { const j = i + by; if (j < 0 || j >= deck().length) return; change(d => { [d[i], d[j]] = [d[j], d[i]]; pos = pos === i ? j : pos === j ? i : pos; open = open === i ? j : open === j ? i : open; }); }
+function editor(it) {
+  const d = el('div', 'ed'), field = (name, val, big, f) => { const l = el('label', 'b', name), x = el(big ? 'textarea' : 'input'); if (!big) x.type = 'text'; x.value = val; x.oninput = () => { f(x.value); save(); const r = $('#run').querySelectorAll('.row')[deck().indexOf(it)]; r.firstChild.textContent = `${deck().indexOf(it) + 1}. ${label(it)}`; push(); }; l.append(x); d.append(l); };
+  const ls = v => v.split('\n').map(x => x.trim()).filter(Boolean);
+  if (it.k === 's') {
+    const r = el('div', 'r'); [['left', 'Me left'], ['right', 'Me right'], ['solo', 'Just me'], ['pic', 'Big picture']].forEach(([v, t]) => { const b = el('button', 'sm', t); b.setAttribute('aria-pressed', it.v === v); b.onclick = () => { it.v = view = v; save(); drawRun(); push(); }; r.append(b); }); d.append(r);
+    field('Heading', it.t, 0, v => { it.t = v; });
+    if (it.v !== 'solo') {
+      field('Points, one per line. Each one is a click.', it.p.join('\n'), 1, v => { it.p = ls(v).slice(0, 7); ptN = it.p.length; });
+      const q = el('div', 'r'), a = el('button', 'sm go', it.img ? 'Change picture' : 'Add a picture'); a.onclick = () => { picking = it; $('#pick').click(); }; q.append(a);
+      if (it.img) { const x = el('button', 'sm', 'Remove picture'); x.onclick = () => { delete it.img; save(); drawRun(); push(); }; q.append(x); }
+      d.append(q, el('small', '', 'You can also copy a picture and press Ctrl + V here.')); if (it.img && imgs[it.img]) { const im = el('img'); im.src = imgs[it.img]; im.alt = 'Picture on this slide'; d.append(im); }
+    }
+  } else if (['lights', 'words', 'ask', 'poll'].includes(it.f)) {
+    field('Question', it.a[0], 0, v => { it.a[0] = v; }); if (it.f === 'poll') field('Answers, one per line (up to 5)', it.a[1].join('\n'), 1, v => { it.a[1] = ls(v).slice(0, 5); });
+    const b = el('button', 'sm go', 'Show it'); b.onclick = () => goTo(deck().indexOf(it)); d.append(b);
+  } else d.append(el('small', '', "This game's items are under the All button for now. Tell Claude what to change and it will be saved for good."));
+  return d;
 }
-function key(k) { if (KEYS[k]) goView(KEYS[k]); else if (k === 'n') next(); }
+/* ---------- pictures: shrunk, kept in this browser only ---------- */
+let picking = null, dbp = null;
+const db = () => dbp || (dbp = new Promise((ok, no) => { const r = indexedDB.open('baselinehq', 1); r.onupgradeneeded = () => r.result.createObjectStore('img'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
+async function putImg(id, data) { imgs[id] = data; try { (await db()).transaction('img', 'readwrite').objectStore('img').put(data, id); } catch (_) { alertLine('Picture shows now, but this browser would not save it'); } }
+async function loadImgs() { try { const o = (await db()).transaction('img').objectStore('img').openCursor(); o.onsuccess = () => { const c = o.result; if (c) { imgs[c.key] = c.value; c.continue(); } else { drawRun(); push(); } }; } catch (_) {} }
+function sendImg(id) { bc.postMessage({ t: 'img', id, data: imgs[id] }); }
+async function addPic(file, it) {
+  if (!file || !it) return;
+  try {
+    const b = await createImageBitmap(file), q = Math.min(1, 1600 / Math.max(b.width, b.height)), c = el('canvas'); c.width = Math.round(b.width * q); c.height = Math.round(b.height * q);
+    const x = c.getContext('2d'); x.fillStyle = '#0A1F3D'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
+    const id = 'p' + (++n).toString(36); await putImg(id, c.toDataURL('image/jpeg', .85)); it.img = id; save(); drawRun(); push();
+  } catch (_) { alertLine("That file isn't a picture this browser can open"); }
+}
 function labels() {
   document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
-  const t = view === 'left' || view === 'right', s = SESSION[P.tab], more = t ? ptN < pts().pts.length : s && nowStep + 1 < s.run.length;
-  $('#next').textContent = t ? (more ? 'Next point' : 'All points are up') : more ? `Next: ${s.run[nowStep + 1][0]}` : 'Last one'; $('#next').disabled = !more; $('#next').hidden = !t && !s;
+  const s = NAMES[P.tab], it = s && deck()[pos], nx = s && deck()[pos + 1], pt = it && it.k === 's' && ptN < it.p.length;
+  $('#next').textContent = pt ? `Next point: ${it.p[ptN]}` : nx ? `Next: ${label(nx)}` : 'Last one'; $('#next').disabled = !pt && !nx; $('#next').hidden = $('#back').hidden = !s; $('#back').disabled = pos <= 0 && !(it && it.k === 's' && ptN > 0);
   const a = scene && view === 'games' && (scene.kind === 'sort' ? (scene.i >= scene.items.length ? '' : scene.locked >= 0 ? 'Next one' : 'Lock it in') : scene.kind === 'weight' && !scene.off ? 'Drop the weight' : '');
   $('#act').hidden = !a; $('#act').textContent = a || '';
 }
 function push() {
-  bc.postMessage({ t: 'state', S: { seats: P.seats, showSeats: P.showSeats, frame: P.frame, me: P.me, size: P.size, stay: P.stay, sound: P.sound, star, scene, view, teach: { title: pts().title, pts: pts().pts, n: ptN } } });
+  bc.postMessage({ t: 'state', S: { seats: P.seats, showSeats: P.showSeats, frame: P.frame, me: P.me, size: P.size, stay: P.stay, sound: P.sound, star, scene, view, teach: slide ? { id: deck().indexOf(slide), title: slide.t, pts: slide.p, n: ptN, img: slide.img || '' } : { id: -1, title: '', pts: [], n: 0, img: '' } } });
   labels();
   $('#live').textContent = scene ? ({ poll: 'Poll', lights: 'Signal lights', wheel: 'Spinner wheel', breath: 'Breath Ladder', five: 'Win the 5 seconds', words: 'Word wall', board: 'Board time', fast: 'First to type it', ask: 'Big question', sort: 'Sort it', weight: 'The weight' }[scene.kind]) : 'nothing';
+  if (view !== 'games') $('#live').textContent = slide && slide.t ? 'Slide: ' + slide.t : 'you';
   $('#size').textContent = 'Card: ' + P.size;
 }
 function start(s) { votes = new Map(); star = null; view = 'games'; scene = { id: ++n, answered: [], ...s }; tally(); push(); }
@@ -293,14 +372,36 @@ $('#snext').onclick = () => {
 $('#act').onclick = () => $(scene.kind === 'sort' ? '#snext' : '#toff').click();
 $('#next').onclick = next;
 document.querySelectorAll('#views button').forEach(b => b.onclick = () => goView(b.dataset.v));
-addEventListener('keydown', e => { if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches('textarea,select,input:not([type=checkbox])')) return; if (KEYS[e.key] || e.key === 'n') { e.preventDefault(); key(e.key); } });
-$('#ptt').oninput = $('#ptl').oninput = () => { P.pts = { ...P.pts, [P.tab]: { title: $('#ptt').value, pts: lines('#ptl').slice(0, 6) } }; save(); push(); };
+addEventListener('keydown', e => { if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches('textarea,select,input:not([type=checkbox])')) return; if (KEYS[e.key] || /^(n|b|PageDown|PageUp)$/.test(e.key)) { e.preventDefault(); key(e.key); } });
+$('#back').onclick = back;
+$('#edit').onclick = () => { editing = !editing; open = -1; drawRun(); };
+$('#undo').onclick = () => { const was = undo; undo = null; P.decks = { ...P.decks, [P.tab]: was }; rewind(); save(); drawRun(); push(); };
+$('#addS').onclick = () => change(d => { const i = pos + 1; d.splice(i, 0, { k: 's', v: 'left', t: 'New slide', p: [] }); open = pos = i; slide = d[i]; ptN = 0; view = 'left'; });
+$('#addG').append(new Option('Add a game…', '')); FRESH.forEach((g, i) => $('#addG').append(new Option(label(g), i)));
+$('#addG').onchange = () => { const v = $('#addG').value; $('#addG').value = ''; if (v !== '') change(d => { d.splice(pos + 1, 0, copy(FRESH[v])); open = pos + 1; }); };
+$('#orig').onclick = () => { undo = copy(deck()); P.decks = { ...P.decks, [P.tab]: copy(ORIGINAL[P.tab]) }; rewind(); save(); drawRun(); push(); };
+$('#pick').onchange = () => { addPic($('#pick').files[0], picking); $('#pick').value = ''; };
+addEventListener('paste', e => { const it = editing && deck()[open], f = [...(e.clipboardData ? e.clipboardData.files : [])].find(x => x.type.startsWith('image/')); if (it && it.k === 's' && f) { e.preventDefault(); addPic(f, it); } });
+$('#exp').onclick = () => {
+  const use = {}; Object.values(P.decks).flat().forEach(i => { if (i.img && imgs[i.img]) use[i.img] = imgs[i.img]; });
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ baselineHQ: 1, decks: P.decks, imgs: use })], { type: 'application/json' })); a.download = 'Baseline-HQ-Sessions.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+$('#impb').onclick = () => $('#imp').click();
+$('#imp').onchange = async () => {
+  try {
+    const d = JSON.parse(await $('#imp').files[0].text()); if (!d.baselineHQ) throw 0; const good = {};
+    for (const t in NAMES) if (Array.isArray(d.decks[t])) good[t] = d.decks[t].filter(i => i && (i.k === 's' ? typeof i.t === 'string' && Array.isArray(i.p) && VIEW[i.v] : i.k === 'g' && Object.hasOwn(A, i.f) && Array.isArray(i.a)));
+    for (const id in d.imgs || {}) if (/^data:image\/(jpeg|png|webp);/.test(d.imgs[id])) await putImg(id, d.imgs[id]);
+    P.decks = { ...P.decks, ...good }; rewind(); undo = null; save(); push(); $('#impmsg').textContent = `Loaded sessions ${Object.keys(good).join(', ')}.`;
+  } catch (_) { $('#impmsg').textContent = "That file isn't a Baseline HQ sessions file."; }
+  $('#imp').value = '';
+};
 $('#toff').onclick = () => { if (scene && scene.kind === 'weight') { scene.off = true; push(); } };
 function drawT() { $('#tl').replaceChildren(...(scene && scene.load ? scene.load.map(p => { const b = el('button', 'sm', p.t + ' ✕'); b.title = 'Take this off'; b.onclick = () => { scene.load = scene.load.filter(x => x !== p); push(); drawT(); }; return b; }) : [])); }
 function alertLine(t) { $('#live').textContent = t; }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => GO[b.dataset.go]());
 $('#fgo').onclick = () => { if (!scene || scene.kind !== 'fast') GO.fast(); scene.live = true; scene.word = $('#fs').checked ? $('#fw').value : 'Go!'; push(); };
-$('#clear').onclick = () => { scene = null; star = null; ptN = 0; bc.postMessage({ t: 'wipe' }); push(); drawRun(); };
+$('#clear').onclick = () => { scene = null; star = null; bc.postMessage({ t: 'wipe' }); push(); drawRun(); };
 $('#reveal').onclick = () => { if (scene && 'reveal' in scene) { scene.reveal = !scene.reveal; push(); } };
 $('#size').onclick = () => { P.size = P.size === 'big' ? 'side' : 'big'; save(); push(); };
 $('#conf').onclick = () => bc.postMessage({ t: 'confetti' });
@@ -421,11 +522,11 @@ function demoTick() {
 const remember = v => { try { PRACTICE && sessionStorage.setItem('core4demo', v); } catch (_) {} };
 $('#demo').onclick = () => {
   remember(dt ? '' : '1');
-  if (dt) { clearInterval(dt); dt = null; P.seats = realSeats; realSeats = null; queue = []; scene = null; star = null; used.clear(); ranSteps.clear(); nowStep = -1; ptN = 0; drawRun(); bc.postMessage({ t: 'wipe' }); $('#demo').textContent = 'Start pretend team'; }
+  if (dt) { clearInterval(dt); dt = null; P.seats = realSeats; realSeats = null; queue = []; scene = null; star = null; used.clear(); rewind(); view = 'games'; drawRun(); bc.postMessage({ t: 'wipe' }); $('#demo').textContent = 'Start pretend team'; }
   else { realSeats = P.seats; P.seats = TEAM.map(x => ({ name: x, cam: false })); used.clear(); dt = setInterval(demoTick, 700); $('#demo').textContent = 'Stop pretend team'; }
   drawQ(); roster(); push();
 };
-drawTabs(); roster(); push(); if (P.sess) connect();
+drawTabs(); roster(); push(); loadImgs(); if (P.sess) connect();
 try { if (PRACTICE && sessionStorage.getItem('core4demo')) $('#demo').click(); } catch (_) {} /* a refresh keeps the pretend team going */
 </script>
 </body>

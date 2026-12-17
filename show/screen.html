@@ -32,14 +32,26 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 #me video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 #me button{margin-top:14px;font:700 26px 'Public Sans',Arial,sans-serif;background:var(--gold);color:var(--navy);border:0;border-radius:14px;padding:12px 22px;cursor:pointer}
 #me .ph{border-radius:inherit!important;align-content:center}
-#root:not(.v-games) #me b{font-size:38px;padding:8px 34px;bottom:22px}
+.v-left #me b,.v-right #me b,.v-solo #me b{font-size:38px;padding:8px 34px;bottom:22px}
 #root:not(.v-games) #stage,#root:not(.v-games) #seats,#root:not(.v-games) #mid{visibility:hidden}
 /* teaching points beside Kris */
 #teach{position:absolute;top:60px;width:940px;height:960px;display:none;flex-direction:column;justify-content:center;gap:24px}
 .v-left #teach{display:flex;left:940px}.v-right #teach{display:flex;left:40px}
 #teach h1{font-size:74px;color:var(--gold);margin-bottom:12px;text-wrap:balance}
-#teach .pt{font-size:46px;font-weight:800;line-height:1.18;background:var(--navy2);border-radius:22px;padding:26px 36px;transition:background .3s,color .3s;animation:slide .45s cubic-bezier(.3,1.3,.5,1) both}
-#teach .pt:last-child{background:var(--cream);color:var(--navy)}
+#teach .pt{font-size:46px;font-weight:800;line-height:1.18;background:var(--navy2);border-radius:22px;padding:26px 36px;transition:background .3s,color .3s}
+#teach.tight h1{font-size:60px;margin:0}#teach.tight{gap:14px}#teach.tight .pt{font-size:34px;padding:15px 26px;border-radius:16px}
+#teach .pt.new{background:var(--cream);color:var(--navy);animation:slide .45s cubic-bezier(.3,1.3,.5,1) both}
+#teach img{display:block;width:100%;flex:1 1 0;min-height:0;object-fit:cover;border-radius:26px;animation:fadein .5s both}
+.v-solo #teach{display:block;z-index:21;top:auto;bottom:130px;left:70px;width:1780px;height:auto}
+.v-solo #teach h1{display:inline-block;font-size:92px;margin:0;background:var(--navy);border-radius:24px;padding:16px 42px 20px}
+.v-solo #teach .pt,.v-solo #teach img{display:none}
+.v-pic #teach{display:block;inset:0;width:auto;height:auto;z-index:15;-webkit-mask:radial-gradient(circle 160px at 187px 893px,transparent 159px,#000 160px);mask:radial-gradient(circle 160px at 187px 893px,transparent 159px,#000 160px)}
+.v-pic #teach img{position:absolute;inset:0;height:100%;border-radius:0}
+.v-pic #teach .txt{position:absolute;left:400px;right:70px;bottom:56px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.v-pic #teach h1{font-size:84px;margin:0;background:var(--navy);border-radius:22px;padding:12px 36px 16px}
+.v-pic #teach .pt{font-size:38px;padding:14px 30px;background:var(--navy);border-radius:18px}.v-pic #teach .pt.new{background:var(--cream)}
+.txt{display:contents}
+@keyframes fadein{from{opacity:0}}
 @keyframes slide{from{transform:translateX(120px);opacity:0}to{transform:none;opacity:1}}
 /* empty seat: the wordmark */
 .seat .logo{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;background:var(--navy);font:700 30px/1.15 Oswald,Impact,sans-serif;letter-spacing:3px}
@@ -50,7 +62,7 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 #me .ph,#mid .ph{font-weight:700;color:#fff}
 #me .ph{position:absolute;inset:0;display:none;place-items:center;text-align:center;font-size:30px;padding:40px;background:#41597F;border-radius:50%}
 #me b{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--gold);color:var(--navy);font:700 26px Oswald,Impact,sans-serif;border-radius:20px;padding:4px 24px;white-space:nowrap}
-#mid{position:absolute;left:300px;top:48px;width:1320px;height:742px;display:none;place-items:center;text-align:center;align-content:center;gap:20px}
+#mid{position:absolute;left:300px;top:48px;width:1320px;height:800px;display:none;place-items:center;text-align:center;align-content:center;gap:20px}
 #mid .ph{font-size:46px}#mid p{font-size:34px;font-weight:700;background:var(--navy);border-radius:16px;padding:14px 30px}
 .practice #mid{display:grid}.practice #me .ph{display:grid}
 /* thought bubbles */
@@ -67,7 +79,7 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 @keyframes gone{to{transform:scale(.6);opacity:0}}
 /* the card in the middle */
-#stage{position:absolute;left:300px;top:48px;width:1320px;height:742px;transform-origin:100% 100%;transition:transform .45s cubic-bezier(.3,1,.4,1);z-index:10}
+#stage{position:absolute;left:300px;top:48px;width:1320px;height:800px;transform-origin:100% 100%;transition:transform .45s cubic-bezier(.3,1,.4,1);z-index:10}
 #stage.side{transform:scale(.56)}
 #card{position:absolute;inset:0;background:var(--navy);border:5px solid var(--gold);border-radius:26px;padding:38px 52px;display:flex;flex-direction:column;animation:rise .45s cubic-bezier(.3,1.2,.5,1) both}
 @keyframes rise{from{transform:translateY(60px) scale(.94);opacity:0}to{transform:none;opacity:1}}
@@ -153,7 +165,7 @@ h1,h2,.hd{font-family:Oswald,Impact,'Arial Narrow',sans-serif;font-weight:700;li
 </head>
 <body>
 <div id="root"><svg id="frame" viewBox="0 0 1920 1080"></svg><div id="mid"><div class="ph">Your slides go here</div><p id="tip"></p></div><div id="seats"></div><div id="stage"></div><div id="me"><div class="ph">Your camera goes here<button id="trycam">Try my camera</button></div><b>Coach Kris</b></div><div id="teach"></div><div id="fx"></div></div>
-<script src="common.js?v=4"></script>
+<script src="common.js?v=5"></script>
 <script>
 const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -171,17 +183,18 @@ const bc = new BroadcastChannel(CH);
 bc.onmessage = e => {
   const m = e.data;
   if (m.t === 'state') { S = m.S; render(); }
+  if (m.t === 'img') { pics[m.id] = m.data; if (S) teach(); }
   if (m.t === 'bubble') bubble(m.name, m.text);
   if (m.t === 'emoji') emoji(m.text);
   if (m.t === 'confetti') confetti();
   if (m.t === 'wipe') $('#fx').replaceChildren();
 };
 bc.postMessage({ t: 'hello' });
-addEventListener('keydown', e => { if (KEYS[e.key] || e.key === 'n') { e.preventDefault(); bc.postMessage({ t: 'key', k: e.key }); } });
+addEventListener('keydown', e => { if (KEYS[e.key] || /^(n|b|PageDown|PageUp)$/.test(e.key)) { e.preventDefault(); bc.postMessage({ t: 'key', k: e.key }); } });
 /* inside OBS: our buttons change the OBS scene, and OBS hotkeys change our view */
 let view = null;
-function sceneTo(v) { if (view && v !== view && window.obsstudio && obsstudio.setCurrentScene) obsstudio.setCurrentScene(VIEW[v].scene); view = v; }
-addEventListener('obsSceneChanged', e => { const v = Object.keys(VIEW).find(k => VIEW[k].scene === e.detail.name); if (v && v !== view) { view = v; bc.postMessage({ t: 'view', v }); } });
+function sceneTo(v) { if (view && VIEW[v].scene !== VIEW[view].scene && window.obsstudio && obsstudio.setCurrentScene) obsstudio.setCurrentScene(VIEW[v].scene); view = v; }
+addEventListener('obsSceneChanged', e => { const v = Object.keys(VIEW).find(k => VIEW[k].scene === e.detail.name); if (v && view && VIEW[view].scene === e.detail.name) return; if (v && v !== view) { view = v; bc.postMessage({ t: 'view', v }); } });
 const here = () => S.seats.filter(x => !x.off).length;
 
 /* ---------- sound (only heard if OBS audio is routed) ---------- */
@@ -235,12 +248,20 @@ function render() {
   }
   if (upd) upd(sc);
 }
-let shownPts = '';
+const pics = {}; let last = {};
 function teach() {
-  const T = S.teach, t = $('#teach'), key = S.view + T.title + T.pts.slice(0, T.n).join('|'); if (key === shownPts) return;
-  const more = t.children.length === T.n && key.length > shownPts.length && shownPts.startsWith(S.view + T.title) && T.n > 0; shownPts = key;
-  if (more) { t.append(el('div', 'pt', T.pts[T.n - 1])); beep(560); return; }
-  t.replaceChildren(el('h1', '', T.title), ...T.pts.slice(0, T.n).map(x => { const p = el('div', 'pt', x); return p; }));
+  const T = S.teach, t = $('#teach'), base = JSON.stringify([S.view, T.id, T.title, T.pts, T.img, !!pics[T.img]]);
+  if (T.img && !pics[T.img]) bc.postMessage({ t: 'need', id: T.img });
+  if (base === last.base && T.n === last.n) return;
+  const fresh = base !== last.base, up = !fresh && T.n > last.n; last = { base, n: T.n };
+  if (fresh) {
+    t.className = (T.img && T.pts.length) || T.pts.length > 5 || T.pts.join('').length > 230 ? 'tight' : '';
+    const x = el('div', 'txt'); if (T.title) x.append(el('h1', '', T.title));
+    T.pts.forEach(p => x.append(el('div', 'pt', p)));
+    t.replaceChildren(); if (T.img && pics[T.img]) { const im = el('img'); im.src = pics[T.img]; im.alt = ''; t.append(im); } t.append(x);
+  }
+  t.querySelectorAll('.pt').forEach((p, i) => { p.style.display = i < T.n ? '' : 'none'; p.classList.toggle('new', i === T.n - 1); });
+  if (up) beep(560);
 }
 const inCount = sc => sc.answered.length ? `${sc.answered.length}${here() >= sc.answered.length ? ' of ' + here() : ''} in` : 'Waiting for the first one…';
 
