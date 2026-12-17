@@ -30,24 +30,39 @@ small{color:var(--dim);display:block;margin:4px 0}
 #tabs{display:grid;grid-template-columns:repeat(7,auto);gap:5px;margin-top:10px}#tabs button{padding:8px 4px}
 #run{margin-top:8px;display:grid;gap:6px}#run button{text-align:left;display:flex;gap:10px;align-items:center;min-height:46px;font-size:15px}
 #run button.did{color:var(--dim)}#run button.did::after{content:'✓';margin-left:auto}#run button.now{background:var(--gold);color:var(--navy)}#run button.now::after{content:'on now'}
-#help{min-height:0}#run .row{display:flex;gap:5px}#run .row>button:first-child{flex:1}#run .sm{min-height:46px;padding:4px 10px}#run button.v::before{content:'Video'!important}#run button.game::before{content:'Game';font-size:12px;background:var(--navy);color:var(--cream);border-radius:6px;padding:2px 7px;flex:none}
+#help{min-height:0}#run .row{display:flex;gap:5px}#run .row>button:not(.sm){flex:1}#run .sm{min-height:46px;padding:4px 10px}#run button.v::before{content:'Video'!important}#run button.game::before{content:'Game';font-size:12px;background:var(--navy);color:var(--cream);border-radius:6px;padding:2px 7px;flex:none}
 .ed{background:var(--p);border:2px solid var(--gold);border-radius:10px;padding:8px 12px 10px}.ed img{display:block;max-width:100%;max-height:150px;border-radius:8px;margin:6px 0}
-#next{flex:1 1 100%;min-height:66px;text-align:left;padding:8px 16px}#next b{display:block;font-size:20px;line-height:1.1}#next span{font-size:15px}#next:disabled{opacity:.55}
+#back{min-height:66px}#next{flex:1 1 200px;min-width:0;min-height:66px;text-align:left;padding:8px 16px}#next b{display:block;font-size:20px;line-height:1.1}#next span{font-size:15px}#next:disabled{opacity:.55}
 #note{background:var(--cream);color:#0A1F3D;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:15px;white-space:pre-wrap;max-height:130px;overflow:auto}
 .sz{display:flex;gap:6px;align-items:center;margin-top:5px}.sz span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.live #tabs,body.live #deckbar,body.live #run,body.live details,body.live #holdl{display:none!important}
+body:not(.live) #jumpbox{display:none}body:not(.live) #chat.quiet #queue,body:not(.live) #chat.quiet>.r{display:none}
+#jump{width:100%}#chat{margin-top:6px}#qn{flex:1;font-size:16px}
+#queue .q{align-items:center;padding:5px 6px 5px 12px;font-size:16px;line-height:1.25;background:var(--p)}#queue .q button{min-height:42px;min-width:56px}
+#queue .q b{color:var(--gold)}#queue .q:first-child{background:#23426F}
+#chips .sm{background:var(--p)}
+#run .grab{cursor:grab;touch-action:none;min-width:40px;font-size:18px}#run .row.drag{opacity:.45}#run .row.into{box-shadow:0 -4px 0 var(--gold)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div id="top">
-  <div class="r"><span id="dot"></span><span id="conn" role="status">Chat not connected</span></div>
+  <div class="r"><span id="dot"></span><span id="conn" role="status">Chat not connected</span><button class="sm" id="mode" style="margin-left:auto">Go live</button></div>
   <div id="views"><button data-v="left">← Left</button><button data-v="games">↑ Games</button><button data-v="team">↓ Team</button><button data-v="solo">Just me</button><button data-v="right">Right →</button></div>
-  <div class="r"><button class="go" id="next"><b>Next</b><span></span></button><button id="back">Back</button><button id="act" hidden></button></div>
+  <div class="r"><button id="back">Back</button><button class="go" id="next"><b>Next</b><span></span></button><button id="act" hidden></button></div>
   <div id="note" hidden></div>
   <div class="r" id="vids" hidden><button class="go" id="vplay">Pause</button><button id="vre">From the start</button><button id="vfull">Full screen</button></div>
   <div class="r"><button class="stop" id="clear">Clear screen</button><button id="reveal">Show / hide results</button><button id="size">Card: big</button><button data-p="confetti">Confetti</button><button data-p="fireworks">Fireworks</button><button data-p="play" id="pplay">Home run</button></div>
   <div>On screen: <span id="live">nothing</span></div>
 </div>
+
+<div id="jumpbox" class="r"><select id="jump" aria-label="Jump to a slide or game"></select></div>
+<section id="chat" aria-label="Comments from the chat">
+  <div class="r"><b id="qn" role="status">Comments</b><button class="sm" id="qclear">Skip all</button></div>
+  <div id="queue"></div>
+  <div class="r" id="chips"></div>
+  <label id="holdl"><input type="checkbox" id="hold"> Check comments before they show</label>
+</section>
 
 <div id="tabs" role="group" aria-label="Session"></div>
 
@@ -56,7 +71,7 @@ small{color:var(--dim);display:block;margin:4px 0}
   <div class="r"><button id="edit">Edit this session</button><button id="undo" hidden>Undo</button></div>
   <div id="edtools" hidden>
     <div class="r"><button class="go" id="addS">Add a slide</button><button class="go" id="addV">Add a video</button><select id="addG" aria-label="Add a game"></select></div>
-    <div class="r"><button class="sm" id="orig">Start over with the original</button></div>
+    <div class="r"><button class="sm" id="orig">Get Claude's latest version</button></div>
   </div>
 </div>
 
@@ -74,10 +89,6 @@ small{color:var(--dim);display:block;margin:4px 0}
   <div class="r"><button class="go" id="demo">Start pretend team</button></div>
 </details>
 
-<details open><summary>Comments from the chat</summary>
-  <label><input type="checkbox" id="hold"> Check comments before they show</label>
-  <div id="queue"></div><div class="r"><button class="sm" id="qclear">Clear this list</button></div>
-</details>
 
 <details class="game"><summary>Signal lights</summary>
   <label class="b" for="lq">Question</label><input type="text" id="lq" value="Where am I right now?">
@@ -104,7 +115,7 @@ small{color:var(--dim);display:block;margin:4px 0}
 <details class="game"><summary>The weight</summary>
   <label class="b" for="tq">Question</label><input type="text" id="tq" value="What are you carrying into the game?">
   <small>Each answer drops on as a 5-pound plate. No name on screen, but teammates can still see who typed it in Zoom chat. Longer answers wait under Comments.</small>
-  <div class="r"><button class="go" data-go="weight">Start</button><button id="toff">Drop the weight</button></div><div class="r" id="tl"></div>
+  <div class="r"><button class="go" data-go="weight">Start</button><button id="toff">Drop the weight</button></div>
 </details>
 
 <details class="game"><summary>Spinner wheel</summary>
@@ -125,8 +136,8 @@ small{color:var(--dim);display:block;margin:4px 0}
 <details class="game"><summary>Word wall</summary>
   <label class="b" for="wpre">Ready-made</label><select id="wpre"></select>
   <label class="b" for="wq">Question</label><input type="text" id="wq">
-  <small>Answers of four words or fewer go straight up. Tap one below to take it off.</small>
-  <div class="r"><button class="go" data-go="words">Start word wall</button></div><div class="r" id="wl"></div>
+  <small>Answers of four words or fewer go straight up. Tap one under Comments to take it off.</small>
+  <div class="r"><button class="go" data-go="words">Start word wall</button></div>
 </details>
 
 <details class="game"><summary>Board time</summary>
@@ -244,9 +255,9 @@ const FRESH = [G('lights', 'Where am I right now?'), G('words', 'Type your quest
 const BAD = /\b(f+u+c+k\w*|s+h+i+t\w*|b+i+t+c+h\w*|c+u+n+t\w*|d+i+c+k\w*|a+s+s+h+o+l+e\w*|p+u+s+s+y|f+a+g\w*|n+i+g+\w*|r+e+t+a+r+d\w*|c+o+c+k|wh+o+r+e|s+l+u+t|porn|kys)\b/i;
 
 /* ---------- saved settings ---------- */
-const DEF = { seats: [], showSeats: true, me: true, frame: true, size: 'big', hold: true, auto: true, stay: 9, sound: false, sess: '', ign: 'Core 4 Chat', tab: '1', pts: {}, decks: {}, looks: { 1: 'navy', 2: 'teal', 3: 'blue', 4: 'purple', 5: 'gold' }, ver: 0, sport: 'baseball', cheer: true, party1: true };
+const DEF = { seats: [], showSeats: true, me: true, frame: true, size: 'big', hold: true, auto: true, stay: 9, sound: false, sess: '', ign: 'Core 4 Chat', live: false, tab: '1', pts: {}, decks: {}, looks: { 1: 'navy', 2: 'teal', 3: 'blue', 4: 'purple', 5: 'gold' }, ver: 0, sport: 'baseball', cheer: true, party1: true };
 let view = 'games', ptN = 0, pos = -1, slide = null, done = new Set(), editing = false, open = -1, undo = null;
-const imgs = {}; let lastS = '1', vplaying = false, vmsg = '';
+const imgs = {}; let chipFor = null; let lastS = '1', vplaying = false, vmsg = '';
 let P = DEF; try { P = { ...DEF, ...JSON.parse(localStorage.getItem('core4show') || '{}') }; } catch (_) {}
 const save = () => { try { localStorage.setItem('core4show', JSON.stringify(realSeats ? { ...P, seats: realSeats } : P)); } catch (_) {} };
 let scene = null, votes = new Map(), star = null, queue = [], used = new Set(), realSeats = null, n = Date.now();
@@ -293,12 +304,18 @@ function drawTabs() {
   document.querySelector('.demo').hidden = !PRACTICE && P.tab !== 'Setup'; $('#deckbar').hidden = !s;
   drawRun();
 }
+function drawMode() {
+  const on = P.live && !!NAMES[P.tab]; document.body.classList.toggle('live', on); $('#mode').textContent = on ? 'Back to building' : `Go live${NAMES[P.tab] ? ': Session ' + P.tab : ''}`; $('#mode').classList.toggle('go', !on); $('#mode').hidden = !NAMES[P.tab];
+}
+function drawJump() { if (!NAMES[P.tab]) return; $('#jump').replaceChildren(new Option('Jump to…', ''), ...deck().map((it, i) => new Option(`${i === pos ? '▶ ' : done.has(i) ? '✓ ' : ''}${i + 1}. ${label(it)}`, i))); }
 function drawRun() {
+  drawMode(); drawJump();
   $('#edit').textContent = editing ? 'Done editing' : 'Edit this session'; $('#edtools').hidden = !editing; $('#undo').hidden = !undo;
   if (!NAMES[P.tab]) return $('#run').replaceChildren();
   const out = [el('b', '', `Session ${P.tab} · ${NAMES[P.tab]}`)];
   deck().forEach((it, i) => {
     const row = el('div', 'row'), b = el('button', (it.k === 'g' ? 'game ' : it.k === 'v' ? 'game v ' : '') + (i === pos ? 'now' : done.has(i) ? 'did' : ''), `${i + 1}. ${label(it)}`); b.onclick = () => goTo(i); row.append(b);
+    if (editing) { const h = el('button', 'sm grab', '☰'); h.setAttribute('aria-label', 'Drag to move'); h.onpointerdown = e => dragRow(e, i, row); row.prepend(h); }
     if (editing) [['Edit', 'Edit', () => { open = open === i ? -1 : i; goTo(i, true); }], ['↑', 'Move up', () => move(i, -1)], ['↓', 'Move down', () => move(i, 1)], ['✕', 'Delete', () => change(d => { d.splice(i, 1); open = -1; if (pos >= i) pos--; })]].forEach(([t, a, f]) => { const x = el('button', 'sm', t); x.setAttribute('aria-label', a); x.onclick = f; row.append(x); });
     out.push(row); if (editing && open === i) out.push(editor(it));
   });
@@ -306,8 +323,15 @@ function drawRun() {
 }
 function change(f) { undo = copy(deck()); f(deck()); save(); drawRun(); push(); }
 function move(i, by) { const j = i + by; if (j < 0 || j >= deck().length) return; change(d => { [d[i], d[j]] = [d[j], d[i]]; pos = pos === i ? j : pos === j ? i : pos; open = open === i ? j : open === j ? i : open; }); }
+function dragRow(e, from, row) {
+  e.preventDefault(); const h = e.currentTarget, rows = [...$('#run').querySelectorAll('.row')]; let to = from, y = e.clientY; h.setPointerCapture(e.pointerId); row.classList.add('drag');
+  const spot = () => { to = rows.length; for (let i = 0; i < rows.length; i++) { const r = rows[i].getBoundingClientRect(); if (y < r.top + r.height / 2) { to = i; break; } } rows.forEach((r, i) => r.classList.toggle('into', i === to)); };
+  const edge = setInterval(() => { const top = $('#top').getBoundingClientRect().bottom; if (y < top + 50) scrollBy(0, -9); else if (y > innerHeight - 50) scrollBy(0, 9); spot(); }, 16);
+  h.onpointermove = m => { y = m.clientY; spot(); };
+  h.onpointerup = h.onpointercancel = u => { clearInterval(edge); h.onpointermove = h.onpointerup = h.onpointercancel = null; if (to > from) to--; if (u.type === 'pointerup' && to !== from) change(d => { const cur = d[pos], it = d.splice(from, 1)[0]; d.splice(to, 0, it); pos = cur ? d.indexOf(cur) : -1; open = -1; done.clear(); }); else drawRun(); };
+}
 function editor(it) {
-  const d = el('div', 'ed'), field = (name, val, big, f) => { const l = el('label', 'b', name), x = el(big ? 'textarea' : 'input'); if (!big) x.type = 'text'; x.value = val; x.oninput = () => { f(x.value); save(); const r = $('#run').querySelectorAll('.row')[deck().indexOf(it)]; r.firstChild.textContent = `${deck().indexOf(it) + 1}. ${label(it)}`; push(); }; l.append(x); d.append(l); };
+  const d = el('div', 'ed'), field = (name, val, big, f) => { const l = el('label', 'b', name), x = el(big ? 'textarea' : 'input'); if (!big) x.type = 'text'; x.value = val; x.oninput = () => { f(x.value); save(); const r = $('#run').querySelectorAll('.row')[deck().indexOf(it)]; r.querySelector('button:not(.sm)').textContent = `${deck().indexOf(it) + 1}. ${label(it)}`; push(); }; l.append(x); d.append(l); };
   const ls = v => v.split('\n').map(x => x.trim()).filter(Boolean);
   if (it.k === 'v') {
     const t2 = x => x ? `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, '0')}` : '', st = el('small'), chk = () => { st.textContent = it.u ? 'Got the link. Press Play it to check the clip.' : 'Paste the link from YouTube.'; };
@@ -368,6 +392,7 @@ function push() {
   $('#live').textContent = scene ? ({ poll: 'Poll', lights: 'Signal lights', wheel: 'Spinner wheel', breath: 'Breath Ladder', five: 'Win the 5 seconds', words: 'Word wall', board: 'Board time', fast: 'First to type it', ask: 'Big question', sort: 'Sort it', weight: 'The weight', engine: 'Identity Engine', video: 'Video' }[scene.kind]) : 'nothing';
   if (view !== 'games') $('#live').textContent = slide && slide.t ? 'Slide: ' + slide.t : 'you';
   $('#size').textContent = 'Card: ' + P.size;
+  if (chipFor !== (scene && scene.id)) { chipFor = scene && scene.id; $('#chips').replaceChildren(); }
 }
 function start(s) { votes = new Map(); star = null; view = 'games'; scene = { id: ++n, answered: [], ...s }; tally(); push(); }
 
@@ -412,6 +437,8 @@ $('#next').onclick = next;
 document.querySelectorAll('#views button').forEach(b => b.onclick = () => goView(b.dataset.v));
 addEventListener('keydown', e => { if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches('textarea,select,input:not([type=checkbox])')) return; if (KEYS[e.key] || HQKEY.test(e.key)) { e.preventDefault(); key(e.key); } });
 $('#back').onclick = back;
+$('#mode').onclick = () => { P.live = !P.live; editing = false; open = -1; save(); drawRun(); scrollTo(0, 0); };
+$('#jump').onchange = () => { const v = $('#jump').value; if (v !== '') goTo(+v); $('#jump').blur(); };
 $('#edit').onclick = () => { editing = !editing; open = -1; drawRun(); };
 $('#undo').onclick = () => { const was = undo; undo = null; P.decks = { ...P.decks, [P.tab]: was }; rewind(); save(); drawRun(); push(); };
 $('#addS').onclick = () => change(d => { const i = pos + 1; d.splice(i, 0, { k: 's', v: 'left', t: 'New slide', p: [] }); open = pos = i; slide = d[i]; ptN = 0; view = 'left'; });
@@ -437,7 +464,7 @@ $('#imp').onchange = async () => {
   $('#imp').value = '';
 };
 $('#toff').onclick = () => { if (scene && scene.kind === 'weight') { scene.off = true; push(); } };
-function drawT() { $('#tl').replaceChildren(...(scene && scene.load ? scene.load.map(p => { const b = el('button', 'sm', p.t + ' ✕'); b.title = 'Take this off'; b.onclick = () => { scene.load = scene.load.filter(x => x !== p); push(); drawT(); }; return b; }) : [])); }
+function drawT() { if (!scene || !scene.load) return; $('#chips').replaceChildren(...(scene && scene.load ? scene.load.map(p => { const b = el('button', 'sm', p.t + ' ✕'); b.title = 'Take this off'; b.onclick = () => { scene.load = scene.load.filter(x => x !== p); push(); drawT(); }; return b; }) : [])); }
 function alertLine(t) { $('#live').textContent = t; }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => GO[b.dataset.go]());
 $('#fgo').onclick = () => { if (!scene || scene.kind !== 'fast') GO.fast(); scene.live = true; scene.word = $('#fs').checked ? $('#fw').value : 'Go!'; push(); };
@@ -500,9 +527,10 @@ function showItem(i) {
   else bc.postMessage({ t: 'bubble', name: i.name, text: i.text });
 }
 function drawQ() {
+  $('#qn').textContent = queue.length ? `${queue.length} ${queue.length === 1 ? 'comment' : 'comments'} waiting` : 'No comments waiting'; $('#qclear').hidden = !queue.length; $('#chat').classList.toggle('quiet', !queue.length);
   $('#queue').replaceChildren(...queue.map(i => { const d = el('div', 'q' + (i.flag ? ' flag' : '')), s = el('span'); s.append(el('b', '', i.name + ': '), i.text); const a = el('button', 'sm go', 'Show'), x = el('button', 'sm', 'Skip'); const rm = () => { queue = queue.filter(k => k !== i); drawQ(); }; a.onclick = () => { showItem(i); rm(); }; x.onclick = rm; d.append(s, a, x); return d; }));
 }
-function drawW() { $('#wl').replaceChildren(...(scene && scene.words ? Object.keys(scene.words).map(w => { const b = el('button', 'sm', w + ' ✕'); b.title = 'Take this off the wall'; b.onclick = () => { delete scene.words[w]; tally(); push(); drawW(); }; return b; }) : [])); }
+function drawW() { if (!scene || !scene.words || scene.kind !== 'words') return; $('#chips').replaceChildren(...(scene && scene.words ? Object.keys(scene.words).map(w => { const b = el('button', 'sm', w + ' ✕'); b.title = 'Take this off the wall'; b.onclick = () => { delete scene.words[w]; tally(); push(); drawW(); }; return b; }) : [])); }
 $('#qclear').onclick = () => { queue = []; drawQ(); };
 
 /* ---------- athletes ---------- */
@@ -571,7 +599,7 @@ $('#demo').onclick = () => {
   else { realSeats = P.seats; P.seats = TEAM.map(x => ({ name: x, cam: false })); used.clear(); dt = setInterval(demoTick, 700); $('#demo').textContent = 'Stop pretend team'; }
   drawQ(); roster(); push();
 };
-drawTabs(); roster(); push(); loadImgs(); if (P.sess) connect();
+drawTabs(); roster(); drawQ(); push(); loadImgs(); if (P.sess) connect();
 try { if (PRACTICE && sessionStorage.getItem('core4demo')) $('#demo').click(); } catch (_) {} /* a refresh keeps the pretend team going */
 </script>
 </body>
