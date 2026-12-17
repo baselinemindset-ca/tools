@@ -98,6 +98,7 @@ html,body{margin:0;background:#F5F2EE}
 var ROSTER = [];
 var COACH_EMAIL = "coachkrismpm7@gmail.com";
 var CHECKIN = "https://tally.so/r/kbAKpR";
+var TEAM_CODES = ["royals"]; /* players type this once to unlock (not case-sensitive) */
 
 var CATS = [
  {k:"sleep",n:"Sleep",c:"#6A3FA0"},
@@ -211,8 +212,22 @@ function header(sub){ return '<div class="hd"><div class="wm"><b>BASELINE</b><i>
   (DEMO?'<div class="ex">EXAMPLE WEEK · Marcus, 16 · look only, nothing saves</div>':''); }
 
 var palX=0, lastTap={i:-1,t:0}, erasing=false;
+function vLock(){
+  var h=header("For Coach Kris's players")+'<div class="pad"><h2>Enter your team code</h2>'+
+    '<p>The 168 is for players on my teams. Your coach gave you the code.</p>'+
+    '<input type="text" id="code" placeholder="Team code" autocapitalize="off" autocomplete="off">'+
+    '<p class="warn" id="bad" style="display:none;margin-top:8px">That code didn\'t match. Check with Coach Kris.</p>'+
+    '<button class="btn" id="unl">Unlock</button>'+
+    '<p class="muted">You only need to do this once on this phone.</p>'+
+    '<a class="lnk" href="https://tally.so/r/Vpj4KE" target="_top">Not on the team? Ask Coach Kris about it ›</a></div>';
+  root.innerHTML=h;
+  var go=function(){ var v=root.querySelector('#code').value.trim().toLowerCase(); if(TEAM_CODES.indexOf(v)>=0){ S.unlocked=1; save(); render(); top(); } else root.querySelector('#bad').style.display=''; };
+  root.querySelector('#unl').onclick=go;
+  root.querySelector('#code').onkeydown=function(e){ if(e.key==='Enter') go(); };
+}
 function render(){
   rebuild();
+  if(!S.unlocked) return vLock();
   var pl=root.querySelector('.pal'); if(pl) palX=pl.scrollLeft;
   if(!DEMO){ S.view=view; S.day=day; save(); }
   if(view==="name") return vName();
