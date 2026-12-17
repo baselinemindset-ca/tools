@@ -226,7 +226,7 @@ function vName(){
     '<p class="muted" style="margin-top:12px">Not on the list? Type your name:</p>'; }
   h+='<input type="text" id="nm" placeholder="First and last name" value="'+esc(ROSTER.indexOf(S.name)<0&&S.name?S.name:"")+'"><button class="btn" id="go">Next</button>';
   h+='<p class="muted">Everything saves on this phone as you go. No sign-in.</p>';
-  h+='<button class="lnk" id="exl">First time? See an example week ›</button></div>';
+  h+='<button class="btn gold" id="exl">See an example week first</button></div>';
   root.innerHTML=h;
   root.querySelectorAll(".names button").forEach(function(b){b.onclick=function(){S.name=b.dataset.n;view="period";render();};});
   root.querySelector("#go").onclick=function(){var v=root.querySelector("#nm").value.trim(); if(!v&&!S.name) return; if(v) S.name=v; view="period"; render();};
@@ -328,18 +328,21 @@ function vGym(){
     h+='<div class="card"><b>Gym:</b> '+esc(r.gymName)+'<br><b>Gym days:</b> '+r.gymDays.map(function(d){return DAYS[d];}).join(", ")+'</div>'+
        '<p class="muted">Players type their gym and tap the days they go.</p>';
   } else {
-    h+='<p>Where do you work out on your own, and which days?</p>'+
+    h+='<p><b>Required:</b> where do you work out on your own, and which days? Write the gym\'s name and area (for example: GoodLife, Sandalwood Pkwy) or Home.</p>'+
     '<input type="text" id="gn" placeholder="Gym name (or Home)" value="'+esc(r.gymName)+'">'+
     '<p class="muted" style="margin:14px 0 6px">Gym days:</p><div style="display:flex;flex-wrap:wrap;gap:6px">'+
     DAYS.map(function(d,i){return '<button class="chip'+(r.gymDays.indexOf(i)>=0?' on':'')+'" data-d="'+i+'" style="flex:1;min-width:60px">'+d+'</button>';}).join('')+'</div>';
     var missing=[]; for(var d=0;d<7;d++) if(filled(d)<48) missing.push(DAYS[d]);
     if(missing.length) h+='<p class="warn" style="margin-top:14px">Still blank: '+missing.join(", ")+'. Blank hours show as "Not tracked" in your report.</p>';
   }
-  h+='<button class="btn gold" id="rp" style="margin-top:16px">See '+(DEMO?'his':'my')+' 168 ›</button><button class="btn ghost" id="bk">Back to Sunday</button></div>';
+  var need=!DEMO&&(!r.gymName.trim()||!r.gymDays.length);
+  if(need) h+='<p class="warn" id="need" style="margin-top:14px">Add where you work out and tap your gym days to see your 168.</p>';
+  h+='<button class="btn gold" id="rp" style="margin-top:16px"'+(need?' disabled':'')+'>See '+(DEMO?'his':'my')+' 168 ›</button><button class="btn ghost" id="bk">Back to Sunday</button></div>';
   root.innerHTML=h;
   if(!DEMO){
-    root.querySelector("#gn").oninput=function(e){r.gymName=e.target.value;save();};
-    root.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){var d=+b.dataset.d, ix=r.gymDays.indexOf(d); if(ix>=0) r.gymDays.splice(ix,1); else r.gymDays.push(d); r.gymDays.sort(); save(); b.classList.toggle("on");};});
+    var chk=function(){ var bad=!r.gymName.trim()||!r.gymDays.length; root.querySelector("#rp").disabled=bad; var nd=root.querySelector("#need"); if(nd) nd.style.display=bad?'':'none'; };
+    root.querySelector("#gn").oninput=function(e){r.gymName=e.target.value;save();chk();};
+    root.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){var d=+b.dataset.d, ix=r.gymDays.indexOf(d); if(ix>=0) r.gymDays.splice(ix,1); else r.gymDays.push(d); r.gymDays.sort(); save(); b.classList.toggle("on"); chk();};});
   }
   root.querySelector("#rp").onclick=function(){view="report";render();top();};
   root.querySelector("#bk").onclick=function(){day=6;view="day";render();};
