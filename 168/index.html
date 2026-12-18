@@ -88,6 +88,49 @@ html,body{margin:0;background:#F5F2EE}
 #t168 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 #t168 .act .btn{margin:0;padding:14px 8px;font-size:14.5px}
 #t168 .gl a{display:block;padding:9px 0;border-bottom:1px solid #f0f1f4;color:#0A1F3D;font-weight:700;font-size:14px}
+#t168.wide{max-width:1120px}
+#t168 .bdbar{display:flex;gap:8px;padding:12px 16px;flex-wrap:wrap}
+#t168 .bdbar .btn{width:auto;flex:1;margin:0;min-width:150px}
+#t168 .bd{background:#fff;margin:0 16px 20px;border-radius:14px;overflow:hidden;border:1.5px solid #e1e4ea}
+#t168 .bdh{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 18px}
+#t168 .bdh .wm b{font-size:11px}
+#t168 .bdh .nm{flex:1;text-align:center}
+#t168 .bdh .nm b{display:block;font-size:24px;font-weight:900;letter-spacing:.02em}
+#t168 .bdh .nm span{font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#t168 .bdh .pr{font-size:12px;text-align:right;color:rgba(255,255,255,.8);line-height:1.4}
+#t168 .bdb{display:flex;gap:14px;padding:14px}
+#t168 .wk{flex:2.1;display:grid;grid-template-columns:44px repeat(7,1fr);grid-auto-rows:12.5px;column-gap:3px;position:relative}
+#t168 .wk .dh{grid-row:1;font-size:11.5px;font-weight:800;color:var(--navy);text-align:center;align-self:end;padding-bottom:2px}
+#t168 .wk .tm{grid-column:1;font-size:9px;font-weight:700;color:#8a92a3;text-align:right;padding-right:5px;border-top:1px solid #e6e8ee;line-height:1.2}
+#t168 .wk .rn{border-radius:3px;font-size:9px;font-weight:700;line-height:1.1;padding:2px 3px;overflow:hidden;color:#fff;border-bottom:1px solid #fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#t168 .wk .rn.dk{color:#0A1F3D}
+#t168 .sd{flex:1;min-width:250px;display:flex;flex-direction:column;gap:10px}
+#t168 .sd .bx{border:1.5px solid #e6e8ee;border-radius:10px;padding:10px 12px}
+#t168 .sd .st{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+#t168 .sd .st b{display:block;font-size:22px;font-weight:900;color:var(--navy);line-height:1.05}
+#t168 .sd .st small{font-size:10px;color:var(--mute);line-height:1.2;display:block;margin-top:2px}
+#t168 .sd .lg{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:11px}
+#t168 .sd .lg div{display:flex;align-items:center;gap:5px}
+#t168 .sd .lg i{width:10px;height:10px;border-radius:2px;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#t168 .sd .lg em{font-style:normal;margin-left:auto;font-weight:800}
+#t168 .sd h4{margin:0 0 4px;font-size:12px;color:var(--navy);letter-spacing:.06em;text-transform:uppercase}
+#t168 .sd .kd{font-size:11px;line-height:1.45;margin:0;padding-left:14px}
+#t168 .bdf{text-align:center;font-size:12px;font-style:italic;color:var(--mute);padding:0 0 12px}
+@media (max-width:760px){#t168 .bdb{flex-direction:column}#t168 .bdh .pr{display:none}}
+@media print{
+  @page{size:letter landscape;margin:7mm}
+  body *{visibility:hidden!important}
+  #t168,#t168 *{visibility:visible!important}
+  #t168{position:absolute;left:0;top:0;width:100%;max-width:none;min-height:0;padding:0;background:#fff}
+  #t168 .noprint{display:none!important}
+  #t168 .bd{margin:0;border:0;border-radius:0}
+  #t168 .bdh{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #t168 .wk{grid-auto-rows:12.2px}
+  #t168 .sd .bx.pc{flex-direction:column;align-items:stretch!important}
+  #t168 .sd .bx.pc>div:first-child{margin:0 auto}
+  #t168 .sd .lg{font-size:10px}
+}
+#t168 .sd .lg{min-width:0}
 </style>
 
 </head><body>
@@ -98,6 +141,8 @@ html,body{margin:0;background:#F5F2EE}
 var ROSTER = [];
 var COACH_EMAIL = "coachkrismpm7@gmail.com";
 var CHECKIN = "https://tally.so/r/kbAKpR";
+var SENDFORM = "https://tally.so/r/5Xkeao";
+var PAGE_URL = "https://www.baselinemindset.ca/the-168";
 var TEAM_CODES = ["royals"]; /* players type this once to unlock (not case-sensitive) */
 
 var CATS = [
@@ -225,8 +270,11 @@ function vLock(){
   root.querySelector('#unl').onclick=go;
   root.querySelector('#code').onkeydown=function(e){ if(e.key==='Enter') go(); };
 }
+var QB=null; try{ var qm=location.search.match(/[?&]board=([^&#]+)/); if(qm) QB=decodeBoard(decodeURIComponent(qm[1])); }catch(e){ QB=null; }
 function render(){
   rebuild();
+  if(QB) return vBoard(QB,true);
+  root.className='';
   if(!S.unlocked) return vLock();
   var pl=root.querySelector('.pal'); if(pl) palX=pl.scrollLeft;
   if(!DEMO){ S.view=view; S.day=day; save(); }
@@ -236,6 +284,7 @@ function render(){
   if(view==="day") return vDay();
   if(view==="gym") return vGym();
   if(view==="report") return vReport();
+  if(view==="board") return vBoard(decodeBoard(encodeBoard()),false);
 }
 function top(){ window.scrollTo(0,0); }
 
@@ -422,23 +471,68 @@ function vReport(){
   h+='<div class="card"><b style="display:block;color:#0A1F3D">Stay on track</b><p class="muted" style="margin:4px 0 0">Put your workouts in your phone\'s calendar with reminders 1 hour and 30 minutes before. After every workout, log it.</p>'+
      '<div class="act"><button class="btn" id="cal"'+(DEMO?' disabled':'')+'>📅 Add my workouts to my calendar</button><a class="btn gold" id="log" href="'+(DEMO?'#':checkinUrl())+'" target="_blank" rel="noopener">✓ Log a workout</a></div>'+
      (DEMO?'<p class="muted" style="margin:0">These work on your own 168.</p>':'<details><summary class="muted" style="cursor:pointer">Use Google Calendar? Tap each workout instead</summary><div class="gl">'+gLinks().map(function(g){return '<a href="'+g.u+'" target="_blank" rel="noopener">+ '+g.lab+'</a>';}).join('')+'</div></details>')+'</div>';
-  if(DEMO) h+='<button class="btn gold" id="xx">Now build mine ›</button><button class="btn ghost" id="ed">Look at his days again</button>';
-  else h+='<button class="btn gold" id="send">Send to Coach Kris</button><button class="btn ghost" id="ed">Edit my days</button><button class="btn ghost" id="new">Start a new 168</button>';
+  if(DEMO) h+='<button class="btn" id="brd">🖨 See his printable board</button><button class="btn gold" id="xx">Now build mine ›</button><button class="btn ghost" id="ed">Look at his days again</button>';
+  else h+='<a class="btn gold" id="send" href="'+sendUrl(train,wd)+'" target="_blank" rel="noopener">📤 Send my 168 to Coach Kris</a><button class="btn" id="brd">🖨 See and print my board</button><button class="btn ghost" id="ed">Edit my days</button><button class="btn ghost" id="new">Start a new 168</button><a class="lnk" id="eml" href="#">Trouble sending? Email it instead</a>';
   h+='<p class="foot">Everything we do is done with intention.</p></div>';
   root.innerHTML=h;
   root.querySelector("#ed").onclick=function(){day=0;view="day";render();top();};
+  root.querySelector("#brd").onclick=function(){ view="board"; render(); top(); };
   if(DEMO){ root.querySelector("#xx").onclick=exitDemo; return; }
-  root.querySelector("#send").onclick=function(){ location.href=mailLink(T,r,train,down,wd); };
+  root.querySelector("#eml").onclick=function(e){ e.preventDefault(); location.href=mailLink(T,r,train,down,wd); };
   root.querySelector("#cal").onclick=function(){ if(!workoutBlocks().length){ alertBox('Colour your workouts as Workout / Gym first, then try again.'); return; }
     var blob=new Blob([calICS()],{type:'text/calendar;charset=utf-8'}), a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='my-168-workouts.ics'; document.body.appendChild(a); a.click(); setTimeout(function(){a.remove();},1000); };
   root.querySelector("#new").onclick=function(){ if(!confirmIt("Start over? This clears your "+P.name+" 168 on this phone.")) return; delete S.recs[S.name+"|"+S.period]; day=0; view="day"; render(); top(); };
 }
 
+/* ===== shareable, printable board ===== */
+var ALPHA="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+function encodeBoard(){ var r=rec(), P=PERIODS[per()], ids=[], cs=[], d="";
+  for(var day=0;day<7;day++) for(var i=0;i<48;i++){ var L=lockAt(day,i), k=cell(day,i), id=L?'L:'+L:k, ch='.';
+    if(id){ var ix=ids.indexOf(id); if(ix<0){ ix=ids.length; ids.push(id); cs.push(L?[L,'#0A1F3D',1]:[CM[k].n,CM[k].c,k==='gym'?2:(k==='arm'||k==='hit')?1:0]); } ch=ALPHA[ix]; }
+    d+=ch; }
+  var rl="", j=0; while(j<d.length){ var c=d[j], n=1; while(j+n<d.length&&d[j+n]===c) n++; rl+=c+n; j+=n; }
+  var o={v:1,n:DEMO?"Marcus (example)":S.name,p:per(),g:r.gymName||"",gd:r.gymDays||[],c:cs,d:rl};
+  return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function decodeBoard(str){ str=str.replace(/-/g,'+').replace(/_/g,'/'); while(str.length%4) str+='=';
+  var o=JSON.parse(decodeURIComponent(escape(atob(str)))), d="", m=o.d.match(/(.)(\d+)/g)||[];
+  m.forEach(function(x){ var c=x[0], n=+x.slice(1); for(var i=0;i<n;i++) d+=c; }); o.cells=d; return o; }
+function boardLink(){ return PAGE_URL+'?board='+encodeBoard(); }
+function lightColour(hex){ if(!/^#/.test(hex)) return false; var h=hex.slice(1); if(h.length===3) h=h.replace(/(.)/g,'$1$1'); var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16); return (r*299+g*587+b*114)/1000>165; }
+function vBoard(o,shared){
+  root.className='wide';
+  var P=PERIODS[o.p]||{name:"",when:"",dates:[]}, tot={}, nt=0, wd={};
+  for(var x=0;x<o.cells.length;x++){ var ch=o.cells[x]; if(ch==='.'){ nt+=0.5; continue; } var ix=ALPHA.indexOf(ch); tot[ix]=(tot[ix]||0)+0.5; if(o.c[ix][2]===2) wd[Math.floor(x/48)]=1; }
+  var list=o.c.map(function(c,ix){return {n:c[0],c:c[1],h:tot[ix]||0,t:c[2]};}).filter(function(z){return z.h;}).sort(function(a,b){return b.h-a.h;});
+  if(nt) list.push({n:"Not tracked",c:"#D9DDE4",h:nt,t:0});
+  var train=list.filter(function(z){return z.t;}).reduce(function(a,z){return a+z.h;},0);
+  var screen=list.filter(function(z){return z.n==="Screen / Downtime";}).reduce(function(a,z){return a+z.h;},0);
+  var nwd=Object.keys(wd).length;
+  var h='<div class="bdbar noprint">'+(shared?'':'<button class="btn ghost" id="bbk">‹ Back</button>')+'<button class="btn gold" id="bpr">🖨 Print this board</button></div>';
+  h+='<div class="bd"><div class="bdh"><div class="wm"><b>BASELINE</b><i></i><b class="g">MINDSET</b></div>'+
+     '<div class="nm"><span>The 168</span><b>'+esc(o.n)+'</b></div><div class="pr">'+esc(P.name)+'<br>'+esc(P.when||"")+'</div></div><div class="bdb"><div class="wk">';
+  h+='<div></div>'+DAYS.map(function(dn,i){return '<div class="dh" style="grid-column:'+(i+2)+'">'+dn+'</div>';}).join('');
+  for(var hr=0;hr<24;hr++) h+='<div class="tm" style="grid-row:'+(2+hr*2)+' / span 2">'+fmt(START+hr)+'</div>';
+  for(var d=0;d<7;d++){ var i=0; while(i<48){ var ch=o.cells[d*48+i], n=1; while(i+n<48&&o.cells[d*48+i+n]===ch) n++;
+      if(ch!=='.'){ var cat=o.c[ALPHA.indexOf(ch)]; h+='<div class="rn'+(lightColour(cat[1])?' dk':'')+'" style="grid-column:'+(d+2)+';grid-row:'+(2+i)+' / span '+n+';background:'+cat[1]+'">'+(n>=2?esc(cat[0]):'')+'</div>'; }
+      i+=n; } }
+  h+='</div><div class="sd"><div class="bx st"><div><b>'+hrs(train)+'</b><small>Training</small></div><div><b>'+nwd+'</b><small>Workout days'+(P.goal?' (goal '+P.goal+'+)':'')+'</small></div><div><b>'+hrs(screen)+'</b><small>Screen / downtime</small></div></div>';
+  h+='<div class="bx pc" style="display:flex;gap:10px;align-items:center"><div style="flex:none;width:120px">'+pie(list).replace('width="180" height="180"','width="120" height="120"')+'</div><div class="lg" style="flex:1">'+list.map(function(z){return '<div><i style="background:'+z.c+'"></i>'+esc(z.n)+'<em>'+(z.h%1?z.h.toFixed(1):z.h)+'</em></div>';}).join('')+'</div></div>';
+  h+='<div class="bx"><h4>My gym</h4><div style="font-size:13px"><b>'+(o.g?esc(o.g):'Not added')+'</b><br>'+(o.gd.length?o.gd.map(function(x){return DAYF[x];}).join(' · '):'No gym days yet')+'</div></div>';
+  if(P.dates&&P.dates.length) h+='<div class="bx"><h4>Key dates</h4><ul class="kd">'+P.dates.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  h+='</div></div><div class="bdf">Everything we do is done with intention.</div></div>';
+  root.innerHTML=h;
+  root.querySelector('#bpr').onclick=function(){ window.print(); };
+  if(!shared) root.querySelector('#bbk').onclick=function(){ root.className=''; view='report'; render(); top(); };
+}
+function sendUrl(train,wd){ var r=rec(), P=PERIODS[S.period];
+  return SENDFORM+'?player='+encodeURIComponent(S.name)+'&schedule='+encodeURIComponent(P.name)+'&gym='+encodeURIComponent(r.gymName||'')+
+    '&gymdays='+encodeURIComponent(r.gymDays.map(function(d){return DAYS[d];}).join(', '))+'&training='+encodeURIComponent(hrs(train))+'&workouts='+wd+'&board='+encodeURIComponent(boardLink()); }
+
 function mailLink(T,r,train,down,wd){
   var P=PERIODS[S.period];
   var lines=["168 for "+S.name+" ("+P.name+")","","Training: "+hrs(train),"Screen / downtime: "+hrs(down),"Workout days: "+wd+(P.goal?" (goal "+P.goal+"+)":""),""];
   T.list.forEach(function(x){lines.push(x.n+": "+hrs(x.h)+" ("+pct(x.h)+"%)");});
-  lines.push("","Gym: "+(r.gymName||"not added"),"Gym days: "+(r.gymDays.length?r.gymDays.map(function(d){return DAYS[d];}).join(", "):"none"),"","Day by day:");
+  lines.push("","My board: "+boardLink(),"","Gym: "+(r.gymName||"not added"),"Gym days: "+(r.gymDays.length?r.gymDays.map(function(d){return DAYS[d];}).join(", "):"none"),"","Day by day:");
   for(var d=0;d<7;d++){ var t={}; for(var i=0;i<48;i++){var k=cell(d,i); if(k) t[k]=(t[k]||0)+0.5;}
     lines.push(DAYS[d]+": "+Object.keys(t).sort(function(a,b){return t[b]-t[a];}).map(function(k){return CM[k].n+" "+t[k];}).join(", ")); }
   return "mailto:"+COACH_EMAIL+"?subject="+encodeURIComponent("My 168 - "+S.name+" - "+P.name)+"&body="+encodeURIComponent(lines.join("\n"));
