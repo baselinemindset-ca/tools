@@ -54,6 +54,21 @@ button:focus-visible{outline:3px solid #7fe3ff;outline-offset:2px}
 .offer p{margin:0 0 12px;color:var(--ink);font-size:15px}
 .offer a{display:inline-block;font:800 19px/1 "Saira Condensed",sans-serif;letter-spacing:.4px;text-decoration:none;padding:13px 26px;border-radius:999px;background:var(--gold);color:#1b1300}
 .offer small{display:block;color:var(--mute);font-size:12.5px;margin-top:10px}
+.stagebox{position:relative}
+.breath{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,18,30,.9);border-radius:18px;text-align:center;padding:12px}
+.breath .bn{font:800 clamp(22px,4.5vw,30px)/1.1 "Saira Condensed",sans-serif;color:var(--gold);margin:0}
+.breath .bs{color:var(--mute);font-size:14px;margin:0}
+.breath .ring{position:relative;width:min(56vw,240px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.breath .ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(255,200,58,.35)}
+.breath .orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6c8 0 8%,#ffd75a 30%,#e0a10f 72%,#9b6a00 100%);box-shadow:0 0 40px 8px rgba(255,200,58,.35);transform:scale(.42);transition-property:transform;transition-timing-function:ease-in-out}
+.breath .ph{position:relative;z-index:2;font:800 clamp(24px,5vw,34px)/1 "Saira Condensed",sans-serif;color:#1b1300;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.breath .ct{position:relative;z-index:2;display:block;font-size:clamp(30px,7vw,46px);margin-top:4px}
+.breath .ph.out{color:var(--ink);text-shadow:none}
+.cap{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:rgba(5,12,20,.88);padding:20px}
+.cap .box{max-width:460px;background:linear-gradient(180deg,#17314f,#12243a);border:1.5px solid var(--gold);border-radius:20px;padding:24px 22px;text-align:center}
+.cap h2{font:800 clamp(30px,7vw,42px)/1.05 "Saira Condensed",sans-serif;margin:0 0 10px;color:var(--gold)}
+.cap p{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.cap .k{background:none;border:1px solid var(--line);color:var(--mute);font:600 15px Inter,sans-serif;border-radius:999px;padding:12px 22px;margin-top:14px;cursor:pointer}
 </style>
 
 </head><body>
@@ -80,13 +95,14 @@ button:focus-visible{outline:3px solid #7fe3ff;outline-offset:2px}
     <div><strong id="sHit">0</strong>Hits</div>
     <div><strong id="sStk">0</strong>Streak</div>
     <div><strong id="sBest">0</strong>Best streak</div>
+    <div><strong id="sTime">0:00</strong>Time</div>
   </div>
 
   <p class="msg" id="msg">Pick your cups and speed, then start.</p>
-  <div id="stage"><div class="board" id="board"></div></div>
+  <div id="stage" class="stagebox"><div class="board" id="board"></div></div>
   <button class="go" id="go">Start rep</button>
   <div id="sum"></div>
-  <p class="intro">Swap a scroll for a rep. Watch where the gold ball goes, stay locked in while the cups shuffle, then tap the cup. Five quick reps per session.</p>
+  <p class="intro">Swap a scroll for a rep. Watch where the gold ball goes, stay locked in while the cups shuffle, then tap the cup. Between reps, follow the breath. Five quick reps per session.</p>
   <p class="brand">Baseline Mindset · focus rep</p>
   <p class="foot">Tip: soft eyes, slow breath. If you lose it, let it go and lock back in on the next rep.</p>
 </main>
@@ -96,13 +112,51 @@ button:focus-visible{outline:3px solid #7fe3ff;outline-offset:2px}
 const LV=[{n:9,c:3,r:3},{n:16,c:4,r:4},{n:25,c:5,r:5},{n:36,c:6,r:6},{n:50,c:10,r:5}];
 const SP={Easy:{t:560,s:10},Medium:{t:400,s:14},Hard:{t:270,s:18}};
 const REPS=5;
+const BREATHS={rel:{n:'Releasing breath',p:[2,1,2],x:2},rdy:{n:'Ready breath',p:[3,1,3],x:2},stb:{n:'Stabilizing breath',p:[4,2,4],x:2},clm:{n:'Calming breath',p:[6,2,8],x:1}};
+const CAP=180; /* seconds: after about 3 minutes, a "go compete" moment (they can keep playing) */
 const $=id=>document.getElementById(id);
 const board=$('board'),msg=$('msg'),go=$('go');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const cupSVG='<svg viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="100" rx="42" ry="7" fill="rgba(0,0,0,.45)"/><path class="body" d="M24 20 L76 20 L90 90 Q50 108 10 90 Z" fill="url(#cg)"/><path d="M10 90 Q50 108 90 90" fill="none" stroke="#7fe3ff" stroke-width="2.2"/><path d="M33 27 L25 86" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="20" rx="26" ry="9" fill="url(#ct)"/></svg>';
 
 let saved={};try{saved=JSON.parse(localStorage.getItem('eoi')||'{}')}catch(e){}
-const st={lv:saved.lv??0,sp:saved.sp||'Easy',rep:1,hits:0,stk:0,best:saved.best||0,res:[],busy:false,phase:'idle'};
+const st={lv:saved.lv??0,sp:saved.sp||'Easy',rep:1,hits:0,stk:0,best:saved.best||0,res:[],busy:false,phase:'idle',t0:0,capShown:false};
+function elapsed(){return st.t0?Math.floor((Date.now()-st.t0)/1000):0}
+setInterval(()=>{const e=elapsed();$('sTime').textContent=Math.floor(e/60)+':'+String(e%60).padStart(2,'0')},500);
+function pickBreath(hit){
+  if(!hit)return 'clm';
+  const byS={Easy:'rel',Medium:'rdy',Hard:'stb'}[st.sp];
+  if(Math.random()<.3){const o=['rel','rdy','stb'].filter(k=>k!==byS);return o[Math.floor(Math.random()*o.length)]}
+  return byS;
+}
+async function breathe(key){
+  const B=BREATHS[key],[ti,th,to]=B.p,stage=$('stage');
+  const el=document.createElement('div');el.className='breath';
+  el.innerHTML=`<p class="bn">${B.n} · ${B.p.join('-')}</p><p class="bs" id="bCount"></p><div class="ring"><div class="orb" id="orb"></div><div class="ph" id="bPh">Get ready<span class="ct" id="bCt"></span></div></div><p class="bs">Follow the circle.</p>`;
+  stage.appendChild(el);
+  const orb=el.querySelector('#orb'),ph=el.querySelector('#bPh'),ct=el.querySelector('#bCt'),bc=el.querySelector('#bCount');
+  const phase=async(label,secs,scale,cls)=>{
+    ph.className='ph'+(cls?' '+cls:'');ph.firstChild.textContent=label;
+    if(scale!=null){orb.style.transitionDuration=secs+'s';orb.style.transform='scale('+scale+')';}
+    for(let i=1;i<=secs;i++){ct.textContent=i;await sleep(1000)}
+  };
+  await sleep(900);
+  for(let b=1;b<=B.x;b++){
+    bc.textContent=B.x>1?`Breath ${b} of ${B.x}`:'One slow breath';
+    await phase('Breathe in',ti,1);
+    await phase('Hold',th,null);
+    await phase('Breathe out',to,.42,'out');
+    ph.className='ph out';ph.firstChild.textContent='Rest';ct.textContent='';await sleep(1200);
+  }
+  el.remove();
+}
+function showCap(){
+  st.capShown=true;
+  const c=document.createElement('div');c.className='cap';
+  c.innerHTML=`<div class="box"><h2>That's your 3 minutes.</h2><p>You worked your breathing and locked in your focus.</p><p>Now put the phone down and go compete.</p><button class="k" id="keep">Keep playing</button></div>`;
+  document.body.appendChild(c);
+  c.querySelector('#keep').onclick=()=>c.remove();
+}
 let cups=[],pos=[],gold=0,cols=3,rows=3;
 
 function save(){try{localStorage.setItem('eoi',JSON.stringify({lv:st.lv,sp:st.sp,best:st.best}))}catch(e){}}
@@ -183,6 +237,7 @@ async function shuffle(){
 async function run(){
   if(st.busy)return;
   if(st.rep>REPS)resetSession();
+  if(!st.t0)st.t0=Date.now();
   st.busy=true;go.disabled=true;$('sum').innerHTML='';chips();stats();
   build();
   await sleep(350);
@@ -209,7 +264,16 @@ async function pick(i){
   else{st.stk=0;setMsg('Lost it. There it was. Reset and go again.','bad')}
   save();
   st.rep++;stats();
-  st.busy=false;chips();go.disabled=false;
+  if(st.rep<=REPS){
+    st.phase='breath';go.disabled=true;
+    await sleep(1400);
+    cups.forEach(c=>c.classList.remove('up'));
+    go.textContent='Next rep';
+    await breathe(pickBreath(hit));
+    setMsg('Reset. Lock back in.','gold');
+  }
+  st.phase='idle';st.busy=false;chips();go.disabled=false;
+  if(elapsed()>=CAP&&!st.capShown)showCap();
   if(st.rep>REPS){
     const h=st.hits;
     const line=h===5?'Perfect session. Try more cups or a faster speed.':h>=4?'Locked in. Ready to bump it up a level.':h>=2?'Solid work. Same level again and chase 4 out of 5.':'Tough one. Drop a level, build the habit, then climb.';
