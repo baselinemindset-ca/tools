@@ -40,16 +40,16 @@ html,body{margin:0;background:#F5F2EE}
 #t168 .days button{flex:1;border:0;border-radius:10px;padding:11px 0;font:800 15px Inter,Arial,sans-serif;background:#e4e7ee;color:var(--navy);cursor:pointer;position:relative}
 #t168 .days button.on{background:var(--navy);color:#fff}
 #t168 .days button.done::after{content:"✓";position:absolute;top:-6px;right:-2px;background:var(--gold);color:var(--navy);border-radius:50%;width:16px;height:16px;font-size:10px;line-height:16px}
-#t168 .pal{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:10px 10px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#t168 .pal{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;gap:8px;padding:10px 10px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #t168 .pal::-webkit-scrollbar{display:none}
-#t168 .pal button{border:2px solid transparent;border-radius:24px;padding:10px 15px;font:700 16px Inter,Arial,sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px;background:#fff;color:var(--ink);white-space:nowrap;flex:none}
-#t168 .pal button .dot{width:17px;height:17px;border-radius:50%;flex:none}
-#t168 .pal button.on{border-color:var(--navy);box-shadow:0 2px 6px rgba(10,31,61,.25)}
+#t168 .pal button{border:2.5px solid transparent;border-radius:30px;padding:14px 20px;min-height:54px;font:800 19px Inter,Arial,sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px;background:#fff;color:var(--ink);white-space:nowrap;flex:none}
+#t168 .pal button .dot{width:22px;height:22px;border-radius:50%;flex:none}
+#t168 .pal button.on{border-color:var(--navy);box-shadow:0 3px 8px rgba(10,31,61,.3);transform:scale(1.03)}
 #t168 .grid{display:grid;grid-template-columns:56px 1fr 56px;margin:8px 10px 0;user-select:none;-webkit-user-select:none}
 #t168 .tl{font-size:11.5px;font-weight:700;color:var(--mute);text-align:right;padding-right:7px;height:52px;border-top:1px solid #d9dde4;padding-top:3px;background:#ebeef3;touch-action:pan-y}
 #t168 .tl.r{text-align:left;padding-left:7px;padding-right:0}
 #t168 .pal .add{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-#t168 .pal .x{margin-left:6px;font-size:20px;line-height:1;color:#b3261e;padding:0 2px}
+#t168 .pal .x{margin-left:8px;font-size:24px;line-height:1;color:#b3261e;padding:0 2px}
 #t168 .addbox{gap:8px;padding:0 10px 10px;align-items:center}
 #t168 .addbox input{flex:1}
 #t168 .addbox .btn{width:auto;margin:0;padding:12px 18px}
