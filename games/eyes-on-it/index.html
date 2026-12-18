@@ -49,6 +49,11 @@ button:focus-visible{outline:3px solid #7fe3ff;outline-offset:2px}
 .dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
 .dots i.h{background:var(--good)}.dots i.m{background:var(--bad)}
 .foot{color:var(--mute);font-size:13px;margin-top:22px}
+.offer{margin:12px auto 0;max-width:480px;background:linear-gradient(180deg,#17314f,#12243a);border:1.5px solid var(--gold);border-radius:16px;padding:16px}
+.offer h3{font:800 24px/1.1 "Saira Condensed",sans-serif;margin:0 0 4px;color:var(--gold)}
+.offer p{margin:0 0 12px;color:var(--ink);font-size:15px}
+.offer a{display:inline-block;font:800 19px/1 "Saira Condensed",sans-serif;letter-spacing:.4px;text-decoration:none;padding:13px 26px;border-radius:999px;background:var(--gold);color:#1b1300}
+.offer small{display:block;color:var(--mute);font-size:12.5px;margin-top:10px}
 </style>
 
 </head><body>
@@ -208,7 +213,8 @@ async function pick(i){
   if(st.rep>REPS){
     const h=st.hits;
     const line=h===5?'Perfect session. Try more cups or a faster speed.':h>=4?'Locked in. Ready to bump it up a level.':h>=2?'Solid work. Same level again and chase 4 out of 5.':'Tough one. Drop a level, build the habit, then climb.';
-    $('sum').innerHTML=`<div class="sum"><h2>${h} of ${REPS}</h2><p>${line}</p><div class="dots">${st.res.map(r=>`<i class="${r?'h':'m'}"></i>`).join('')}</div></div>`;
+    $('sum').innerHTML=`<div class="sum"><h2>${h} of ${REPS}</h2><p>${line}</p><div class="dots">${st.res.map(r=>`<i class="${r?'h':'m'}"></i>`).join('')}</div></div>`+
+      `<div class="offer"><h3>Take the reset with you</h3><p>Focus slips in games too. The free Core 4 Reset Card shows you how to get it back in 5 seconds: Feel it. Breathe. Release.</p><a href="https://coachkrismpm7.systeme.io/reset-card" target="_blank" rel="noopener">Get the free card</a><small>Under 18? Ask a parent to grab it with their email.</small></div>`;
     go.textContent='New session';
   }else go.textContent='Next rep';
 }
