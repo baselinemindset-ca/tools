@@ -129,7 +129,7 @@ button:focus-visible{outline:3px solid #7fe3ff;outline-offset:2px}
 const LV=[{n:9,c:3,r:3},{n:16,c:4,r:4},{n:25,c:5,r:5},{n:36,c:6,r:6},{n:50,c:10,r:5}];
 const SP={Easy:{t:560,s:10},Medium:{t:400,s:14},Hard:{t:270,s:18}};
 const REPS=5;
-const BREATHS={rel:{n:'Releasing breath',p:[2,1,2],x:2},rdy:{n:'Ready breath',p:[3,1,3],x:2},stb:{n:'Stabilizing breath',p:[4,2,4],x:2},clm:{n:'Calming breath',p:[6,2,8],x:1}};
+const BREATHS={rel:{n:'Releasing breath',p:[2,1,2],x:1},rdy:{n:'Ready breath',p:[3,1,3],x:1},stb:{n:'Stabilizing breath',p:[4,2,4],x:1},clm:{n:'Calming breath',p:[6,2,8],x:1}};
 const CAP=180; /* seconds: after about 3 minutes, a "go compete" moment (they can keep playing) */
 const $=id=>document.getElementById(id);
 const board=$('board'),msg=$('msg'),go=$('go');
@@ -159,7 +159,7 @@ async function breathe(key){
   };
   await sleep(900);
   for(let b=1;b<=B.x;b++){
-    bc.textContent=B.x>1?`Breath ${b} of ${B.x}`:'One slow breath';
+    bc.textContent='One breath';
     await phase('Breathe in',ti,1);
     await phase('Hold',th,null);
     await phase('Breathe out',to,.42,'out');
