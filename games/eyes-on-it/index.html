@@ -69,6 +69,22 @@ button:focus-visible{outline:3px solid #7fe3ff;outline-offset:2px}
 .cap h2{font:800 clamp(30px,7vw,42px)/1.05 "Saira Condensed",sans-serif;margin:0 0 10px;color:var(--gold)}
 .cap p{margin:0 0 8px;font-size:16px;color:var(--ink)}
 .cap .k{background:none;border:1px solid var(--line);color:var(--mute);font:600 15px Inter,sans-serif;border-radius:999px;padding:12px 22px;margin-top:14px;cursor:pointer}
+.howlink{background:none;border:0;color:var(--mute);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;margin-top:10px;display:block;margin-left:auto;margin-right:auto}
+.tut{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:rgba(5,12,20,.9);padding:16px;overflow-y:auto}
+.tut .box{max-width:470px;width:100%;background:linear-gradient(180deg,#17314f,#12243a);border:1.5px solid var(--gold);border-radius:20px;padding:20px 18px;text-align:center}
+.tut h2{font:800 clamp(28px,6vw,36px)/1.05 "Saira Condensed",sans-serif;margin:0 0 12px;color:var(--gold)}
+.tut ol{text-align:left;margin:0 0 12px;padding-left:22px;font-size:15.5px}
+.tut li{margin:0 0 6px}
+.tut .demo{display:flex;align-items:center;gap:14px;justify-content:center;margin:6px 0 12px}
+.tut .dorb{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6c8 0 8%,#ffd75a 30%,#e0a10f 72%,#9b6a00 100%);box-shadow:0 0 22px 4px rgba(255,200,58,.35);animation:tb 6s ease-in-out infinite}
+@keyframes tb{0%{transform:scale(.45)}33%{transform:scale(1)}50%{transform:scale(1)}83%{transform:scale(.45)}100%{transform:scale(.45)}}
+.tut .dl{font:800 22px/1 "Saira Condensed",sans-serif;min-width:118px;text-align:left}
+.tut .dl::after{content:"Breathe in";animation:tt 6s steps(1) infinite}
+@keyframes tt{0%{content:"Breathe in"}33%{content:"Hold"}50%{content:"Breathe out"}83%{content:"Rest"}}
+.tut table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 6px;text-align:left}
+.tut td{padding:5px 4px;border-top:1px solid var(--line)}
+.tut td:last-child{text-align:right;font-weight:700;color:var(--gold);white-space:nowrap}
+.tut .note{color:var(--mute);font-size:13px;margin:4px 0 0}
 </style>
 
 </head><body>
@@ -101,6 +117,7 @@ button:focus-visible{outline:3px solid #7fe3ff;outline-offset:2px}
   <p class="msg" id="msg">Pick your cups and speed, then start.</p>
   <div id="stage" class="stagebox"><div class="board" id="board"></div></div>
   <button class="go" id="go">Start rep</button>
+  <button class="howlink" id="how">How it works</button>
   <div id="sum"></div>
   <p class="intro">Swap a scroll for a rep. Watch where the gold ball goes, stay locked in while the cups shuffle, then tap the cup. Between reps, follow the breath. Five quick reps per session.</p>
   <p class="brand">Baseline Mindset · focus rep</p>
@@ -283,6 +300,21 @@ async function pick(i){
   }else go.textContent='Next rep';
 }
 go.onclick=run;
+function showTut(){
+  const t=document.createElement('div');t.className='tut';
+  t.innerHTML=`<div class="box"><h2>How it works</h2>
+  <ol><li><b>Watch</b> the gold ball go under a cup.</li><li><b>Track it</b> while the cups shuffle, then tap the cup you think it's under.</li><li><b>Breathe</b> between reps. Follow the gold circle.</li></ol>
+  <div class="demo"><div class="dorb"></div><div class="dl"></div></div>
+  <p style="margin:0 0 10px;font-size:15px">Circle <b>grows</b>: breathe in. <b>Stays still</b>: hold. <b>Shrinks</b>: breathe out. Then a short rest before the next breath.</p>
+  <table><tr><td>Releasing breath</td><td>2-1-2</td></tr><tr><td>Ready breath</td><td>3-1-3</td></tr><tr><td>Stabilizing breath</td><td>4-2-4</td></tr><tr><td>Calming breath (after a miss)</td><td>6-2-8</td></tr></table>
+  <p class="note">Numbers are seconds: in, hold, out. The screen counts them for you.</p>
+  <button class="go" id="tutGo">Got it, let's go</button></div>`;
+  document.body.appendChild(t);
+  t.querySelector('#tutGo').onclick=()=>{t.remove();try{localStorage.setItem('eoi_tut','1')}catch(e){}};
+}
+$('how').onclick=showTut;
+try{if(!localStorage.getItem('eoi_tut'))setTimeout(showTut,400)}catch(e){}
+
 let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!st.busy&&st.phase!=='pick'){const old=cols;dims();if(old!==cols)build();else cups.forEach((c,i)=>{c.style.width=100/cols+'%';c.style.height=100/rows+'%';place(i)})}},150)});
 ro.observe(document.body);
 chips();stats();build();
