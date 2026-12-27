@@ -10,7 +10,8 @@
   function place(){document.body.appendChild(holder);document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';}
   if(document.body)place();else document.addEventListener('DOMContentLoaded',place);
   try{var v=document.querySelector('meta[name=viewport]');if(!v){v=document.createElement('meta');v.name='viewport';document.head.appendChild(v);}v.content='width=device-width,initial-scale=1,viewport-fit=cover';}catch(e){}
-  fetch(base+'index.html?t='+Date.now(),{cache:'no-store'}).then(function(r){
+  var team=/[?&](team|join)(=|&|$)/.test(location.search);
+  fetch(base+(team?'challenge.html':'index.html')+'?t='+Date.now(),{cache:'no-store'}).then(function(r){
     if(!r.ok)throw new Error('HTTP '+r.status);return r.text();
   }).then(function(html){
     var doc=new DOMParser().parseFromString(html,'text/html');
