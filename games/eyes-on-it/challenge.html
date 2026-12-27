@@ -131,7 +131,7 @@ input.tx.code{text-transform:uppercase;letter-spacing:.12em;font-family:"Saira C
 <linearGradient id="cr" x1="0" x2="1"><stop offset="0" stop-color="#5a1612"/><stop offset=".35" stop-color="#e2564a"/><stop offset=".55" stop-color="#a8362c"/><stop offset="1" stop-color="#40100c"/></linearGradient>
 <radialGradient id="ct" cx=".45" cy=".4"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe3f5"/></radialGradient>
 </defs></svg>
-<main class="wrap" id="app"><p class="mute">Loading the team challenge…</p></main>
+<main class="wrap" id="eoit-app"><p class="mute">Loading the team challenge…</p></main>
 <script>
 {
 const FB_CFG={apiKey:"AIzaSyBmPZAN8iBrJBwMZn6g2P_-ZPIxXLX1HW0",authDomain:"process-point-board-mindset.firebaseapp.com",projectId:"process-point-board-mindset",storageBucket:"process-point-board-mindset.firebasestorage.app",messagingSenderId:"1007391801719",appId:"1:1007391801719:web:58b16b5a1a4dc83f952172"};
@@ -142,8 +142,8 @@ const BREATHS={rel:{n:'Releasing breath',p:[2,1,2]},rdy:{n:'Ready breath',p:[3,1
 const BY_SPEED={Easy:'rel',Medium:'rdy',Hard:'stb'};
 const WORDS=['GOLD','LOCK','FOCUS','READY','SHIFT','RESET','STEADY','EYES'];
 const SITE='https://www.baselinemindset.ca/eyes-on-it';
-const $=id=>document.getElementById(id);
-const app=$('app');
+const app=document.getElementById('eoit-app');
+const $=id=>app.querySelector('#'+id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
