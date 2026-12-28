@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Number Circle</title>
+<title>Next One</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -50,7 +50,17 @@ ol.how li{margin:0 0 6px}
 .find{background:var(--gold);color:#1b1300;border-radius:16px;padding:4px 18px;min-width:118px}
 .find small{display:block;font:800 11px Inter,sans-serif;letter-spacing:.14em}
 .find b{display:block;font:800 40px/1 "Saira Condensed",sans-serif}
-.cue{height:30px;display:flex;align-items:center;justify-content:center;font:700 19px/1 "Saira Condensed",sans-serif;letter-spacing:.3px;color:var(--gold);opacity:0;transition:opacity .5s}
+.cue{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 19px/1.1 "Saira Condensed",sans-serif;letter-spacing:.3px;color:var(--gold);opacity:0;transition:opacity .5s}
+.cue small{font:700 13px/1.2 Inter,sans-serif;letter-spacing:.12em;color:var(--ink);text-transform:uppercase;margin-top:3px}
+svg.ball .halo{fill:none;stroke:#ffc83a;stroke-width:0;opacity:0}
+svg.ball.breathe .halo{animation:halo 5s ease-in-out infinite}
+svg.ball.breathe{animation:glow 5s ease-in-out infinite}
+@keyframes halo{0%{stroke-width:1.2;opacity:.35}40%,60%{stroke-width:7.5;opacity:.95}100%{stroke-width:1.2;opacity:.35}}
+@keyframes glow{0%{filter:drop-shadow(0 0 3px rgba(255,200,58,.25))}40%,60%{filter:drop-shadow(0 0 26px rgba(255,200,58,.9))}100%{filter:drop-shadow(0 0 3px rgba(255,200,58,.25))}}
+.over .q{max-width:460px;margin:22px 0 0;font:600 19px/1.4 Inter,sans-serif;color:var(--ink)}
+.over .q cite{display:block;margin-top:8px;font:700 13px Inter,sans-serif;letter-spacing:.1em;color:var(--mute);font-style:normal;text-transform:uppercase}
+.over .nx{margin-top:22px;font:800 20px/1 "Saira Condensed",sans-serif;color:var(--mute)}
+.over .nx b{font-size:20px;color:var(--gold)}
 .cue.on{opacity:1}
 .stage{position:relative;display:flex;justify-content:center}
 svg.ball{display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -118,9 +128,11 @@ svg.ball text.done{fill:#b9a56b}
 const FB_CFG={apiKey:"AIzaSyBmPZAN8iBrJBwMZn6g2P_-ZPIxXLX1HW0",authDomain:"process-point-board-mindset.firebaseapp.com",projectId:"process-point-board-mindset",storageBucket:"process-point-board-mindset.firebasestorage.app",messagingSenderId:"1007391801719",appId:"1:1007391801719:web:58b16b5a1a4dc83f952172"};
 const FBV='10.12.2';
 const ROUNDS=[20,30,40,50],TOTAL=ROUNDS.reduce((a,b)=>a+b,0);
-const STUCK_MS=3000;
+const STUCK_MS=5000,BREAK_S=5;
+const QUOTES=[['Wherever you are, be all there.','Jim Elliot'],['To be everywhere is to be nowhere.','Seneca'],['My experience is what I agree to attend to.','William James'],['The faculty of voluntarily bringing back a wandering attention, over and over again, is the very root of judgment, character, and will.','William James'],['You can observe a lot by watching.','Yogi Berra'],['Everything we do is done with intention.','Core 4'],['We compete to a standard, not a scoreboard.','Core 4'],['The Shift is the skill. Winning the 5 seconds is how we measure it.','Core 4']];
+let qBag=[];function nextQuote(){if(!qBag.length)qBag=QUOTES.map((_,i)=>i).sort(()=>Math.random()-.5);return QUOTES[qBag.pop()]}
 const WORDS=['FIND','SPOT','SCAN','SEEK','CALM','LOCK'];
-const SITE='https://www.baselinemindset.ca/eyes-on-it';
+const SITE='https://www.baselinemindset.ca/next-one',EYES='https://www.baselinemindset.ca/eyes-on-it';
 const app=document.getElementById('nc-app');
 const $=id=>app.querySelector('#'+id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -130,10 +142,10 @@ const fmtCode=c=>String(c||'').replace(/^([A-Z]+)(\d+)$/,'$1-$2');
 const fmt=ms=>{ms=Math.max(0,ms||0);const s=ms/1000,m=Math.floor(s/60);return m+':'+(s%60).toFixed(1).padStart(4,'0')};
 const fmtS=ms=>{const s=Math.max(0,Math.ceil((ms||0)/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function pageUrl(){let h='';try{h=window.top.location.href}catch(e){}if(!h||h.indexOf('http')!==0)h=location.href;return h}
-function pageBase(){const h=pageUrl();if(h.indexOf('http')!==0||/github\.io|127\.0\.0\.1|localhost/.test(h))return SITE;return h.split('#')[0].split('?')[0].replace('://baselinemindset.ca','://www.baselinemindset.ca')}
+function pageBase(){const h=pageUrl();if(h.indexOf('http')!==0||!/next-one/.test(h.split('?')[0]))return SITE;return h.split('#')[0].split('?')[0].replace('://baselinemindset.ca','://www.baselinemindset.ca')}
 function param(k){try{const v=new URL(pageUrl()).searchParams.get(k);if(v!==null)return v}catch(e){}return new URLSearchParams(location.search).get(k)}
 function hasParam(k){try{if(new URL(pageUrl()).searchParams.has(k))return true}catch(e){}return new URLSearchParams(location.search).has(k)}
-const soloUrl=()=>pageBase()+'?circle',teamUrl=()=>pageBase()+'?circle&team',joinUrl=c=>pageBase()+'?circle&join='+c,eyesUrl=()=>pageBase();
+const soloUrl=()=>pageBase(),teamUrl=()=>pageBase()+'?team',joinUrl=c=>pageBase()+'?join='+c,eyesUrl=()=>EYES;
 function goTop(u){try{window.top.location.href=u}catch(e){location.href=u}}
 
 /* ---------- seeded circle layout ---------- */
@@ -152,8 +164,9 @@ function layout(n,seed){const r=rng(seed),pts=[],inC=()=>{let x,y;do{x=(r()*2-1)
   return cells.map((c,i)=>({num:nums[i],poly:c.map(([x,y])=>[x,y*EY]),c:(([x,y])=>[x,y*EY])(centroid(c))}))}
 function seamPath(side){const s=side,ry=RAD*EY;return`M ${s*34} ${-ry*.95} C ${s*74} ${-ry*.42}, ${s*74} ${ry*.42}, ${s*34} ${ry*.95}`}
 function ballSVG(cells,n){const fs={20:15,30:13,40:11.5,50:10.5}[n]||11,ry=RAD*EY;
-  return`<svg class="ball" id="ball" viewBox="${-RAD-3} ${-ry-3} ${2*RAD+6} ${2*ry+6}" aria-label="Number circle">
+  return`<svg class="ball" id="ball" viewBox="${-RAD-10} ${-ry-10} ${2*RAD+20} ${2*ry+20}" aria-label="Number circle">
   <defs><radialGradient id="ncg" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#f6f3ec"/><stop offset="1" stop-color="#e7e1d4"/></radialGradient></defs>
+  <ellipse class="halo" cx="0" cy="0" rx="${RAD+3}" ry="${ry+3}"/>
   <ellipse cx="0" cy="0" rx="${RAD+1.5}" ry="${ry+1.5}" fill="url(#ncg)" stroke="#d8d1c2" stroke-width="1.5"/>
   ${cells.map((c,i)=>`<polygon class="cell" data-i="${i}" points="${c.poly.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ')}"/>`).join('')}
   <g pointer-events="none" opacity=".24">${[-1,1].map(s=>`<path d="${seamPath(s)}" fill="none" stroke="#c4473f" stroke-width=".8"/><path d="${seamPath(s)}" fill="none" stroke="#c4473f" stroke-width="3.2" stroke-dasharray=".9 3.1"/>`).join('')}</g>
@@ -163,7 +176,7 @@ function ballSVG(cells,n){const fs={20:15,30:13,40:11.5,50:10.5}[n]||11,ry=RAD*E
 const E={on:false,round:0,next:1,cells:null,rStart:0,lastHit:0,splits:[],acc:0,onHit:null,onRound:null,onDone:null,seed:''};
 let cueTimer=null;
 function sizeBall(){const svg=$('ball'),st=$('stage');if(!svg||!st)return;const top=st.getBoundingClientRect().top,extra=E.team?92:18;
-  const h=Math.max(260,window.innerHeight-top-extra),w=Math.min(st.clientWidth,h/((EY*RAD+3)/(RAD+3)));svg.style.width=w+'px';svg.style.height=(w*(EY*RAD+3)/(RAD+3))+'px'}
+  const h=Math.max(260,window.innerHeight-top-extra),w=Math.min(st.clientWidth,h/((EY*RAD+10)/(RAD+10)));svg.style.width=w+'px';svg.style.height=(w*(EY*RAD+10)/(RAD+10))+'px'}
 function setEY(){const st=$('stage');if(!st)return;const top=st.getBoundingClientRect().top,extra=E.team?92:18,h=Math.max(260,window.innerHeight-top-extra),w=Math.max(200,st.clientWidth);EY=Math.min(1.55,Math.max(1,h/w-.04))}
 function drawRound(){const n=ROUNDS[E.round];setEY();E.cells=layout(n,hash(E.seed+'|'+E.round));$('stage').innerHTML=ballSVG(E.cells,n);sizeBall();
   $('ball').addEventListener('pointerdown',ev=>{const t=ev.target.closest&&ev.target.closest('.cell');if(t)tap(+t.dataset.i,t)});
@@ -173,24 +186,27 @@ function tap(i,el){if(!E.on)return;const c=E.cells[i];
     if(E.onHit)E.onHit();
     if(E.next>ROUNDS[E.round])return endRound();$('fn').textContent=E.next}
   else if(c.num>=E.next){el.classList.add('miss');setTimeout(()=>el.classList.remove('miss'),260)}}
-function cue(on){const c=$('cue');if(c)c.classList.toggle('on',!!on)}
+function cue(on){const c=$('cue'),b=$('ball');if(c)c.classList.toggle('on',!!on);if(b&&b.classList.contains('breathe')!==!!on)b.classList.toggle('breathe',!!on)}
+function cuePhase(){const p=$('ph');if(!p)return;const t=(performance.now()-E.lastHit-STUCK_MS)%5000;p.textContent=t<2000?'Breathe in':t<3000?'Hold':'Breathe out'}
 function elapsed(){return E.acc+(E.on?performance.now()-E.rStart:0)}
 async function endRound(){E.on=false;const t=performance.now()-E.rStart;E.splits.push(t);E.acc+=t;cue(false);
   if(E.onRound)E.onRound();
   if(E.round>=ROUNDS.length-1){if(E.onDone)E.onDone();return}
-  const o=document.createElement('div');o.className='over';o.innerHTML=`<b>Round ${E.round+1}: ${fmt(t)}</b><span>Next: find 1 to ${ROUNDS[E.round+1]}</span>`;$('stage').appendChild(o);
-  await sleep(2200);if(!$('stage'))return;E.round++;E.next=1;drawRound();startRound()}
+  $('fn').textContent='✓';
+  const q=nextQuote(),o=document.createElement('div');o.className='over';
+  o.innerHTML=`<b>Round ${E.round+1}: ${fmt(t)}</b><p class="q">“${esc(q[0])}”<cite>${esc(q[1])}</cite></p><div class="nx">Next: find 1 to ${ROUNDS[E.round+1]} · <b id="bk">${BREAK_S}</b></div>`;$('stage').appendChild(o);
+  for(let k=BREAK_S;k>0;k--){const bk=$('bk');if(bk)bk.textContent=k;await sleep(1000)}if(!$('stage'))return;E.round++;E.next=1;drawRound();startRound()}
 function startRound(){E.on=true;E.rStart=performance.now();E.lastHit=E.rStart}
 function gameHTML(top){return`<div class="hud"><div class="l" id="rl"></div><div class="find"><small>FIND</small><b id="fn">1</b></div><div class="r"><span id="tm">0:00.0</span><small id="tml">time</small></div></div>
-  <div class="cue" id="cue">Feel it. Breathe. Release.</div><div class="stage" id="stage"></div>${top||''}`}
-setInterval(()=>{if(!E.on)return;const t=$('tm');if(t)t.textContent=fmt(elapsed());if(performance.now()-E.lastHit>STUCK_MS)cue(true)},100);
+  <div class="cue" id="cue">Feel it. Breathe. Release.<small id="ph">Breathe in</small></div><div class="stage" id="stage"></div>${top||''}`}
+setInterval(()=>{if(!E.on)return;const t=$('tm');if(t)t.textContent=fmt(elapsed());if(performance.now()-E.lastHit>STUCK_MS){cue(true);cuePhase()}},100);
 window.addEventListener('resize',()=>{clearTimeout(cueTimer);cueTimer=setTimeout(sizeBall,120)});
 
 /* ---------- solo ---------- */
 let best={};try{best=JSON.parse(localStorage.getItem('nc_best')||'{}')||{}}catch(e){best={}}
 function soloStart(){app.className='wrap';
-  app.innerHTML=`<p class="kick">BASELINE MINDSET · FOCUS REP</p><h1>Number Circle</h1>
-  <div class="card"><ol class="how"><li>Tap the numbers <b>in order</b>: 1, 2, 3…</li><li>Four rounds back to back: find 1 to <b>20</b>, then <b>30</b>, <b>40</b>, <b>50</b>.</li><li>The clock counts up. Beat your time.</li><li>Stuck? It's there. Feel it. Breathe. Release. Then look again.</li></ol></div>
+  app.innerHTML=`<p class="kick">BASELINE MINDSET · FOCUS REP</p><h1>Next One</h1>
+  <div class="card"><ol class="how"><li>Tap the numbers <b>in order</b>: 1, 2, 3…</li><li>Four rounds: find 1 to <b>20</b>, then <b>30</b>, <b>40</b>, <b>50</b>, with a 5-second break between.</li><li>The clock counts up. Beat your time.</li><li>Stuck for 5 seconds? The ball lights up and breathes with you. Feel it. Breathe. Release. Then look again.</li></ol></div>
   ${best.total?`<p class="mute">Your best: <b style="color:var(--gold)">${fmt(best.total)}</b></p>`:''}
   <button class="go" id="st">Start</button>
   <a class="teamlink" href="${esc(teamUrl())}">Team challenge: play your teammates live ›</a><br>
@@ -239,7 +255,7 @@ function status(p){if(p.done)return fmt(p.fin);const r=p.round||0,f=p.found||0;r
 function phase(){if(!CH)return'gone';if(CH.status==='lobby')return'lobby';if(CH.status==='done')return'done';if(CH.status==='live')return now()<CH.startAt?'count':'live';return'lobby'}
 function go(v){view=v;render()}
 function update(){if(!S.code){render();return}
-  if(CH&&CH.game!=='nc'){const c=S.code;S={};saveS();stopWatch();goTop(pageBase()+'?join='+c);return}
+  if(CH&&CH.game!=='nc'){const c=S.code;S={};saveS();stopWatch();goTop(EYES+'?join='+c);return}
   const ph=phase();
   if(S.role==='coach'){
     if(CH&&CH.host!==DB.uid){S={};saveS();stopWatch();go('pick');return}
@@ -257,32 +273,32 @@ function update(){if(!S.code){render();return}
 function render(){
   app.className='wrap'+(view==='lb'?' wide':view==='play'?' game':'');
   const back=`<a class="back" href="${esc(soloUrl())}">‹ Back to the solo game</a>`;
-  if(view==='pick'){app.innerHTML=`<p class="kick">NUMBER CIRCLE</p><h1>Team challenge</h1><p class="mute">Everyone gets the same four circles. Fastest through all four rounds wins.</p>
+  if(view==='pick'){app.innerHTML=`<p class="kick">NEXT ONE</p><h1>Team challenge</h1><p class="mute">Everyone gets the same four circles. Fastest through all four rounds wins.</p>
     <div class="big2"><button class="choice" id="bC"><b>I'm the coach</b><span>Create a challenge and show the leaderboard.</span></button><button class="choice" id="bP"><b>I'm a player</b><span>Join with the code or link your coach sends.</span></button></div>${back}`;
     $('bC').onclick=createChallenge;$('bP').onclick=()=>go('join');return}
-  if(view==='creating'){app.innerHTML=`<p class="kick">NUMBER CIRCLE · TEAM CHALLENGE</p><h2>Creating your challenge…</h2><p class="err" id="err">${esc(errMsg)}</p>${errMsg?'<button class="go" id="retry">Try again</button>':''}${back}`;if(errMsg){$('retry').onclick=createChallenge;errMsg=''}return}
+  if(view==='creating'){app.innerHTML=`<p class="kick">NEXT ONE · TEAM CHALLENGE</p><h2>Creating your challenge…</h2><p class="err" id="err">${esc(errMsg)}</p>${errMsg?'<button class="go" id="retry">Try again</button>':''}${back}`;if(errMsg){$('retry').onclick=createChallenge;errMsg=''}return}
   if(view==='lobby'){const link=joinUrl(S.code);
-    app.innerHTML=`<p class="kick">NUMBER CIRCLE · TEAM CHALLENGE</p><h2>Players, join now</h2>
+    app.innerHTML=`<p class="kick">NEXT ONE · TEAM CHALLENGE</p><h2>Players, join now</h2>
     <div class="codebox"><p class="kick">CHALLENGE CODE</p><div class="c">${esc(fmtCode(S.code))}</div><div class="qr" id="qr"></div><div class="link">Scan, or go to <b>${esc(link.replace(/^https?:\/\//,''))}</b></div></div>
     <p class="mute">4 rounds · find 1 to 20, 30, 40, 50 · fastest total time wins</p>
     <div class="card"><p class="lab" id="cnt"></p><div class="plist" id="pl"></div></div>
     <p class="err" id="err"></p>
     <button class="go" id="start">Go! Start the race</button><button class="ghost" id="share">Share the join link</button><button class="ghost" id="cancel">Cancel this challenge</button>`;
     drawQR(link);$('start').onclick=startChallenge;
-    $('share').onclick=()=>{const t='Number Circle team challenge! Tap the link, type your first name, and wait for Coach to hit Go.\nCode: '+fmtCode(S.code)+'\n'+link;if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{$('share').textContent='Message copied'})};
+    $('share').onclick=()=>{const t='Next One team challenge! Tap the link, type your first name, and wait for Coach to hit Go.\nCode: '+fmtCode(S.code)+'\n'+link;if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{$('share').textContent='Message copied'})};
     $('cancel').onclick=()=>{let ok=true;try{ok=confirm('Cancel this challenge? Players who joined will be sent back.')}catch(e){}if(!ok)return;const c=S.code;S={};saveS();stopWatch();DB.api.del(chPath(c)).catch(()=>{});go('pick')};
     refresh();return}
-  if(view==='lb'){app.innerHTML=`<div class="lbhead"><div class="t"><p class="kick live" id="lk">● LIVE</p><h1 style="margin:0">Number Circle · Team challenge</h1><p class="mute" style="margin:0">Code <b style="color:var(--gold)">${esc(fmtCode(S.code))}</b> · 4 rounds · 20, 30, 40, 50</p></div>
+  if(view==='lb'){app.innerHTML=`<div class="lbhead"><div class="t"><p class="kick live" id="lk">● LIVE</p><h1 style="margin:0">Next One · Team challenge</h1><p class="mute" style="margin:0">Code <b style="color:var(--gold)">${esc(fmtCode(S.code))}</b> · 4 rounds · 20, 30, 40, 50</p></div>
     <div class="clock"><b id="clk">0:00</b><small id="clkl">race time</small></div></div><div id="podwrap"></div><div class="lb" id="lb"></div><div id="lbfoot"></div>`;refresh();return}
   if(view==='join'){const pre=norm(param('join')||'');
-    app.innerHTML=`<p class="kick">NUMBER CIRCLE · TEAM CHALLENGE</p><h2>Join the challenge</h2>
+    app.innerHTML=`<p class="kick">NEXT ONE · TEAM CHALLENGE</p><h2>Join the challenge</h2>
     <div class="card"><p class="lab">CHALLENGE CODE</p><input class="tx code" id="jc" value="${esc(fmtCode(pre))}" placeholder="FIND-42" autocomplete="off" autocapitalize="characters" maxlength="10"></div>
     <div class="card"><p class="lab">YOUR FIRST NAME</p><input class="tx" id="jn" value="${esc(S.lastName||'')}" placeholder="First name" autocomplete="given-name" maxlength="16"></div>
     <p class="err" id="err">${esc(errMsg)}</p><button class="go" id="jb">Join</button>${back}`;
     errMsg='';$('jb').onclick=joinChallenge;[$('jc'),$('jn')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')joinChallenge()}));return}
-  if(view==='wait'){app.innerHTML=`<p class="kick">NUMBER CIRCLE · TEAM CHALLENGE</p><h2>You're in, ${esc(S.name)}.</h2><p style="font-size:18px"><span class="pulse"></span>Waiting for Coach to hit Go…</p>
+  if(view==='wait'){app.innerHTML=`<p class="kick">NEXT ONE · TEAM CHALLENGE</p><h2>You're in, ${esc(S.name)}.</h2><p style="font-size:18px"><span class="pulse"></span>Waiting for Coach to hit Go…</p>
     <div class="card"><p class="lab" id="cnt"></p><div class="plist" id="pl"></div></div>
-    <div class="card"><p class="lab">HOW IT WORKS</p><ol class="how"><li>Tap the numbers in order: 1, 2, 3…</li><li>Four rounds: find 1 to 20, then 30, 40, 50.</li><li>Fastest total time wins. Everyone gets the same circles.</li><li>Stuck? It's there. Feel it. Breathe. Release.</li></ol></div>
+    <div class="card"><p class="lab">HOW IT WORKS</p><ol class="how"><li>Tap the numbers in order: 1, 2, 3…</li><li>Four rounds: find 1 to 20, then 30, 40, 50.</li><li>Fastest total time wins. Everyone gets the same circles.</li><li>Stuck? Feel it. Breathe. Release. Then look again.</li></ol></div>
     <button class="ghost" id="leave">Leave this challenge</button>`;
     $('leave').onclick=()=>{const p=mePath();S={lastName:S.name};saveS();stopWatch();DB.api.del(p).catch(()=>{});go('join')};refresh();return}
   if(view==='play'){app.innerHTML=gameHTML('<div class="mini"><p class="lab">LIVE TOP 3</p><div id="mini"></div></div>');teamPlay();refresh();return}
@@ -329,7 +345,7 @@ async function joinChallenge(){const code=norm($('jc').value),name=$('jn').value
   if(!code){err.textContent='Type the code your coach gave you.';return}if(!name){err.textContent='Type your first name.';return}
   b.disabled=true;b.textContent='Joining…';err.textContent='';
   try{await dbInit();const ch=await DB.api.get(chPath(code));if(!ch)throw{code:'nocode'};
-    if(ch.game!=='nc'){goTop(pageBase()+'?join='+code);return}
+    if(ch.game!=='nc'){goTop(EYES+'?join='+code);return}
     if(ch.status==='done')throw{code:'over'};
     const p=plPath(code)+'/'+DB.uid,me=await DB.api.get(p);
     if(!me)await DB.api.set(p,{name,pts:0,round:0,found:0,time:0,done:false,joined:DB.api.ts()});else if(me.name!==name)await DB.api.upd(p,{name});

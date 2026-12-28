@@ -373,7 +373,7 @@ async function joinChallenge(){
   try{await dbInit();
     const ch=await DB.api.get(chPath(code));
     if(!ch)throw{code:'nocode'};
-    if(ch.game==='nc'){try{window.top.location.href=soloUrl()+'?circle&join='+code}catch(e){location.href='?circle&join='+code}return}
+    if(ch.game==='nc'){const u='https://www.baselinemindset.ca/next-one?join='+code;try{window.top.location.href=u}catch(e){location.href=u}return}
     if(ch.status==='done'||(ch.endAt&&now()>ch.endAt))throw{code:'over'};
     const p=plPath(code)+'/'+DB.uid,me=await DB.api.get(p);
     if(!me)await DB.api.set(p,{name,pts:0,hits:0,reps:0,stk:0,best:0,joined:DB.api.ts()});
