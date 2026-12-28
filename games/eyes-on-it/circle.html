@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Number Circle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1522;--bg2:#12243a;--ink:#eaf3fb;--mute:#9fb4c8;--gold:#ffc83a;--line:#21405f;--good:#4fd18b;--bad:#ff6b5b;--navy:#0A1F3D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,#17314f 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding-block:clamp(12px,3vw,28px) 28px;padding-left:max(4vw,14px,env(safe-area-inset-left,0px));padding-right:max(4vw,14px,env(safe-area-inset-right,0px));text-align:center}
+.wrap.wide{max-width:1500px}
+.wrap.game{max-width:760px;padding-top:10px}
+.kick{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--mute);margin:0}
+.kick.live{color:var(--bad)}
+h1{font:800 clamp(38px,8vw,58px)/1 "Saira Condensed",Impact,sans-serif;margin:2px 0 6px;letter-spacing:.5px}
+h2{font:800 clamp(26px,5.5vw,34px)/1.1 "Saira Condensed",sans-serif;margin:0 0 6px}
+.mute{color:var(--mute)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;text-align:left}
+.card .lab{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--mute);margin:0 0 8px}
+.go{display:flex;align-items:center;justify-content:center;width:100%;font:800 24px/1 "Saira Condensed",sans-serif;letter-spacing:.5px;min-height:60px;padding:0 24px;border-radius:999px;border:0;background:var(--gold);color:#1b1300;cursor:pointer;margin-top:14px;box-shadow:0 6px 20px rgba(255,200,58,.25);text-decoration:none}
+.go:disabled{opacity:.4;cursor:default;box-shadow:none}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;background:none;border:1px solid var(--line);color:var(--mute);font:600 16px Inter,sans-serif;border-radius:999px;min-height:50px;margin-top:10px;cursor:pointer;text-decoration:none}
+.teamlink{display:inline-block;margin-top:14px;color:var(--gold);font:700 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px}
+.big2{display:grid;gap:12px;margin-top:18px}
+.choice{display:block;text-align:left;background:var(--bg2);border:1.5px solid var(--line);border-radius:18px;padding:18px;color:var(--ink);cursor:pointer;font:inherit;width:100%}
+.choice b{display:block;font:800 28px/1.05 "Saira Condensed",sans-serif;color:var(--gold)}
+.choice span{color:var(--mute);font-size:15px}
+input.tx{width:100%;font:700 22px Inter,sans-serif;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#0e1d2f;color:var(--ink)}
+input.tx.code{text-transform:uppercase;letter-spacing:.12em;font-family:"Saira Condensed",sans-serif;font-size:30px;font-weight:800}
+.err{color:var(--bad);font-weight:700;min-height:1.4em;margin:8px 0 0}
+.codebox{background:var(--bg2);border:2px solid var(--gold);border-radius:20px;padding:16px;margin:12px 0}
+.codebox .c{font:800 clamp(54px,14vw,80px)/1 "Saira Condensed",sans-serif;color:var(--gold);letter-spacing:.04em}
+.qr{display:flex;justify-content:center;margin:12px 0 4px}
+.qr canvas,.qr img{background:#fff;padding:8px;border-radius:12px;width:170px;height:170px}
+.link{font-size:14px;color:var(--mute);word-break:break-all}
+.plist{display:flex;flex-wrap:wrap;gap:8px}
+.pn{display:inline-flex;align-items:center;gap:6px;background:#0e1d2f;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px;font-weight:700}
+.pn button{width:30px;height:30px;border-radius:50%;border:0;background:var(--line);color:var(--ink);cursor:pointer;font-size:15px}
+.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--good);margin-right:8px;animation:pu 1.4s infinite}
+@keyframes pu{50%{opacity:.25}}
+ol.how{text-align:left;margin:0;padding-left:22px}
+ol.how li{margin:0 0 6px}
+/* game */
+.hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:4px}
+.hud .l{text-align:left;font-size:14px;color:var(--mute);line-height:1.25}
+.hud .l b{display:block;color:var(--ink);font-size:16px}
+.hud .r{text-align:right;font:800 28px/1 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.hud .r small{display:block;font:600 12px Inter,sans-serif;color:var(--mute)}
+.find{background:var(--gold);color:#1b1300;border-radius:16px;padding:4px 18px;min-width:118px}
+.find small{display:block;font:800 11px Inter,sans-serif;letter-spacing:.14em}
+.find b{display:block;font:800 40px/1 "Saira Condensed",sans-serif}
+.cue{height:30px;display:flex;align-items:center;justify-content:center;font:700 19px/1 "Saira Condensed",sans-serif;letter-spacing:.3px;color:var(--gold);opacity:0;transition:opacity .5s}
+.cue.on{opacity:1}
+.stage{position:relative;display:flex;justify-content:center}
+svg.ball{display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+svg.ball .cell{fill:transparent;stroke:#c3ced8;stroke-width:.55;cursor:pointer;transition:fill .15s}
+svg.ball .cell.done{fill:#ffe7a3}
+svg.ball .cell.miss{fill:#ffc9c3}
+svg.ball text{font-family:Inter,sans-serif;font-weight:800;fill:var(--navy);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+svg.ball text.done{fill:#b9a56b}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,18,30,.88);border-radius:24px;z-index:5;padding:14px}
+.over b{font:800 clamp(34px,8vw,52px)/1.05 "Saira Condensed",sans-serif;color:var(--gold)}
+.over span{font-size:17px;color:var(--ink);margin-top:6px}
+.splits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.splits div{background:#0e1d2f;border:1px solid var(--line);border-radius:12px;padding:8px 2px}
+.splits small{display:block;font-size:12px;color:var(--mute)}
+.splits strong{font:800 22px/1.1 "Saira Condensed",sans-serif}
+.total{font:800 clamp(60px,16vw,90px)/1 "Saira Condensed",sans-serif;color:var(--gold);margin:6px 0 0}
+.pb{display:inline-block;background:var(--good);color:#06240f;font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px;margin-top:6px}
+.mini{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:8px 14px;margin-top:10px;text-align:left}
+.mini .lab{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--mute);margin:0 0 2px}
+.mini .r{display:flex;justify-content:space-between;font-size:15px;padding:1px 6px;margin:0 -6px;border-radius:8px}
+.mini .r.me{background:rgba(255,200,58,.13)}
+.mini .r b.n{color:var(--gold);margin-right:8px}
+.count{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,12,20,.92)}
+.count b{font:800 clamp(120px,40vw,260px)/1 "Saira Condensed",sans-serif;color:var(--gold)}
+.count span{font-size:18px;color:var(--mute)}
+/* leaderboard */
+.lbhead{display:flex;align-items:center;gap:16px;text-align:left;flex-wrap:wrap}
+.lbhead .t{flex:1 1 300px}
+.clock{background:var(--bg2);border:2px solid var(--gold);border-radius:20px;padding:6px 26px;text-align:center}
+.clock b{display:block;font:800 clamp(54px,9vw,88px)/1 "Saira Condensed",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.clock small{color:var(--mute)}
+.lb{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.lr{display:grid;grid-template-columns:52px minmax(0,1.2fr) minmax(0,2fr) 150px 100px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:7px 16px;text-align:left}
+.lr.h{border:0;padding-top:0;padding-bottom:0;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--mute)}
+.lr.t{background:var(--bg2)}
+.lr.t1{border:2px solid var(--gold)}
+.lr .k{font:800 30px/1 "Saira Condensed",sans-serif;color:var(--mute)}
+.lr.t .k{color:var(--gold)}
+.lr .nm{font-size:clamp(17px,2vw,22px);font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.lr .bar i{display:block;height:100%;border-radius:999px;background:#2a87b5;transition:width .5s}
+.lr.t .bar i{background:var(--gold)}
+.lr .st{text-align:right;font-size:17px}
+.lr .st.fin{color:var(--good);font-weight:800}
+.lr .p{text-align:right;font:800 28px/1 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.lr.h .p,.lr.h .st{font:800 12px Inter,sans-serif;letter-spacing:.1em;color:var(--mute)}
+@media (max-width:700px){.lr{grid-template-columns:36px minmax(0,1fr) 92px 70px;padding:7px 12px}.lr .bar{display:none}.lr .st{font-size:14px}}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:16px auto 6px;max-width:460px}
+.pod .n{font-weight:800;font-size:17px;margin:0 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .blk{border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1300}
+.pod .blk b{font:800 44px/1 "Saira Condensed",sans-serif}
+.pod .blk small{font-weight:800;font-size:14px}
+.p1{height:150px;background:linear-gradient(180deg,#ffd75a,#e0a10f);box-shadow:0 0 26px rgba(255,200,58,.35)}
+.p2{height:112px;background:linear-gradient(180deg,#e0b43c,#9b7a22)}
+.p3{height:88px;background:linear-gradient(180deg,#2f97c6,#1e6f99);color:#fff!important}
+.close{font:800 clamp(36px,9vw,48px)/1.05 "Saira Condensed",sans-serif;color:var(--gold);margin:20px 0 4px}
+.offer{font-size:14px;color:var(--mute);margin-top:14px}
+.offer a{color:var(--gold);font-weight:700}
+.back{display:inline-block;margin-top:18px;color:var(--mute);font-size:14px}
+</style>
+</head><body>
+<main class="wrap" id="nc-app"><p class="mute">Loading…</p></main>
+<script>
+{
+const FB_CFG={apiKey:"AIzaSyBmPZAN8iBrJBwMZn6g2P_-ZPIxXLX1HW0",authDomain:"process-point-board-mindset.firebaseapp.com",projectId:"process-point-board-mindset",storageBucket:"process-point-board-mindset.firebasestorage.app",messagingSenderId:"1007391801719",appId:"1:1007391801719:web:58b16b5a1a4dc83f952172"};
+const FBV='10.12.2';
+const ROUNDS=[20,30,40,50],TOTAL=ROUNDS.reduce((a,b)=>a+b,0);
+const STUCK_MS=3000;
+const WORDS=['FIND','SPOT','SCAN','SEEK','CALM','LOCK'];
+const SITE='https://www.baselinemindset.ca/eyes-on-it';
+const app=document.getElementById('nc-app');
+const $=id=>app.querySelector('#'+id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fmtCode=c=>String(c||'').replace(/^([A-Z]+)(\d+)$/,'$1-$2');
+const fmt=ms=>{ms=Math.max(0,ms||0);const s=ms/1000,m=Math.floor(s/60);return m+':'+(s%60).toFixed(1).padStart(4,'0')};
+const fmtS=ms=>{const s=Math.max(0,Math.ceil((ms||0)/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function pageUrl(){let h='';try{h=window.top.location.href}catch(e){}if(!h||h.indexOf('http')!==0)h=location.href;return h}
+function pageBase(){const h=pageUrl();if(h.indexOf('http')!==0||/github\.io|127\.0\.0\.1|localhost/.test(h))return SITE;return h.split('#')[0].split('?')[0].replace('://baselinemindset.ca','://www.baselinemindset.ca')}
+function param(k){try{const v=new URL(pageUrl()).searchParams.get(k);if(v!==null)return v}catch(e){}return new URLSearchParams(location.search).get(k)}
+function hasParam(k){try{if(new URL(pageUrl()).searchParams.has(k))return true}catch(e){}return new URLSearchParams(location.search).has(k)}
+const soloUrl=()=>pageBase()+'?circle',teamUrl=()=>pageBase()+'?circle&team',joinUrl=c=>pageBase()+'?circle&join='+c,eyesUrl=()=>pageBase();
+function goTop(u){try{window.top.location.href=u}catch(e){location.href=u}}
+
+/* ---------- seeded circle layout ---------- */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const RAD=100;let EY=1.16;
+const RIM=(()=>{const p=[];for(let i=0;i<96;i++){const a=i/96*2*Math.PI;p.push([RAD*Math.cos(a),RAD*Math.sin(a)])}return p})();
+function clip(poly,p,q){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,nx=q[0]-p[0],ny=q[1]-p[1],f=v=>(v[0]-mx)*nx+(v[1]-my)*ny,out=[];
+  for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],fa=f(a),fb=f(b);if(fa<=0)out.push(a);if((fa<=0)!==(fb<=0)){const t=fa/(fa-fb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return out}
+function cellsOf(pts){return pts.map((p,i)=>{let poly=RIM;for(let j=0;j<pts.length;j++){if(j===i)continue;const q=pts[j];if(Math.hypot(q[0]-p[0],q[1]-p[1])>140)continue;poly=clip(poly,p,q);if(!poly.length)break}return poly})}
+function centroid(poly){let A=0,cx=0,cy=0;for(let i=0;i<poly.length;i++){const[a,b]=poly[i],[c,d]=poly[(i+1)%poly.length],k=a*d-c*b;A+=k;cx+=(a+c)*k;cy+=(b+d)*k}A/=2;if(Math.abs(A)<1e-6)return poly[0];return[cx/(6*A),cy/(6*A)]}
+function layout(n,seed){const r=rng(seed),pts=[],inC=()=>{let x,y;do{x=(r()*2-1)*RAD*.92;y=(r()*2-1)*RAD*.92}while(x*x+y*y>(RAD*.92)**2);return[x,y]};
+  pts.push(inC());while(pts.length<n){let best=null,bd=-1;for(let k=0;k<24;k++){const c=inC();let d=1e9;for(const p of pts)d=Math.min(d,Math.hypot(c[0]-p[0],c[1]-p[1]));if(d>bd){bd=d;best=c}}pts.push(best)}
+  let cells=cellsOf(pts);for(let it=0;it<4;it++){for(let i=0;i<n;i++)pts[i]=centroid(cells[i]);cells=cellsOf(pts)}
+  const nums=[...Array(n)].map((_,i)=>i+1);for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[nums[i],nums[j]]=[nums[j],nums[i]]}
+  return cells.map((c,i)=>({num:nums[i],poly:c.map(([x,y])=>[x,y*EY]),c:(([x,y])=>[x,y*EY])(centroid(c))}))}
+function seamPath(side){const s=side,ry=RAD*EY;return`M ${s*34} ${-ry*.95} C ${s*74} ${-ry*.42}, ${s*74} ${ry*.42}, ${s*34} ${ry*.95}`}
+function ballSVG(cells,n){const fs={20:15,30:13,40:11.5,50:10.5}[n]||11,ry=RAD*EY;
+  return`<svg class="ball" id="ball" viewBox="${-RAD-3} ${-ry-3} ${2*RAD+6} ${2*ry+6}" aria-label="Number circle">
+  <defs><radialGradient id="ncg" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#f6f3ec"/><stop offset="1" stop-color="#e7e1d4"/></radialGradient></defs>
+  <ellipse cx="0" cy="0" rx="${RAD+1.5}" ry="${ry+1.5}" fill="url(#ncg)" stroke="#d8d1c2" stroke-width="1.5"/>
+  ${cells.map((c,i)=>`<polygon class="cell" data-i="${i}" points="${c.poly.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ')}"/>`).join('')}
+  <g pointer-events="none" opacity=".24">${[-1,1].map(s=>`<path d="${seamPath(s)}" fill="none" stroke="#c4473f" stroke-width=".8"/><path d="${seamPath(s)}" fill="none" stroke="#c4473f" stroke-width="3.2" stroke-dasharray=".9 3.1"/>`).join('')}</g>
+  ${cells.map((c,i)=>`<text id="t${i}" x="${c.c[0].toFixed(2)}" y="${c.c[1].toFixed(2)}" font-size="${fs}">${c.num}</text>`).join('')}</svg>`}
+
+/* ---------- the game engine (used solo and in team) ---------- */
+const E={on:false,round:0,next:1,cells:null,rStart:0,lastHit:0,splits:[],acc:0,onHit:null,onRound:null,onDone:null,seed:''};
+let cueTimer=null;
+function sizeBall(){const svg=$('ball'),st=$('stage');if(!svg||!st)return;const top=st.getBoundingClientRect().top,extra=E.team?92:18;
+  const h=Math.max(260,window.innerHeight-top-extra),w=Math.min(st.clientWidth,h/((EY*RAD+3)/(RAD+3)));svg.style.width=w+'px';svg.style.height=(w*(EY*RAD+3)/(RAD+3))+'px'}
+function setEY(){const st=$('stage');if(!st)return;const top=st.getBoundingClientRect().top,extra=E.team?92:18,h=Math.max(260,window.innerHeight-top-extra),w=Math.max(200,st.clientWidth);EY=Math.min(1.55,Math.max(1,h/w-.04))}
+function drawRound(){const n=ROUNDS[E.round];setEY();E.cells=layout(n,hash(E.seed+'|'+E.round));$('stage').innerHTML=ballSVG(E.cells,n);sizeBall();
+  $('ball').addEventListener('pointerdown',ev=>{const t=ev.target.closest&&ev.target.closest('.cell');if(t)tap(+t.dataset.i,t)});
+  $('rl').innerHTML=`<b>Round ${E.round+1} of ${ROUNDS.length}</b>Find 1 to ${n}`;$('fn').textContent=E.next}
+function tap(i,el){if(!E.on)return;const c=E.cells[i];
+  if(c.num===E.next){el.classList.add('done');$('t'+i).classList.add('done');E.next++;E.lastHit=performance.now();cue(false);
+    if(E.onHit)E.onHit();
+    if(E.next>ROUNDS[E.round])return endRound();$('fn').textContent=E.next}
+  else if(c.num>=E.next){el.classList.add('miss');setTimeout(()=>el.classList.remove('miss'),260)}}
+function cue(on){const c=$('cue');if(c)c.classList.toggle('on',!!on)}
+function elapsed(){return E.acc+(E.on?performance.now()-E.rStart:0)}
+async function endRound(){E.on=false;const t=performance.now()-E.rStart;E.splits.push(t);E.acc+=t;cue(false);
+  if(E.onRound)E.onRound();
+  if(E.round>=ROUNDS.length-1){if(E.onDone)E.onDone();return}
+  const o=document.createElement('div');o.className='over';o.innerHTML=`<b>Round ${E.round+1}: ${fmt(t)}</b><span>Next: find 1 to ${ROUNDS[E.round+1]}</span>`;$('stage').appendChild(o);
+  await sleep(2200);if(!$('stage'))return;E.round++;E.next=1;drawRound();startRound()}
+function startRound(){E.on=true;E.rStart=performance.now();E.lastHit=E.rStart}
+function gameHTML(top){return`<div class="hud"><div class="l" id="rl"></div><div class="find"><small>FIND</small><b id="fn">1</b></div><div class="r"><span id="tm">0:00.0</span><small id="tml">time</small></div></div>
+  <div class="cue" id="cue">Feel it. Breathe. Release.</div><div class="stage" id="stage"></div>${top||''}`}
+setInterval(()=>{if(!E.on)return;const t=$('tm');if(t)t.textContent=fmt(elapsed());if(performance.now()-E.lastHit>STUCK_MS)cue(true)},100);
+window.addEventListener('resize',()=>{clearTimeout(cueTimer);cueTimer=setTimeout(sizeBall,120)});
+
+/* ---------- solo ---------- */
+let best={};try{best=JSON.parse(localStorage.getItem('nc_best')||'{}')||{}}catch(e){best={}}
+function soloStart(){app.className='wrap';
+  app.innerHTML=`<p class="kick">BASELINE MINDSET · FOCUS REP</p><h1>Number Circle</h1>
+  <div class="card"><ol class="how"><li>Tap the numbers <b>in order</b>: 1, 2, 3…</li><li>Four rounds back to back: find 1 to <b>20</b>, then <b>30</b>, <b>40</b>, <b>50</b>.</li><li>The clock counts up. Beat your time.</li><li>Stuck? It's there. Feel it. Breathe. Release. Then look again.</li></ol></div>
+  ${best.total?`<p class="mute">Your best: <b style="color:var(--gold)">${fmt(best.total)}</b></p>`:''}
+  <button class="go" id="st">Start</button>
+  <a class="teamlink" href="${esc(teamUrl())}">Team challenge: play your teammates live ›</a><br>
+  <a class="back" href="${esc(eyesUrl())}">‹ Eyes on It (the cups game)</a>`;
+  $('st').onclick=soloPlay}
+function soloPlay(){app.className='wrap game';app.innerHTML=gameHTML();
+  Object.assign(E,{team:false,round:0,next:1,splits:[],acc:0,seed:'solo'+Date.now(),onHit:null,onRound:null,onDone:soloDone});
+  drawRound();const o=document.createElement('div');o.className='over';o.innerHTML='<b>3</b><span>Eyes ready</span>';$('stage').appendChild(o);
+  (async()=>{for(const k of['3','2','1']){o.firstChild.textContent=k;await sleep(700)}o.remove();startRound()})()}
+function soloDone(){const tot=E.acc,pb=!best.total||tot<best.total;if(pb){best.total=tot;best.splits=E.splits.slice()}try{localStorage.setItem('nc_best',JSON.stringify(best))}catch(e){}
+  app.className='wrap';
+  app.innerHTML=`<p class="kick">ALL 4 ROUNDS</p><div class="total">${fmt(tot)}</div>${pb?'<span class="pb">New best</span>':`<p class="mute" style="margin:4px 0 0">Best: ${fmt(best.total)}</p>`}
+  <div class="card"><p class="lab">YOUR ROUNDS</p><div class="splits">${E.splits.map((s,i)=>`<div><small>1–${ROUNDS[i]}</small><strong>${fmt(s)}</strong></div>`).join('')}</div></div>
+  <p class="close">Done. Phone down.<br>Go compete.</p>
+  <button class="go" id="again">Go again</button>
+  <p class="offer">Take the reset into the game: <a href="https://coachkrismpm7.systeme.io/reset-card" target="_blank" rel="noopener">get the free Core 4 Reset Card</a>. Under 18? Ask a parent to grab it.</p>
+  <a class="teamlink" href="${esc(teamUrl())}">Team challenge ›</a>`;
+  $('again').onclick=soloPlay}
+
+/* ---------- database (same Firebase project and challenge rules as Eyes on It) ---------- */
+let S={};try{S=JSON.parse(localStorage.getItem('nc_team')||'{}')||{}}catch(e){S={}}
+function saveS(){try{localStorage.setItem('nc_team',JSON.stringify(S))}catch(e){}}
+const DB={ready:null,uid:null,off:0,api:null};
+function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el)})}
+function makeApi(fb,db){return{get:p=>db.doc(p).get().then(d=>d.exists?d.data():null),set:(p,d)=>db.doc(p).set(d),upd:(p,d)=>db.doc(p).update(d),del:p=>db.doc(p).delete(),
+  watch:(p,cb,er)=>db.doc(p).onSnapshot(d=>cb(d.exists?d.data():null),er),watchCol:(p,cb,er)=>db.collection(p).onSnapshot(q=>cb(q.docs.map(x=>Object.assign({id:x.id},x.data()))),er),ts:()=>fb.firestore.FieldValue.serverTimestamp()}}
+const tsMs=v=>v&&v.toMillis?v.toMillis():(typeof v==='number'?v:null);
+function dbInit(){if(DB.ready)return DB.ready;
+  if(window.__eoiFake){DB.api=window.__eoiFake;DB.ready=DB.api.init().then(u=>{DB.uid=u;return clockSync()});return DB.ready}
+  const have=window.firebase&&window.firebase.auth&&window.firebase.firestore;
+  DB.ready=(have?Promise.resolve():loadScript('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-app-compat.js').then(()=>Promise.all([loadScript('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-auth-compat.js'),loadScript('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-firestore-compat.js')])))
+  .then(()=>{const fb=window.firebase;if(!fb.apps.length)fb.initializeApp(FB_CFG);const auth=fb.auth();DB.api=makeApi(fb,fb.firestore());
+    return new Promise((res,rej)=>{let asked=false;const un=auth.onAuthStateChanged(u=>{if(u){un();res(u.uid)}else if(!asked){asked=true;auth.signInAnonymously().catch(e=>{un();rej(e)})}})})})
+  .then(uid=>{DB.uid=uid;return clockSync()});DB.ready.catch(()=>{DB.ready=null});return DB.ready}
+async function clockSync(){try{const a=Date.now();await DB.api.set('eoiClock/'+DB.uid,{t:DB.api.ts()});const d=await DB.api.get('eoiClock/'+DB.uid);const b=Date.now();const t=d&&tsMs(d.t);if(t)DB.off=t-(a+b)/2}catch(e){}}
+const now=()=>Date.now()+DB.off;
+function dbErr(e){const c=e&&e.code||'';if(c==='permission-denied')return'The challenge database said no. Coach: check the Firebase rules.';if(c==='unavailable')return'No connection right now. Check your Wi-Fi or data and try again.';if(/auth\//.test(c))return'Guest sign-in is off in Firebase. Coach: check Authentication → Anonymous.';return'Something went wrong. Check your connection and try again.'}
+
+/* ---------- team challenge ---------- */
+let CH=null,PL=[],plLoaded=false,un1=null,un2=null,view='',errMsg='',pushT=0,pushTimer=null;
+const chPath=c=>'eoiChallenges/'+c,plPath=c=>'eoiChallenges/'+c+'/players',mePath=()=>plPath(S.code)+'/'+DB.uid;
+function stopWatch(){if(un1)un1();if(un2)un2();un1=un2=null;CH=null;PL=[];plLoaded=false}
+function watch(code){stopWatch();un1=DB.api.watch(chPath(code),d=>{CH=d;update()},e=>{errMsg=dbErr(e);update()});un2=DB.api.watchCol(plPath(code),l=>{PL=l;plLoaded=true;update()},e=>{errMsg=dbErr(e);update()})}
+function ranked(){return PL.slice().sort((a,b)=>{if(!!b.done!==!!a.done)return b.done?1:-1;if(a.done&&b.done)return(a.fin||0)-(b.fin||0);return(b.pts||0)-(a.pts||0)||(a.time||0)-(b.time||0)})}
+function status(p){if(p.done)return fmt(p.fin);const r=p.round||0,f=p.found||0;return(p.pts?`Round ${r+1} · ${f}/${ROUNDS[r]}`:'Ready')}
+function phase(){if(!CH)return'gone';if(CH.status==='lobby')return'lobby';if(CH.status==='done')return'done';if(CH.status==='live')return now()<CH.startAt?'count':'live';return'lobby'}
+function go(v){view=v;render()}
+function update(){if(!S.code){render();return}
+  if(CH&&CH.game!=='nc'){const c=S.code;S={};saveS();stopWatch();goTop(pageBase()+'?join='+c);return}
+  const ph=phase();
+  if(S.role==='coach'){
+    if(CH&&CH.host!==DB.uid){S={};saveS();stopWatch();go('pick');return}
+    if(ph==='gone'){if(view==='lobby'||view==='lb'){S={};saveS();stopWatch();go('pick')}return}
+    if(ph==='live'&&PL.length&&PL.every(p=>p.done)&&CH.status==='live'){CH.status='done';DB.api.upd(chPath(S.code),{status:'done'}).catch(()=>{})}
+    const want=ph==='lobby'?'lobby':'lb';if(view!==want)go(want);else refresh()}
+  else{
+    if(ph==='gone'){if(view){S={};saveS();stopWatch();errMsg='That challenge was closed by the coach.';go('join')}return}
+    const me=PL.find(p=>p.id===DB.uid);
+    if(plLoaded&&!me&&view!=='join'){S={};saveS();stopWatch();errMsg='The coach removed you from that challenge.';go('join');return}
+    let want=ph==='lobby'?'wait':'play';
+    if(me&&me.done)want='done';
+    if(ph==='done')want='done';
+    if(view!==want){if(view==='play'&&want==='done'&&E.on){E.on=false;pushNow()}go(want)}else refresh()}}
+function render(){
+  app.className='wrap'+(view==='lb'?' wide':view==='play'?' game':'');
+  const back=`<a class="back" href="${esc(soloUrl())}">‹ Back to the solo game</a>`;
+  if(view==='pick'){app.innerHTML=`<p class="kick">NUMBER CIRCLE</p><h1>Team challenge</h1><p class="mute">Everyone gets the same four circles. Fastest through all four rounds wins.</p>
+    <div class="big2"><button class="choice" id="bC"><b>I'm the coach</b><span>Create a challenge and show the leaderboard.</span></button><button class="choice" id="bP"><b>I'm a player</b><span>Join with the code or link your coach sends.</span></button></div>${back}`;
+    $('bC').onclick=createChallenge;$('bP').onclick=()=>go('join');return}
+  if(view==='creating'){app.innerHTML=`<p class="kick">NUMBER CIRCLE · TEAM CHALLENGE</p><h2>Creating your challenge…</h2><p class="err" id="err">${esc(errMsg)}</p>${errMsg?'<button class="go" id="retry">Try again</button>':''}${back}`;if(errMsg){$('retry').onclick=createChallenge;errMsg=''}return}
+  if(view==='lobby'){const link=joinUrl(S.code);
+    app.innerHTML=`<p class="kick">NUMBER CIRCLE · TEAM CHALLENGE</p><h2>Players, join now</h2>
+    <div class="codebox"><p class="kick">CHALLENGE CODE</p><div class="c">${esc(fmtCode(S.code))}</div><div class="qr" id="qr"></div><div class="link">Scan, or go to <b>${esc(link.replace(/^https?:\/\//,''))}</b></div></div>
+    <p class="mute">4 rounds · find 1 to 20, 30, 40, 50 · fastest total time wins</p>
+    <div class="card"><p class="lab" id="cnt"></p><div class="plist" id="pl"></div></div>
+    <p class="err" id="err"></p>
+    <button class="go" id="start">Go! Start the race</button><button class="ghost" id="share">Share the join link</button><button class="ghost" id="cancel">Cancel this challenge</button>`;
+    drawQR(link);$('start').onclick=startChallenge;
+    $('share').onclick=()=>{const t='Number Circle team challenge! Tap the link, type your first name, and wait for Coach to hit Go.\nCode: '+fmtCode(S.code)+'\n'+link;if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{$('share').textContent='Message copied'})};
+    $('cancel').onclick=()=>{let ok=true;try{ok=confirm('Cancel this challenge? Players who joined will be sent back.')}catch(e){}if(!ok)return;const c=S.code;S={};saveS();stopWatch();DB.api.del(chPath(c)).catch(()=>{});go('pick')};
+    refresh();return}
+  if(view==='lb'){app.innerHTML=`<div class="lbhead"><div class="t"><p class="kick live" id="lk">● LIVE</p><h1 style="margin:0">Number Circle · Team challenge</h1><p class="mute" style="margin:0">Code <b style="color:var(--gold)">${esc(fmtCode(S.code))}</b> · 4 rounds · 20, 30, 40, 50</p></div>
+    <div class="clock"><b id="clk">0:00</b><small id="clkl">race time</small></div></div><div id="podwrap"></div><div class="lb" id="lb"></div><div id="lbfoot"></div>`;refresh();return}
+  if(view==='join'){const pre=norm(param('join')||'');
+    app.innerHTML=`<p class="kick">NUMBER CIRCLE · TEAM CHALLENGE</p><h2>Join the challenge</h2>
+    <div class="card"><p class="lab">CHALLENGE CODE</p><input class="tx code" id="jc" value="${esc(fmtCode(pre))}" placeholder="FIND-42" autocomplete="off" autocapitalize="characters" maxlength="10"></div>
+    <div class="card"><p class="lab">YOUR FIRST NAME</p><input class="tx" id="jn" value="${esc(S.lastName||'')}" placeholder="First name" autocomplete="given-name" maxlength="16"></div>
+    <p class="err" id="err">${esc(errMsg)}</p><button class="go" id="jb">Join</button>${back}`;
+    errMsg='';$('jb').onclick=joinChallenge;[$('jc'),$('jn')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')joinChallenge()}));return}
+  if(view==='wait'){app.innerHTML=`<p class="kick">NUMBER CIRCLE · TEAM CHALLENGE</p><h2>You're in, ${esc(S.name)}.</h2><p style="font-size:18px"><span class="pulse"></span>Waiting for Coach to hit Go…</p>
+    <div class="card"><p class="lab" id="cnt"></p><div class="plist" id="pl"></div></div>
+    <div class="card"><p class="lab">HOW IT WORKS</p><ol class="how"><li>Tap the numbers in order: 1, 2, 3…</li><li>Four rounds: find 1 to 20, then 30, 40, 50.</li><li>Fastest total time wins. Everyone gets the same circles.</li><li>Stuck? It's there. Feel it. Breathe. Release.</li></ol></div>
+    <button class="ghost" id="leave">Leave this challenge</button>`;
+    $('leave').onclick=()=>{const p=mePath();S={lastName:S.name};saveS();stopWatch();DB.api.del(p).catch(()=>{});go('join')};refresh();return}
+  if(view==='play'){app.innerHTML=gameHTML('<div class="mini"><p class="lab">LIVE TOP 3</p><div id="mini"></div></div>');teamPlay();refresh();return}
+  if(view==='done'){app.innerHTML=`<p class="kick" id="dk">RESULTS</p><h1 id="dh">Challenge results</h1><div id="podwrap"></div><div id="mine"></div>
+    <p class="close">Done. Phone down.<br>Go compete.</p>
+    <p class="offer">Take the reset into the game: <a href="https://coachkrismpm7.systeme.io/reset-card" target="_blank" rel="noopener">get the free Core 4 Reset Card</a>. Under 18? Ask a parent to grab it.</p>
+    <a class="back" href="#" id="again">Join another challenge</a>`;
+    $('again').onclick=e=>{e.preventDefault();S={lastName:S.name};saveS();stopWatch();go('join')};refresh();return}
+}
+function plist(){const l=PL.slice().sort((a,b)=>(tsMs(a.joined)||9e15)-(tsMs(b.joined)||9e15)),coach=S.role==='coach';
+  return l.length?l.map(p=>`<span class="pn">${esc(p.name)}${coach?`<button data-k="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button>`:''}</span>`).join(''):'<span class="mute">No one yet. Share the code.</span>'}
+function podium(r){r=r.filter(p=>p.done);if(!r.length)return'';const t=[r[1],r[0],r[2]],cls=['p2','p1','p3'],nums=[2,1,3];
+  return`<div class="pod">${t.map((p,i)=>p?`<div><p class="n"${i===1?' style="color:var(--gold)"':''}>${esc(p.name)}</p><div class="blk ${cls[i]}"><b>${nums[i]}</b><small>${fmt(p.fin)}</small></div></div>`:'<div></div>').join('')}</div>`}
+function refresh(){
+  if(view==='lobby'||view==='wait'){if($('pl')){$('pl').innerHTML=plist();$('cnt').textContent=PL.length+(PL.length===1?' PLAYER':' PLAYERS')+' JOINED';
+      app.querySelectorAll('#pl button[data-k]').forEach(b=>b.onclick=()=>DB.api.del(plPath(S.code)+'/'+b.dataset.k).catch(()=>{}))}
+    if($('start'))$('start').disabled=!PL.length;return}
+  if(view==='lb'){const r=ranked(),done=phase()==='done';
+    $('lb').innerHTML=`<div class="lr h"><span>RANK</span><span>PLAYER</span><span></span><span class="st">WHERE</span><span class="p">FOUND</span></div>`+
+      (r.length?r.map((p,i)=>`<div class="lr${i<3?' t':''}${i===0&&p.done?' t1':''}"><span class="k">${i+1}</span><span class="nm">${esc(p.name)}</span><span class="bar"><i style="width:${Math.round(100*(p.pts||0)/TOTAL)}%"></i></span><span class="st${p.done?' fin':''}">${p.done?'✓ '+fmt(p.fin):esc(status(p))}</span><span class="p">${p.pts||0}</span></div>`).join(''):'<p class="mute">No players.</p>');
+    $('podwrap').innerHTML=done?podium(r):'';$('lk').textContent=done?'FINAL':'● LIVE';$('lk').className='kick'+(done?'':' live');
+    if(!done&&!$('endc')){$('lbfoot').innerHTML=`<div style="max-width:420px;margin:14px auto 0"><button class="ghost" id="endc">End the challenge now</button></div>`;$('endc').onclick=()=>{CH.status='done';DB.api.upd(chPath(S.code),{status:'done'}).catch(()=>{});refresh()}}
+    if(done&&!$('newc')){const f=r.reduce((s,p)=>s+(p.pts||0),0);$('lbfoot').innerHTML=`<p class="mute" style="font-size:18px;margin-top:14px">Team: <b style="color:var(--gold)">${f} numbers found</b> · ${r.filter(p=>p.done).length} of ${r.length} finished all four rounds</p><div style="max-width:420px;margin:0 auto"><button class="go" id="newc">New challenge</button></div>`;$('newc').onclick=()=>{S={};saveS();stopWatch();go('pick')}}
+    tick();return}
+  if(view==='play'){const r=ranked(),i=r.findIndex(p=>p.id===DB.uid);
+    if($('mini'))$('mini').innerHTML=r.slice(0,3).map((p,k)=>`<div class="r${p.id===DB.uid?' me':''}"><span><b class="n">${k+1}</b>${esc(p.name)}${p.id===DB.uid?' (you)':''}</span><span>${esc(status(p))}</span></div>`).join('')+(i>=3?`<div class="r me"><span><b class="n">${i+1}</b>${esc(r[i].name)} (you)</span><span>${esc(status(r[i]))}</span></div>`:'');return}
+  if(view==='done'){const r=ranked(),i=r.findIndex(p=>p.id===DB.uid),me=r[i]||{},over=phase()==='done';
+    $('dk').textContent=over?'FINAL':'YOU FINISHED · OTHERS STILL GOING';
+    $('podwrap').innerHTML=podium(r);
+    $('mine').innerHTML=`<div class="card"><p class="lab">YOUR RACE</p><div style="text-align:center"><div class="total" style="font-size:56px">${me.done?fmt(me.fin):(me.pts||0)+' / '+TOTAL}</div><p class="mute" style="margin:2px 0 8px">${me.done?ordinal(i+1)+' of '+r.length:'numbers found'}</p></div>
+      ${me.splits&&me.splits.length?`<div class="splits">${me.splits.map((s,k)=>`<div><small>1–${ROUNDS[k]}</small><strong>${fmt(s)}</strong></div>`).join('')}</div>`:''}</div>`}
+}
+const ordinal=n=>n+(n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+function drawQR(text){const el=$('qr');if(!el)return;const draw=()=>{try{el.innerHTML='';new window.QRCode(el,{text,width:340,height:340,colorDark:'#0b1522',colorLight:'#ffffff'})}catch(e){}};
+  if(window.QRCode)draw();else loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js').then(draw).catch(()=>{el.remove()})}
+async function createChallenge(){view='creating';errMsg='';render();
+  try{await dbInit();let code='';for(let i=0;i<6&&!code;i++){const c=WORDS[Math.floor(Math.random()*WORDS.length)]+(10+Math.floor(Math.random()*90));if(!(await DB.api.get(chPath(c))))code=c}
+    if(!code)throw{code:'busy'};
+    await DB.api.set(chPath(code),{game:'nc',host:DB.uid,rounds:ROUNDS,status:'lobby',startAt:null,created:DB.api.ts()});
+    S={role:'coach',code};saveS();view='lobby';watch(code);render()}catch(e){errMsg=dbErr(e);render()}}
+async function startChallenge(){const b=$('start');b.disabled=true;b.textContent='Starting…';
+  try{await DB.api.upd(chPath(S.code),{status:'live',startAt:now()+4500})}catch(e){$('err').textContent=dbErr(e);b.disabled=false;b.textContent='Go! Start the race'}}
+async function joinChallenge(){const code=norm($('jc').value),name=$('jn').value.trim().replace(/\s+/g,' ').slice(0,16),err=$('err'),b=$('jb');
+  if(!code){err.textContent='Type the code your coach gave you.';return}if(!name){err.textContent='Type your first name.';return}
+  b.disabled=true;b.textContent='Joining…';err.textContent='';
+  try{await dbInit();const ch=await DB.api.get(chPath(code));if(!ch)throw{code:'nocode'};
+    if(ch.game!=='nc'){goTop(pageBase()+'?join='+code);return}
+    if(ch.status==='done')throw{code:'over'};
+    const p=plPath(code)+'/'+DB.uid,me=await DB.api.get(p);
+    if(!me)await DB.api.set(p,{name,pts:0,round:0,found:0,time:0,done:false,joined:DB.api.ts()});else if(me.name!==name)await DB.api.upd(p,{name});
+    S={role:'player',code,name,lastName:name};saveS();view='';watch(code)}
+  catch(e){err.textContent=e&&e.code==='nocode'?'No challenge with that code. Check it with your coach.':e&&e.code==='over'?'That challenge is already over.':dbErr(e);b.disabled=false;b.textContent='Join'}}
+function myData(){const pts=ROUNDS.slice(0,E.round).reduce((a,b)=>a+b,0)+(E.next-1);return{pts,round:E.round,found:E.next-1,time:Math.round(elapsed())}}
+function pushNow(){clearTimeout(pushTimer);pushT=Date.now();if(!S.code)return;DB.api.upd(mePath(),myData()).catch(()=>{})}
+function pushSoon(){if(Date.now()-pushT>1500)pushNow();else{clearTimeout(pushTimer);pushTimer=setTimeout(pushNow,1500)}}
+let countEl=null;
+function showCount(ms){if(!countEl){countEl=document.createElement('div');countEl.className='count';countEl.innerHTML='<b></b><span>Eyes ready</span>';document.body.appendChild(countEl)}countEl.firstChild.textContent=Math.ceil(ms/1000)-1>0?Math.ceil(ms/1000)-1:'GO'}
+function hideCount(){if(countEl){countEl.remove();countEl=null}}
+async function teamPlay(){const me=PL.find(p=>p.id===DB.uid)||{};
+  Object.assign(E,{team:true,round:Math.min(me.round||0,ROUNDS.length-1),next:1,splits:me.splits||[],acc:me.time||0,seed:'team|'+S.code,onHit:pushSoon,
+    onRound:()=>{const d=myData();d.splits=E.splits.slice();if(E.round>=ROUNDS.length-1){d.done=true;d.fin=Math.round(E.acc);d.pts=TOTAL}DB.api.upd(mePath(),d).catch(()=>{})},
+    onDone:()=>{view='done';render()}});
+  E.splits=E.splits.slice(0,E.round);
+  drawRound();
+  while(CH&&now()<CH.startAt){showCount(CH.startAt-now());await sleep(150)}hideCount();
+  if(view==='play')startRound()}
+function tick(){if(!CH)return;const t=now();
+  if(view==='lb'){if(CH.status==='live'&&t<CH.startAt)showCount(CH.startAt-t);else hideCount();
+    const c=$('clk');if(c&&CH.startAt){const r=ranked(),last=r.filter(p=>p.done).reduce((m,p)=>Math.max(m,p.fin||0),0);c.textContent=CH.status==='done'?fmtS(Math.max(last,(CH.endAt||t)-CH.startAt)):fmtS(t<CH.startAt?0:t-CH.startAt)}}}
+setInterval(tick,250);
+
+/* ---------- start ---------- */
+(async function boot(){
+  const team=hasParam('team')||hasParam('join');
+  if(!team){soloStart();return}
+  const jq=norm(param('join')||'');
+  if(jq&&(!S.code||jq!==S.code)){if(S.role!=='coach'){S={lastName:S.lastName||S.name};saveS()}if(!S.code){view='join';render();return}}
+  if(!S.code){view=jq?'join':'pick';render();return}
+  try{await dbInit();if(S.role==='coach'){const ch=await DB.api.get(chPath(S.code));if(!ch||ch.host!==DB.uid||ch.status==='done'){S={};saveS();go('pick');return}}watch(S.code)}
+  catch(e){errMsg=dbErr(e);go(S.role==='coach'?'pick':'join')}
+})();
+}
+</script>
+</body></html>
